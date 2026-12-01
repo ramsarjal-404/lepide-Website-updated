@@ -4,6 +4,7 @@
 (() => {
   const AGENT_ID = 'agent_5001m8k3n9cffjxsvrqkyhm6bah0';
   if (!AGENT_ID || document.querySelector('elevenlabs-convai')) return;
+  if (window.lpHubSpot && window.lpHubSpot.chat) return;   // HubSpot chat is on (assets/hubspot.js): it replaces this assistant
   const el = document.createElement('elevenlabs-convai');
   const attrs = {
     'agent-id': AGENT_ID,

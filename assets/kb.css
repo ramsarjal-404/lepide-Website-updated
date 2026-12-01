@@ -23,7 +23,7 @@
 
 /* the full library (knowledgebase-library.html) */
 .kl-q{max-width:560px; margin-top:22px; height:54px}
-.kl-count{min-height:1.4em; margin:10px 0 0; font-size:14px; font-weight:700; color:#64748B}
+.kl-count{min-height:1.4em; margin:10px 0 0; font-size:14px; font-weight:700; color:#627188}
 .kl-tree > *{max-width:900px}
 .kl-sec{border-top:1px solid var(--line)}
 .kl-sec .kl-sec{margin-left:22px; border-top:0}

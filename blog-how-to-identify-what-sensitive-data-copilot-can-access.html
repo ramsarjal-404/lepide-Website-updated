@@ -9,20 +9,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Montserrat:wght@300;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261201e">
-<link rel="stylesheet" href="assets/nav.css?v=20261201e">
-<link rel="stylesheet" href="assets/auditor.css?v=20261201e">
-<link rel="stylesheet" href="assets/detect.css?v=20261201e">
+<link rel="stylesheet" href="assets/site.css?v=20261201g">
+<link rel="stylesheet" href="assets/nav.css?v=20261201g">
+<link rel="stylesheet" href="assets/auditor.css?v=20261201g">
+<link rel="stylesheet" href="assets/detect.css?v=20261201g">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
-<link rel="stylesheet" href="assets/library.css?v=20261201e">
-<link rel="stylesheet" href="assets/library.css?v=20261201e">
-<link rel="stylesheet" href="assets/articles.css?v=20261201e">
-<link rel="stylesheet" href="assets/demo.css?v=20261201e">
-<link rel="stylesheet" href="assets/company.css?v=20261201e">
-<link rel="stylesheet" href="assets/detail.css?v=20261201e">
-<link rel="stylesheet" href="assets/infographics.css?v=20261201e">
-<link rel="stylesheet" href="assets/covers.css?v=20261201e">
-</head>
+<link rel="stylesheet" href="assets/library.css?v=20261201g">
+<link rel="stylesheet" href="assets/library.css?v=20261201g">
+<link rel="stylesheet" href="assets/articles.css?v=20261201g">
+<link rel="stylesheet" href="assets/demo.css?v=20261201g">
+<link rel="stylesheet" href="assets/company.css?v=20261201g">
+<link rel="stylesheet" href="assets/detail.css?v=20261201g">
+<link rel="stylesheet" href="assets/infographics.css?v=20261201g">
+<link rel="stylesheet" href="assets/covers.css?v=20261201g">
+<script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1 . Can Microsoft Copilot access all Microsoft 365 data?", "acceptedAnswer": {"@type": "Answer", "text": "No. Microsoft 365 Copilot operates within the user’s existing permissions and does not automatically grant access to all Microsoft 365 data. However, overshared or excessive permissions can allow users to surface sensitive information through Copilot that they already have permission to access"}}, {"@type": "Question", "name": "Does Microsoft Copilot bypass existing user permissions?", "acceptedAnswer": {"@type": "Answer", "text": "No. Microsoft 365 Copilot respects existing user permissions and security controls. It does not grant users new access to content they are not authorized to access. The risk arises when users already have excessive, stale, or overly broad access to sensitive content."}}, {"@type": "Question", "name": "Can Copilot access sensitive data stored in SharePoint and OneDrive?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, potentially, if the user has the proper authorization to access such information. There could be sensitive data stored in SharePoint and OneDrive in an organization, which could include finances, HR details, intellectual property, customer details, and any confidential data. If a user already has permission to access that sensitive data, Copilot may be able to retrieve and surface it in response to an appropriate interaction."}}, {"@type": "Question", "name": "How can I see what sensitive data users have actually accessed through Copilot?", "acceptedAnswer": {"@type": "Answer", "text": "While permission analysis may help to understand what is accessible by users, it still does not help to figure out what data has been accessed in Copilot already. Microsoft Purview provides native auditing for Copilot interactions, while Lepide provides dedicated Copilot reporting that can show sensitive files accessed by Copilot, including the user, file, URL, sensitivity label, query, and date, along with conversation context."}}]}</script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -163,11 +163,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="copilot-data-exposure-self-assessment">Copilot Data Exposure Self-Assessment</h2>
-Your score
-<strong>0/5</strong>
-0 of 5 answered
-In progress
+<h2 id="copilot-data-exposure-self-assessment">Copilot Data Exposure Self-Assessment</h2><div class="dx-assess" data-assess><p class="dx-as-note">Each Yes = 1 point. No or Not Sure = 0 points.</p><ol class="dx-as-list"><li><p>Have you identified sensitive data stored in SharePoint and OneDrive?</p><div class="dx-as-opts" role="radiogroup" aria-label="Have you identified sensitive data stored in SharePoint and OneDrive?"><label><input type="radio" name="as0" value="1"><span>Yes</span></label><label><input type="radio" name="as0" value="0"><span>No</span></label><label><input type="radio" name="as0" value="0n"><span>Not sure</span></label></div></li><li><p>Can you determine who has effective access to sensitive files, including through groups and inherited permissions?</p><div class="dx-as-opts" role="radiogroup" aria-label="Can you determine who has effective access to sensitive files, including through groups and inherited permissions?"><label><input type="radio" name="as1" value="1"><span>Yes</span></label><label><input type="radio" name="as1" value="0"><span>No</span></label><label><input type="radio" name="as1" value="0n"><span>Not sure</span></label></div></li><li><p>Do you regularly identify overshared sensitive files and folders?</p><div class="dx-as-opts" role="radiogroup" aria-label="Do you regularly identify overshared sensitive files and folders?"><label><input type="radio" name="as2" value="1"><span>Yes</span></label><label><input type="radio" name="as2" value="0"><span>No</span></label><label><input type="radio" name="as2" value="0n"><span>Not sure</span></label></div></li><li><p>Have you reviewed excessive permissions before enabling Copilot, or as part of ongoing Copilot security reviews?</p><div class="dx-as-opts" role="radiogroup" aria-label="Have you reviewed excessive permissions before enabling Copilot, or as part of ongoing Copilot security reviews?"><label><input type="radio" name="as3" value="1"><span>Yes</span></label><label><input type="radio" name="as3" value="0"><span>No</span></label><label><input type="radio" name="as3" value="0n"><span>Not sure</span></label></div></li><li><p>Do you monitor Copilot activity involving sensitive information?</p><div class="dx-as-opts" role="radiogroup" aria-label="Do you monitor Copilot activity involving sensitive information?"><label><input type="radio" name="as4" value="1"><span>Yes</span></label><label><input type="radio" name="as4" value="0"><span>No</span></label><label><input type="radio" name="as4" value="0n"><span>Not sure</span></label></div></li></ol><p class="dx-as-score" aria-live="polite">Your score <strong>0/5</strong> <span>0 of 5 answered</span></p><p class="dx-as-disc">Results are based on your responses and do not represent a verified security audit.</p></div>
 <h3>Practical Example: Accessible Doesn’t Mean Accessed</h3>
 <p>An employee has permission to access a confidential HR document stored in SharePoint. Microsoft 365 Copilot may be able to retrieve and summarize that document on the employee’s behalf.</p>
 <p>However, having permission to access the document doesn’t mean the employee has actually retrieved or viewed it through Copilot.</p>
@@ -263,16 +259,16 @@ In progress
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261201e"></script>
-<script src="assets/nav.js?v=20261201e"></script>
-<script src="assets/fx-glyph-sonar.js?v=20261201e"></script>
-<script src="assets/fx-mark.js?v=20261201e"></script>
-<script src="assets/countries.js?v=20261201e"></script>
-<script src="assets/company.js?v=20261201e"></script>
-<script src="assets/detail.js?v=20261201e"></script>
+<script src="assets/site.js?v=20261201g"></script>
+<script src="assets/nav.js?v=20261201g"></script>
+<script src="assets/fx-glyph-sonar.js?v=20261201g"></script>
+<script src="assets/fx-mark.js?v=20261201g"></script>
+<script src="assets/countries.js?v=20261201g"></script>
+<script src="assets/company.js?v=20261201g"></script>
+<script src="assets/detail.js?v=20261201g"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="assets/smooth-scroll.js?v=20261201e" defer></script>
-<script src="assets/band-shape.js?v=20261201e" defer></script>
-<script src="assets/voice-agent.js?v=20261201e" defer></script>
+<script src="assets/smooth-scroll.js?v=20261201g" defer></script>
+<script src="assets/band-shape.js?v=20261201g" defer></script>
+<script src="assets/hubspot.js?v=20261201g" defer></script><script src="assets/voice-agent.js?v=20261201g" defer></script>
 </body>
 </html>

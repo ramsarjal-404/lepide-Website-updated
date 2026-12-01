@@ -9,7 +9,7 @@
 .uc-box svg{width:22px; height:22px; flex:none; fill:none; stroke:#1C4599; stroke-width:2; stroke-linecap:round}
 .uc-box input{flex:1; min-width:0; height:100%; border:0; outline:0; background:none; font:600 17px "Open Sans",sans-serif; color:#102447}
 .uc-box input::placeholder{color:#8A93A8; font-weight:400}
-.uc-k,.uc-clear{flex:none; font:700 12px "Open Sans",sans-serif; color:#64748B; background:#F1F4FA; border:1px solid #D9E2EC; border-radius:8px; padding:4px 9px}
+.uc-k,.uc-clear{flex:none; font:700 12px "Open Sans",sans-serif; color:#627188; background:#F1F4FA; border:1px solid #D9E2EC; border-radius:8px; padding:4px 9px}
 .uc-clear{cursor:pointer}.uc-clear:hover{color:#102447; border-color:#9DB6E6}
 .uc-find:focus-within .uc-box{border-color:#1C4599; box-shadow:0 0 0 5px rgba(28,69,153,.1), 0 24px 48px -32px rgba(16,36,71,.45)}
 .uc-find.open .uc-box{border-radius:18px 18px 0 0; border-bottom-color:#D9E2EC}
@@ -21,11 +21,11 @@
 .uc-res .uc-tx{flex:1; min-width:0}
 .uc-res .uc-tx b{display:block; font-size:15px; color:#102447}
 .uc-res .uc-tx b mark{background:#D6E4FF; color:inherit; border-radius:3px; padding:0 1px}
-.uc-res small{display:block; font-size:13px; color:#64748B; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.uc-res .uc-enter{flex:none; font:700 12px "Open Sans",sans-serif; color:#64748B; background:#fff; border:1px solid #D9E2EC; border-radius:8px; padding:3px 8px; visibility:hidden}
+.uc-res small{display:block; font-size:13px; color:#627188; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.uc-res .uc-enter{flex:none; font:700 12px "Open Sans",sans-serif; color:#627188; background:#fff; border:1px solid #D9E2EC; border-radius:8px; padding:3px 8px; visibility:hidden}
 .uc-res li[aria-selected="true"] .uc-enter{visibility:visible}
-.uc-none{margin:0; padding:14px; font-size:14px; color:#64748B}.uc-none a{color:#1C4599; font-weight:700}
-.uc-try{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px; margin:18px 0 0; font-size:13.5px; color:#64748B}
+.uc-none{margin:0; padding:14px; font-size:14px; color:#627188}.uc-none a{color:#1C4599; font-weight:700}
+.uc-try{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px; margin:18px 0 0; font-size:13.5px; color:#627188}
 .uc-try span{font-weight:700}
 .uc-try button{font:600 13.5px "Open Sans",sans-serif; color:#1C4599; background:#fff; border:1px solid #D9E2EC; border-radius:20px; padding:5px 13px; cursor:pointer; transition:border-color .2s, background .2s}
 .uc-try button:hover{border-color:#1C4599; background:#F5F8FF}

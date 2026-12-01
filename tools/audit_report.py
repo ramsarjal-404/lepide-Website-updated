@@ -7,13 +7,22 @@ def group(p):
     if p == 'index.html': return 'Homepage'
     if p.startswith(RES): return 'Resources & articles'
     return 'Core pages'
+# known, explained differences (see "How to read this"): they are listed but don't raise a page's priority
+KNOWN = re.compile(r'^(Reduce your threat surface by identifying|See who has access to sensitive data, spot|Detect and react to threats with AI-led|'
+                   r'Identify where your most sensitive unstructured|Remove excessive permissions to implement zero trust with|A powerful, always-on member|'
+                   r'Ready to simplify your data security|A guided tour of the Lepide|Take a guided tour of the Lepide|Register now|Don.t miss|Save your seat|Join us)'
+                   r'|https?://|click here|free trial|\btrial\b|^Privacy Policy : No mobile|^All the above categories exclude|^I have used Lepide for a long time|^The last time we did a penetration test|^Senior IT Admin', re.I)
+title_like = lambda m: not re.search(r'[.!?:]["”’)]?$', m.strip()) and len(m.split()) <= 9   # related-article titles from live side lists
+real_missing = lambda r: [m for m in r['missing'] if not KNOWN.search(m) and not title_like(m)]
 def sev(p, r):
+    if p in ('index.html', 'knowledgebase.html', 'knowledgebase-library.html'): return 'Low' if (r['missing'] or r['added']) else 'OK'   # deliberate (see notes)
     core = group(p) != 'Resources & articles'
-    changed_meta = not r['title_same'] or not r['meta_same'] or (r['h1'][0] and not r['h1_same'])
-    if r['missing'] and (core or r['missing_share'] > .15): return 'High'
-    if core and changed_meta: return 'High'
-    if r['missing'] or changed_meta: return 'Medium'
-    if r['added']: return 'Low'
+    miss = real_missing(r)
+    changed = not r['title_same'] or (r['meta'][0].strip() and not r['meta_same']) or (r['h1'][0] and not r['h1_same'])
+    if miss and (core or len(miss) >= 3): return 'High'
+    if core and changed: return 'High'
+    if miss or changed: return 'Medium'
+    if r['added'] or r['missing']: return 'Low'
     return 'OK'
 rows = []
 for p, r in R.items():
@@ -69,6 +78,23 @@ ul.miss,ul.add{{margin:6px 0 0;padding-left:18px}} ul.miss li::marker{{color:var
 <h1>Content accuracy audit</h1>
 <p class="lede">Every page of the redesign compared with its page on www.lepide.com ({today}): title, meta description, H1 and body copy, sentence by sentence. The rule from the review: <b>design changes only, no content changes unless directed.</b> “Missing” is live copy that no longer appears here; “added” is copy here that isn’t on the live page.</p>
 <div class="stats"><div class="stat"><b>{len(rows)}</b><span>pages compared</span></div><div class="stat"><b>{cnt["High"]}</b><span>high priority</span></div><div class="stat"><b>{cnt["Medium"]}</b><span>medium</span></div><div class="stat"><b>{cnt["OK"] + cnt["Low"]}</b><span>match or only added copy</span></div></div>
+<h2>How to read this</h2>
+<table><tr><th>What you may see</th><th>Why</th></tr>
+<tr><td>Homepage differs throughout</td><td>The new AI-era homepage is a deliberate redesign (approved direction); the live homepage is the previous version.</td></tr>
+<tr><td>Knowledgebase pages differ</td><td>The review asked to keep the live knowledgebase; these pages aren’t restored.</td></tr>
+<tr><td>Platform cards: “… with” missing</td><td>Live cards end “… with” followed by the product link; here the product name is shown separately. Same words.</td></tr>
+<tr><td>Links shown as names, not URLs</td><td>E.g. the privacy policy’s processor list and KB “click here” links: same links, displayed as text.</td></tr>
+<tr><td>“A guided tour …” missing on product pages</td><td>The Featured resource card was removed as the review asked.</td></tr>
+<tr><td>Live-session “Register now / Save your seat” missing</td><td>Those sessions have happened; the pages offer the recording instead.</td></tr>
+<tr><td>Free trial wording missing</td><td>Lepide no longer offers a free trial (review); kept only for other vendors, Microsoft’s own trial, the privacy policy and one KB title.</td></tr>
+<tr><td>Heading case differs</td><td>Brand foundations: headings in sentence case. Words are the live ones.</td></tr>
+<tr><td>Short article titles “missing” (e.g. “Password Expiry Notification”)</td><td>Related-article lists in the live page’s sidebar, not body copy.</td></tr>
+<tr><td>Meta description “changed” where live has none</td><td>The live page has no description; this page adds one (good for search).</td></tr>
+<tr><td>Platform page testimonials / Book a demo SMS text</td><td>Testimonials rotate in by script (the first is in the HTML); the SMS text is commented out on the live page, so visitors never see it.</td></tr>
+<tr><td>How-to commands “missing”</td><td>Code blocks now have copy buttons, which split the text; the commands are all there.</td></tr>
+<tr><td>Release history H1</td><td>Live uses the newest version as the H1; here the page has a title H1 and the same version heading just below.</td></tr>
+<tr><td>“Added” copy on listing pages</td><td>Index pages (blog, news, resources) list other pages’ titles and summaries.</td></tr>
+</table>
 <h2>Summary</h2>
 <table><tr><th>Group</th><th>High</th><th>Medium</th><th>Low (added copy only)</th><th>Match</th></tr>{"".join(f"<tr><td>{g}</td><td>{gc[g]['High']}</td><td>{gc[g]['Medium']}</td><td>{gc[g]['Low']}</td><td>{gc[g]['OK']}</td></tr>" for g in gorder)}</table>
 <table style="margin-top:16px"><tr><th>Change type</th><th>Pages</th></tr>

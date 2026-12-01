@@ -10,7 +10,7 @@
 .pi-sort{appearance:none; -webkit-appearance:none; height:50px; padding:0 44px 0 18px; border-radius:50px; border:1px solid #D9E2EC; background:#fff; box-shadow:0 10px 24px -18px rgba(16,36,71,.35);
   font:700 14px var(--font); color:#102447; cursor:pointer}
 .pi-sort:focus-visible{outline:2px solid #1C4599; outline-offset:2px}
-.pi-count{margin:16px 0 8px; font-size:13.5px; font-weight:700; color:#64748B}
+.pi-count{margin:16px 0 8px; font-size:13.5px; font-weight:700; color:#627188}
 .pi-count:focus{outline:none}
 .pi-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
 .pi-row{border-bottom:1px solid var(--line)}
@@ -19,7 +19,7 @@
   transition:background var(--dur-fast) var(--ease-std)}
 .pi-row a:hover{background:#fff}
 .pi-row a:focus-visible{outline:2px solid var(--brand); outline-offset:-2px}
-.pi-meta{grid-row:1 / span 2; display:flex; flex-direction:column; align-items:flex-start; gap:7px; font-size:13px; font-weight:600; color:#64748B}
+.pi-meta{grid-row:1 / span 2; display:flex; flex-direction:column; align-items:flex-start; gap:7px; font-size:13px; font-weight:600; color:#627188}
 .pi-tp{font-size:11.5px; font-weight:800; letter-spacing:.03em; color:var(--brand); background:#EEF5FC; border-radius:50px; padding:3px 10px}
 .pi-t{font-size:17px; font-weight:700; line-height:1.35; color:var(--ink); text-wrap:pretty}
 .pi-row a:hover .pi-t{color:var(--brand)}
@@ -40,7 +40,7 @@
 .pi-pages button[aria-current="page"]{background:#102447; border-color:#102447; color:#fff}
 .pi-pages button:disabled{opacity:.4; cursor:default}
 .pi-pages button:focus-visible{outline:2px solid #1C4599; outline-offset:2px}
-.pi-pages span{padding:0 4px; color:#64748B; font-weight:700}
+.pi-pages span{padding:0 4px; color:#627188; font-weight:700}
 .pi-latest{margin-bottom:8px}
 
 /* search.html */
@@ -105,7 +105,7 @@
 /* dated index: the day large in its own column, topic and reading time above the title */
 .pi-row a{grid-template-columns:96px max-content minmax(0,1fr) 44px; column-gap:0; row-gap:0; align-items:center; padding:22px 8px}
 .pi-meta{display:contents}
-.pi-meta time{grid-column:1; grid-row:1 / span 3; align-self:center; margin-right:28px; text-align:center; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#64748B; line-height:1.2}
+.pi-meta time{grid-column:1; grid-row:1 / span 3; align-self:center; margin-right:28px; text-align:center; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#627188; line-height:1.2}
 .pi-meta time b{display:block; margin-bottom:6px; font:800 2.6rem/1 var(--font); letter-spacing:-.03em; color:var(--ink)}
 .pi-ic{grid-column:1; grid-row:1 / span 3; align-self:center; justify-self:center; margin-right:28px; display:grid; place-items:center; width:58px; height:58px; border-radius:16px; background:#EEF5FC; color:var(--brand)}
 .pi-row .pi-ic svg{grid-column:auto; grid-row:auto; justify-self:center; align-self:center; margin:0; width:26px; height:26px; padding:0; border:0; border-radius:0; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; opacity:1; transform:none}

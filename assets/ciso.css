@@ -20,7 +20,7 @@ button:hover .ct-pl{transform:scale(1.12)}
 .ct-now{margin:18px 0 4px}.ct-now span{font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#1C4599}
 .ct-title{margin:0; font:800 clamp(1.4rem,1.05rem + 1.1vw,2rem)/1.18 var(--font); letter-spacing:-.02em; color:#102447}
 .ct-next{padding:18px; border-radius:22px; background:#fff; border:1px solid #D9E2EC}
-.ct-next h3{margin:0 0 10px; font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#64748B}
+.ct-next h3{margin:0 0 10px; font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#627188}
 .ct-nl{display:flex; flex-direction:column; gap:2px}
 .ct-nx{display:grid; grid-template-columns:128px minmax(0,1fr); gap:14px; align-items:center; width:100%; padding:8px; border-radius:14px; transition:background .2s}
 .ct-nx:hover,.ct-nx.on{background:#F8FAFC}
@@ -29,7 +29,7 @@ button:hover .ct-pl{transform:scale(1.12)}
 .ct-nx.on b{color:#1C4599}
 /* every episode */
 .ct-all{margin-top:clamp(48px,7vh,72px)}
-.ct-h{margin:0 0 6px; font-size:13px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#64748B}
+.ct-h{margin:0 0 6px; font-size:13px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#627188}
 .ct-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px 20px}
 .ct-card{animation:libIn .45s cubic-bezier(.16,1,.3,1) backwards}.ct-card[hidden]{display:none}
 .ct-v{display:flex; flex-direction:column; gap:12px; width:100%}
@@ -45,7 +45,7 @@ button:hover .ct-pl{transform:scale(1.12)}
 .ct-nx + .ct-nx{position:relative}
 .ct-nx + .ct-nx::before{content:""; position:absolute; left:10px; right:10px; top:-4px; height:1px; background:#EEF1F7}
 .ct-nt{display:flex; flex-direction:column; gap:4px; min-width:0}
-.ct-nt small{font-size:10.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#64748B}
+.ct-nt small{font-size:10.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#627188}
 .ct-nx.on .ct-nt small{color:#E5372F}
 @media (max-width:560px){ .ct-nx{grid-template-columns:104px minmax(0,1fr)} }
 /* Torn scrap covers: the title in light blue, the speaker in halftone on a torn cream scrap, a mic line doodle (sized off the cover's own width) */

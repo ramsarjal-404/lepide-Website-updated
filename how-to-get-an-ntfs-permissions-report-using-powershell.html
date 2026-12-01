@@ -9,18 +9,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Montserrat:wght@300;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261201e">
-<link rel="stylesheet" href="assets/nav.css?v=20261201e">
-<link rel="stylesheet" href="assets/auditor.css?v=20261201e">
-<link rel="stylesheet" href="assets/detect.css?v=20261201e">
+<link rel="stylesheet" href="assets/site.css?v=20261201g">
+<link rel="stylesheet" href="assets/nav.css?v=20261201g">
+<link rel="stylesheet" href="assets/auditor.css?v=20261201g">
+<link rel="stylesheet" href="assets/detect.css?v=20261201g">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
-<link rel="stylesheet" href="assets/library.css?v=20261201e">
-<link rel="stylesheet" href="assets/library.css?v=20261201e">
-<link rel="stylesheet" href="assets/articles.css?v=20261201e">
-<link rel="stylesheet" href="assets/demo.css?v=20261201e">
-<link rel="stylesheet" href="assets/company.css?v=20261201e">
-<link rel="stylesheet" href="assets/detail.css?v=20261201e">
-</head>
+<link rel="stylesheet" href="assets/library.css?v=20261201g">
+<link rel="stylesheet" href="assets/library.css?v=20261201g">
+<link rel="stylesheet" href="assets/articles.css?v=20261201g">
+<link rel="stylesheet" href="assets/demo.css?v=20261201g">
+<link rel="stylesheet" href="assets/company.css?v=20261201g">
+<link rel="stylesheet" href="assets/detail.css?v=20261201g">
+<script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I export NTFS permissions to CSV using PowerShell?", "acceptedAnswer": {"@type": "Answer", "text": "After generating the NTFS permissions report, use the Export-Csv cmdlet to save the results to a CSV file: $Output | Export-Csv -Path \"C:\\temp\\NTFS-Permissions.csv\" -NoTypeInformation The CSV report includes file and folder paths, user and group accounts, assigned permissions, Allow/Deny entries, and inheritance details."}}, {"@type": "Question", "name": "How do I check folder permissions for a specific user?", "acceptedAnswer": {"@type": "Answer", "text": "Use the Get-Acl cmdlet to view permissions assigned to users and groups on a folder. To filter the generated report for a specific account, run: $Output | Where-Object { $_.IdentityReference -like \"*username*\" } Replace username with the account name. This displays matching access control entries but does not calculate effective permissions, which may also depend on group memberships and other access rules."}}, {"@type": "Question", "name": "What is the difference between NTFS and share permissions?", "acceptedAnswer": {"@type": "Answer", "text": "NTFS permissions control access to files and folders on NTFS-formatted volumes, whether accessed locally or over a network. Share permissions apply only when accessing shared folders over the network. When both apply, the user’s access is determined by the combined restrictions of NTFS and share permissions. The more restrictive effective permission applies."}}]}</script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -189,7 +189,7 @@ $Output | Export-Csv -Path "C:\temp\NTFS-Permissions.csv" -NoTypeInformation
 <h2 id="how-lepide-helps">How Lepide Helps</h2>
 <p>It’s critical that you understand both current and historic File Server permissions to help prevent privilege abuse and maintain a policy of least privilege. Our <a href="file-server-auditing.html">Lepide File Server Auditor</a> can easily <a href="ntfs-permissions-reporting-tool.html">analyze current effective permissions</a> held by users on files and folders, as well as <a href="permission-change-analysis.html">changes made to permissions</a>, inherited permissions, direct permissions and indirect permissions. <a href="how-to-track-permissions-applied-on-files-and-folders-in-windows-file-server.html">Click here</a> to know more.</p>
 <p>The following screenshot of Lepide File Server Auditor shows current permissions by users:</p>
-<p><img alt="permissions by users report" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/permission-by-user.webp" width="612"/>Figure 2: Permissions by users report</p>
+<p><img alt="permissions by users report" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/permission-by-user.webp" width="612"/>Figure 1: Permissions by users report</p>
 <p>In addition to the permissions reports shown above, you can also identify and remove excessive permissions for an object using supported Lepide remediation capabilities.</p>
 <p><img alt="Revoke excessive permissions " decoding="async" height="380" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/policy-management.webp" width="552"/>Figure 3: Remove Excessive Permissions</p>
 <p>Apart from doing permission analysis, you can also audit changes made to your files and folders in real-time and get detailed audit reports with <a href="file-server-auditing.html">Lepide File Server Auditor</a>.</p>
@@ -253,16 +253,16 @@ $Output | Export-Csv -Path "C:\temp\NTFS-Permissions.csv" -NoTypeInformation
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261201e"></script>
-<script src="assets/nav.js?v=20261201e"></script>
-<script src="assets/fx-glyph-sonar.js?v=20261201e"></script>
-<script src="assets/fx-mark.js?v=20261201e"></script>
-<script src="assets/countries.js?v=20261201e"></script>
-<script src="assets/company.js?v=20261201e"></script>
-<script src="assets/detail.js?v=20261201e"></script>
+<script src="assets/site.js?v=20261201g"></script>
+<script src="assets/nav.js?v=20261201g"></script>
+<script src="assets/fx-glyph-sonar.js?v=20261201g"></script>
+<script src="assets/fx-mark.js?v=20261201g"></script>
+<script src="assets/countries.js?v=20261201g"></script>
+<script src="assets/company.js?v=20261201g"></script>
+<script src="assets/detail.js?v=20261201g"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="assets/smooth-scroll.js?v=20261201e" defer></script>
-<script src="assets/band-shape.js?v=20261201e" defer></script>
-<script src="assets/voice-agent.js?v=20261201e" defer></script>
+<script src="assets/smooth-scroll.js?v=20261201g" defer></script>
+<script src="assets/band-shape.js?v=20261201g" defer></script>
+<script src="assets/hubspot.js?v=20261201g" defer></script><script src="assets/voice-agent.js?v=20261201g" defer></script>
 </body>
 </html>

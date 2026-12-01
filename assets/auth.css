@@ -21,8 +21,8 @@
 .au-row a,.au-alt a,.au-help a{color:var(--brand); font-weight:700}
 .au-check{display:inline-flex; align-items:center; gap:8px; color:#334155; cursor:pointer}
 .au-check input{width:18px; height:18px; accent-color:#1C4599}
-.au-alt{margin:16px 0 0; text-align:center; font-size:14.5px; color:#64748B}
-.au-help{margin:-6px 0 2px; font-size:13px; line-height:1.5; color:#64748B}
+.au-alt{margin:16px 0 0; text-align:center; font-size:14.5px; color:#627188}
+.au-help{margin:-6px 0 2px; font-size:13px; line-height:1.5; color:#627188}
 .au-pw{position:relative}
 .au-pw input{padding-right:72px!important}
 .au-eye{position:absolute; right:10px; top:9px; height:34px; padding:0 12px; border:0; border-radius:50px; background:#EEF2FA; font:700 13px var(--font); color:#1C4599; cursor:pointer}

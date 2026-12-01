@@ -70,7 +70,7 @@
   // ---------- FAQ (questions and answers from the live page) ----------
   const fq = $('#cvFaq');
   if (fq && D.faq) {
-    fq.innerHTML = D.faq.map(([q, a], i) => `<div class="fq-i${i === 0 ? ' open' : ''}"><h3 style="margin:0"><button class="fq-q" type="button" aria-expanded="${i === 0}" aria-controls="cfA${i}" id="cfQ${i}">${esc(q)}<span class="fq-pm" aria-hidden="true"></span></button></h3><div class="fq-a" id="cfA${i}" role="region" aria-labelledby="cfQ${i}"><div><p>${esc(a)}</p></div></div></div>`).join('');
+    if (!fq.querySelector('.fq-i')) fq.innerHTML = D.faq.map(([q, a], i) => `<div class="fq-i${i === 0 ? ' open' : ''}"><h3 style="margin:0"><button class="fq-q" type="button" aria-expanded="${i === 0}" aria-controls="cfA${i}" id="cfQ${i}">${esc(q)}<span class="fq-pm" aria-hidden="true"></span></button></h3><div class="fq-a" id="cfA${i}" role="region" aria-labelledby="cfQ${i}"><div><p>${esc(a)}</p></div></div></div>`).join('');
     fq.addEventListener('click', e => {
       const b = e.target.closest('.fq-q'); if (!b) return;
       const it = b.closest('.fq-i'), open = !it.classList.contains('open');

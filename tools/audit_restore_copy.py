@@ -12,6 +12,7 @@ args = sys.argv; root = pathlib.Path(args[1]); dry = '--dry' in args
 only = set(args[args.index('--pages') + 1].split(',')) if '--pages' in args else None
 MIN = float(args[args.index('--min') + 1]) if '--min' in args else .45
 R = json.loads((root / 'audit/results.json').read_text(encoding='utf-8'))
+KEEP_OURS = re.compile(r'trial|^(Save your seat|Join us as)', re.I)
 STOP = set('the a an and or of to in on for with your you our we is are be by as at it its this that from can lepide'.split())
 toks = lambda s: {w for w in A.norm(s).split() if w not in STOP and len(w) > 1}
 def sim(a, b):
@@ -24,6 +25,7 @@ for page, r in R.items():
     p = root / page; s = p.read_text(encoding='utf-8'); o = s
     pool = list(r['added'])
     for m in r['missing']:
+        if KEEP_OURS.search(m): continue   # deliberate edits: no free trial; past sessions are recordings
         best, bs = None, 0
         for a in pool:
             v = sim(m, a)

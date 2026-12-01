@@ -9,20 +9,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Montserrat:wght@300;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261201e">
-<link rel="stylesheet" href="assets/nav.css?v=20261201e">
-<link rel="stylesheet" href="assets/auditor.css?v=20261201e">
-<link rel="stylesheet" href="assets/detect.css?v=20261201e">
+<link rel="stylesheet" href="assets/site.css?v=20261201g">
+<link rel="stylesheet" href="assets/nav.css?v=20261201g">
+<link rel="stylesheet" href="assets/auditor.css?v=20261201g">
+<link rel="stylesheet" href="assets/detect.css?v=20261201g">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
-<link rel="stylesheet" href="assets/library.css?v=20261201e">
-<link rel="stylesheet" href="assets/library.css?v=20261201e">
-<link rel="stylesheet" href="assets/articles.css?v=20261201e">
-<link rel="stylesheet" href="assets/demo.css?v=20261201e">
-<link rel="stylesheet" href="assets/company.css?v=20261201e">
-<link rel="stylesheet" href="assets/detail.css?v=20261201e">
-<link rel="stylesheet" href="assets/infographics.css?v=20261201e">
-<link rel="stylesheet" href="assets/covers.css?v=20261201e">
-</head>
+<link rel="stylesheet" href="assets/library.css?v=20261201g">
+<link rel="stylesheet" href="assets/library.css?v=20261201g">
+<link rel="stylesheet" href="assets/articles.css?v=20261201g">
+<link rel="stylesheet" href="assets/demo.css?v=20261201g">
+<link rel="stylesheet" href="assets/company.css?v=20261201g">
+<link rel="stylesheet" href="assets/detail.css?v=20261201g">
+<link rel="stylesheet" href="assets/infographics.css?v=20261201g">
+<link rel="stylesheet" href="assets/covers.css?v=20261201g">
+<script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does over-permissioned mean?", "acceptedAnswer": {"@type": "Answer", "text": "Over-permissioned users or groups have greater access rights than required to do their job. Excessive access can result from direct permissions, group memberships, nested group membership, inherited permissions, privileged roles, or a combination of several access paths."}}, {"@type": "Question", "name": "How can I find users with excessive permissions?", "acceptedAnswer": {"@type": "Answer", "text": "Start by reviewing privileged users and groups, group memberships, nested groups, direct and inherited permissions, access to sensitive resources, and stale accounts. The important factor is to assess a user’s effective access, not just directly assigned permissions. Check for a correspondence between what access each user has and the actual duties of that user."}}, {"@type": "Question", "name": "How often should user and group permissions be reviewed?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single schedule, but privileged access and sensitive data should be reviewed more often than general access. Also, review permissions whenever a user changes roles or leaves instead of waiting for the next scheduled review."}}, {"@type": "Question", "name": "Should permissions be assigned directly to users or through groups?", "acceptedAnswer": {"@type": "Answer", "text": "Using group-level permissions often makes access assignment less complicated than assigning privileges per user. It is also easier to review and manage group permissions than to review direct permissions. The more direct permissions users have assigned to them, the harder it is to monitor those permissions, so it is best to keep them to a minimum."}}]}</script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -195,11 +195,7 @@
 <li><strong>Review Inactive Accounts:</strong> Organizations must periodically identify and check their inactive accounts. Inactive accounts that serve no valid business purpose should be investigated and, where appropriate, disabled or removed in accordance with the organization’s account lifecycle and retention requirements.</li>
 <li><strong>Establish Ownership for Important Groups and Resources:</strong> Every relevant group, application, website, or information store must have an assigned owner responsible for ensuring that access is appropriate. Without ownership, access reviews can become exercises in guesswork. A simple access lifecycle looks like this: <strong>Grant Access → Monitor → Review → Remove Unnecessary Access → Repeat</strong>. This turns permission management from a one-time cleanup project into an ongoing security process.</li>
 </ol>
-<h2 id="interactive-permission-management-self-assessment"> Interactive Permission Management Self-Assessment</h2>
-Your score
-<strong>0/5</strong>
-0 of 5 answered
-In progress
+<h2 id="interactive-permission-management-self-assessment"> Interactive Permission Management Self-Assessment</h2><div class="dx-assess" data-assess><p class="dx-as-note">Each Yes = 1 point. No or Not sure = 0 points.</p><ol class="dx-as-list"><li><p>Do you regularly review privileged users and group memberships?</p><div class="dx-as-opts" role="radiogroup" aria-label="Do you regularly review privileged users and group memberships?"><label><input type="radio" name="as0" value="1"><span>Yes</span></label><label><input type="radio" name="as0" value="0"><span>No</span></label><label><input type="radio" name="as0" value="0n"><span>Not sure</span></label></div></li><li><p>Can you identify effective access through nested groups and inherited permissions?</p><div class="dx-as-opts" role="radiogroup" aria-label="Can you identify effective access through nested groups and inherited permissions?"><label><input type="radio" name="as1" value="1"><span>Yes</span></label><label><input type="radio" name="as1" value="0"><span>No</span></label><label><input type="radio" name="as1" value="0n"><span>Not sure</span></label></div></li><li><p>Do you review access to sensitive files and folders?</p><div class="dx-as-opts" role="radiogroup" aria-label="Do you review access to sensitive files and folders?"><label><input type="radio" name="as2" value="1"><span>Yes</span></label><label><input type="radio" name="as2" value="0"><span>No</span></label><label><input type="radio" name="as2" value="0n"><span>Not sure</span></label></div></li><li><p>Do you validate business requirements before removing permissions?</p><div class="dx-as-opts" role="radiogroup" aria-label="Do you validate business requirements before removing permissions?"><label><input type="radio" name="as3" value="1"><span>Yes</span></label><label><input type="radio" name="as3" value="0"><span>No</span></label><label><input type="radio" name="as3" value="0n"><span>Not sure</span></label></div></li><li><p>Do you verify effective access after permission changes?</p><div class="dx-as-opts" role="radiogroup" aria-label="Do you verify effective access after permission changes?"><label><input type="radio" name="as4" value="1"><span>Yes</span></label><label><input type="radio" name="as4" value="0"><span>No</span></label><label><input type="radio" name="as4" value="0n"><span>Not sure</span></label></div></li></ol><p class="dx-as-score" aria-live="polite">Your score <strong>0/5</strong> <span>0 of 5 answered</span></p><p class="dx-as-disc">Results are based on your responses and do not represent a verified assessment of your organization&#x27;s security posture.</p></div>
 <h2 id="how-lepide-helps-identify-and-manage-excessive-access">How Lepide Helps Identify and Manage Excessive Access</h2>
 <p>The challenge with <a href="lepide-protect.html">permission management</a> is not just the implementation of changes. Security teams have to gain sufficient visibility first to analyze the current access landscape and determine which changes can introduce risk. Manual auditing of permissions in Active Directory, Microsoft Entra ID, Microsoft 365, SharePoint, OneDrive, and file servers is a cumbersome process whose output can become outdated very quickly.</p>
 <p>Lepide makes it easier for security teams to tackle <strong>three crucial questions</strong>:</p>
@@ -314,16 +310,16 @@ In progress
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261201e"></script>
-<script src="assets/nav.js?v=20261201e"></script>
-<script src="assets/fx-glyph-sonar.js?v=20261201e"></script>
-<script src="assets/fx-mark.js?v=20261201e"></script>
-<script src="assets/countries.js?v=20261201e"></script>
-<script src="assets/company.js?v=20261201e"></script>
-<script src="assets/detail.js?v=20261201e"></script>
+<script src="assets/site.js?v=20261201g"></script>
+<script src="assets/nav.js?v=20261201g"></script>
+<script src="assets/fx-glyph-sonar.js?v=20261201g"></script>
+<script src="assets/fx-mark.js?v=20261201g"></script>
+<script src="assets/countries.js?v=20261201g"></script>
+<script src="assets/company.js?v=20261201g"></script>
+<script src="assets/detail.js?v=20261201g"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="assets/smooth-scroll.js?v=20261201e" defer></script>
-<script src="assets/band-shape.js?v=20261201e" defer></script>
-<script src="assets/voice-agent.js?v=20261201e" defer></script>
+<script src="assets/smooth-scroll.js?v=20261201g" defer></script>
+<script src="assets/band-shape.js?v=20261201g" defer></script>
+<script src="assets/hubspot.js?v=20261201g" defer></script><script src="assets/voice-agent.js?v=20261201g" defer></script>
 </body>
 </html>

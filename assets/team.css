@@ -20,7 +20,7 @@
 
 /* the team */
 .tm{position:relative; padding-bottom:clamp(40px,8vh,96px)}
-.tm-k{margin:0 0 6px; font-size:12.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#64748B}
+.tm-k{margin:0 0 6px; font-size:12.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#627188}
 .tm-g{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.3fr); gap:clamp(24px,4vw,64px); padding-block:clamp(28px,4vh,44px); border-top:1px solid #D9E2EC}
 .tm-stick{position:sticky; top:calc(var(--header-h) + 28px)}
 .tm-gl{margin:0; display:flex; align-items:flex-start; gap:6px; font:800 13px/1.4 "Open Sans",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#102447}
@@ -33,7 +33,7 @@
 .tm-ph img{width:100%; height:100%; object-fit:cover; object-position:50% 20%; mix-blend-mode:multiply; transition:transform 1.1s var(--tm-ez)}
 .tm-cap{display:flex; flex-direction:column; gap:2px; padding-inline:2px; transition:opacity .4s}
 .tm-cap b{font:800 1.02rem/1.25 var(--font); color:#102447}
-.tm-cap small{font-size:13px; color:#64748B}
+.tm-cap small{font-size:13px; color:#627188}
 @media (hover:hover) and (pointer:fine){
   .tm-t:hover .tm-ph img{transform:scale(1.05)}
   .tm-grid:hover .tm-t:not(:hover) .tm-ph{filter:blur(6px) grayscale(.7); opacity:.55}

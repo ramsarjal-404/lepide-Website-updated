@@ -333,7 +333,7 @@
 .co-call a{display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border-radius:50px; background:#C62828; color:#fff; font-weight:800; text-decoration:none; align-self:flex-start}
 .co-call a:hover{background:#A91F1F}
 .co-btns{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto}
-.co-small{font-size:13.5px!important; color:#64748B!important}
+.co-small{font-size:13.5px!important; color:#627188!important}
 .co-small a,.co-routec p:not(.co-call):not(.co-btns) a{color:#1C4599; font-weight:700}
 .co-tablewrap{overflow-x:auto; margin-top:22px; border-radius:16px; border:1px solid var(--line); background:#fff}
 .co-tablewrap:focus-visible{outline:2px solid #1C4599; outline-offset:2px}
@@ -341,7 +341,7 @@
 .co-sla th,.co-sla td{padding:16px 18px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line)}
 .co-sla tbody tr:last-child th,.co-sla tbody tr:last-child td{border-bottom:0}
 .co-sla thead th{font-size:13px; font-weight:800; color:var(--ink); background:#F8FAFC}
-.co-sla thead small{display:block; margin-top:2px; font-weight:600; color:#64748B}
+.co-sla thead small{display:block; margin-top:2px; font-weight:600; color:#627188}
 .co-sla td{color:var(--fg); line-height:1.55}
 .co-sla td b{font-size:16px; color:var(--ink); white-space:nowrap}
 #targets > .wrap > .co-small{margin:12px 0 0}

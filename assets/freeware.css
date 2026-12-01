@@ -55,7 +55,7 @@
 .ft-trace .ln.good{stroke:#2EBD6B; stroke-dasharray:none; stroke-width:2.2}
 .ft-trace .nd rect{fill:#fff; stroke:#D9E2EC; stroke-width:1.2; transition:fill .5s, stroke .5s}
 .ft-trace .nd text{font:700 12.5px "Open Sans",sans-serif; fill:#102447}
-.ft-trace .nd text.s{font-weight:600; font-size:11px; fill:#64748B}
+.ft-trace .nd text.s{font-weight:600; font-size:11px; fill:#627188}
 .ft-trace .nd.scan rect{stroke:#1C4599; stroke-width:2}
 .ft-trace .nd.bad rect{fill:#FFF1F1; stroke:#F72B2B; stroke-width:2}
 .ft-trace .nd.good rect{fill:#E8F5E9; stroke:#2EBD6B; stroke-width:2}
@@ -189,7 +189,7 @@
 .ft-perks li{display:flex; gap:12px; align-items:flex-start; font-size:15.5px; line-height:1.5; color:var(--fg)}
 .ft-perks svg{flex:none; width:22px; height:22px; margin-top:1px; fill:none; stroke:#A6D9F5; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
 .ft-perks b{color:var(--ink)}
-.ft-getcard{--ink:#102447; --fg:#334155; --muted:#64748B; --line:rgba(28,69,153,.14); --brand:#1C4599; --brand-hover:#153675;
+.ft-getcard{--ink:#102447; --fg:#334155; --muted:#627188; --line:rgba(28,69,153,.14); --brand:#1C4599; --brand-hover:#153675;
   background:#fff; color:var(--fg); border-radius:22px; padding:clamp(22px,3vw,32px); box-shadow:0 30px 60px -34px rgba(0,0,0,.5)}
 .ft-getcard h3{margin:0 0 6px; font-size:1.3rem; line-height:1.25; font-weight:800; color:var(--ink)}
 .ft-getcard .ft-sub{margin:0 0 20px; font-size:14.5px; line-height:1.55; color:var(--muted)}

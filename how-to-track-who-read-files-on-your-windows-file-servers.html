@@ -9,18 +9,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Montserrat:wght@300;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261201e">
-<link rel="stylesheet" href="assets/nav.css?v=20261201e">
-<link rel="stylesheet" href="assets/auditor.css?v=20261201e">
-<link rel="stylesheet" href="assets/detect.css?v=20261201e">
+<link rel="stylesheet" href="assets/site.css?v=20261201g">
+<link rel="stylesheet" href="assets/nav.css?v=20261201g">
+<link rel="stylesheet" href="assets/auditor.css?v=20261201g">
+<link rel="stylesheet" href="assets/detect.css?v=20261201g">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
-<link rel="stylesheet" href="assets/library.css?v=20261201e">
-<link rel="stylesheet" href="assets/library.css?v=20261201e">
-<link rel="stylesheet" href="assets/articles.css?v=20261201e">
-<link rel="stylesheet" href="assets/demo.css?v=20261201e">
-<link rel="stylesheet" href="assets/company.css?v=20261201e">
-<link rel="stylesheet" href="assets/detail.css?v=20261201e">
-</head>
+<link rel="stylesheet" href="assets/library.css?v=20261201g">
+<link rel="stylesheet" href="assets/library.css?v=20261201g">
+<link rel="stylesheet" href="assets/articles.css?v=20261201g">
+<link rel="stylesheet" href="assets/demo.css?v=20261201g">
+<link rel="stylesheet" href="assets/company.css?v=20261201g">
+<link rel="stylesheet" href="assets/detail.css?v=20261201g">
+<script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What Event ID shows who read a file on Windows Server?", "acceptedAnswer": {"@type": "Answer", "text": "Event ID 4663 records audited file access operations. To identify file reads, check the Accesses field for ReadData . The Account Name field identifies the user account associated with the activity, while Object Name shows the file path. Event ID 4656 provides additional information about requested access."}}, {"@type": "Question", "name": "How long does it take for audit policy changes to apply?", "acceptedAnswer": {"@type": "Answer", "text": "Group Policy changes generally take effect after the target file server receives and processes the updated policy. You can run gpupdate /force to trigger a policy refresh and verify the effective configuration using auditpol /get /subcategory:\"File System\" . Domain replication delays may affect when updated GPO settings become available."}}, {"@type": "Question", "name": "Why are my audit events not appearing in Event Viewer?", "acceptedAnswer": {"@type": "Answer", "text": "Common causes include the Audit File System policy not being enabled, missing file or folder auditing entries (SACLs), or Security log retention settings. Verify the effective policy using auditpol /get /subcategory:\"File System\" and ensure the relevant files or folders have auditing entries configured for the required access operations."}}, {"@type": "Question", "name": "Can I audit file access on multiple servers simultaneously?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can use Group Policy to enable Audit File System across multiple file servers by targeting the appropriate Organizational Units (OUs). However, you must also configure auditing entries on the relevant files or folders on each server. For centralized monitoring, Windows Event Forwarding or an auditing solution can collect events from multiple servers."}}]}</script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -274,16 +274,16 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261201e"></script>
-<script src="assets/nav.js?v=20261201e"></script>
-<script src="assets/fx-glyph-sonar.js?v=20261201e"></script>
-<script src="assets/fx-mark.js?v=20261201e"></script>
-<script src="assets/countries.js?v=20261201e"></script>
-<script src="assets/company.js?v=20261201e"></script>
-<script src="assets/detail.js?v=20261201e"></script>
+<script src="assets/site.js?v=20261201g"></script>
+<script src="assets/nav.js?v=20261201g"></script>
+<script src="assets/fx-glyph-sonar.js?v=20261201g"></script>
+<script src="assets/fx-mark.js?v=20261201g"></script>
+<script src="assets/countries.js?v=20261201g"></script>
+<script src="assets/company.js?v=20261201g"></script>
+<script src="assets/detail.js?v=20261201g"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="assets/smooth-scroll.js?v=20261201e" defer></script>
-<script src="assets/band-shape.js?v=20261201e" defer></script>
-<script src="assets/voice-agent.js?v=20261201e" defer></script>
+<script src="assets/smooth-scroll.js?v=20261201g" defer></script>
+<script src="assets/band-shape.js?v=20261201g" defer></script>
+<script src="assets/hubspot.js?v=20261201g" defer></script><script src="assets/voice-agent.js?v=20261201g" defer></script>
 </body>
 </html>

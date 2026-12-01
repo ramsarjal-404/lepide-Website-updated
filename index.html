@@ -16,7 +16,7 @@
 :root{
   /* Lepide Design Foundations: brand palette, type scale (desktop 1280 / mobile 375, fluid between) and layout */
   --c-logo:#2E98D4; --c-brand:#1C4599; --c-navy:#102447; --c-charcoal:#101828; --c-pale:#EEF5FC;
-  --c-slate:#334155; --c-muted:#64748B; --c-on-dark:#DCE7F5; --c-on-dark-accent:#A6D9F5; --c-grey:#F8FAFC; --c-border:#D9E2EC; --c-brand-hover:#153675; --c-green:#108470;
+  --c-slate:#334155; --c-muted:#627188;   /* brand muted slate #64748B nudged to pass WCAG AA (4.5:1) on pale blue #EEF5FC */ --c-on-dark:#DCE7F5; --c-on-dark-accent:#A6D9F5; --c-grey:#F8FAFC; --c-border:#D9E2EC; --c-brand-hover:#153675; --c-green:#108470;
   --fs-h1:clamp(40px, calc(40px + 24 * ((100vw - 375px) / 905)), 64px); --fs-h2:clamp(32px, calc(32px + 12 * ((100vw - 375px) / 905)), 44px); --fs-h3:clamp(22px, calc(22px + 2 * ((100vw - 375px) / 905)), 24px); --fs-h4:clamp(18px, calc(18px + 2 * ((100vw - 375px) / 905)), 20px); --fs-intro:clamp(18px, calc(18px + 2 * ((100vw - 375px) / 905)), 20px);
   --fs-body:16px; --fs-nav:14px; --fs-btn:16px; --fs-caption:13px; --fs-eyebrow:12px;
   --lh-h1:1.15; --lh-h2:1.2; --lh-h3:1.3; --lh-h4:1.4; --lh-body:1.6;
@@ -25,7 +25,7 @@
 
   color-scheme: light;
   --bg:#F8FAFC; --surface:#FFFFFF; --tint:#EEF5FC; --card:#EEF5FC;
-  --ink:#102447; --fg:#334155; --muted:#64748B; --line:rgba(28,69,153,.14); --line-strong:rgba(28,69,153,.3);
+  --ink:#102447; --fg:#334155; --muted:#627188; --line:rgba(28,69,153,.14); --line-strong:rgba(28,69,153,.3);
   --brand:#1C4599; --brand-hover:#153675; --brand-mid:#3D69B5; --accent:#2E98D4;
   --risk:#F72B2B; --risk-text:#C62828; --risk-bg:#FFEBEE; --warn:#FFA726; --warn-text:#B54700; --warn-bg:#FFF8E1; --ok-text:#2E7D32; --ok-bg:#E8F5E9;
   --ui-border:#D9E2EC;
@@ -715,7 +715,7 @@ html.lenis, html.lenis body{height:auto}
 
 @media (max-width: 480px){ .ft-vitals{grid-template-columns:minmax(0,1fr)} .ft-signup{flex-basis:100%} }
 </style>
-<link rel="stylesheet" href="assets/nav.css?v=20261201e">
+<link rel="stylesheet" href="assets/nav.css?v=20261201g">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -991,7 +991,7 @@ html.lenis, html.lenis body{height:auto}
 </footer>
 
 
-<script src="assets/nav.js?v=20261201e"></script>
+<script src="assets/nav.js?v=20261201g"></script>
 <script>
 (() => {
   'use strict';
@@ -2433,8 +2433,8 @@ void main() {
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="assets/smooth-scroll.js?v=20261201e" defer></script>
-<script src="assets/band-shape.js?v=20261201e" defer></script>
-<script src="assets/voice-agent.js?v=20261201e" defer></script>
+<script src="assets/smooth-scroll.js?v=20261201g" defer></script>
+<script src="assets/band-shape.js?v=20261201g" defer></script>
+<script src="assets/hubspot.js?v=20261201g" defer></script><script src="assets/voice-agent.js?v=20261201g" defer></script>
 </body>
 </html>

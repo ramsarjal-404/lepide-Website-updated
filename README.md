@@ -191,3 +191,13 @@ Everything that defines the assistant lives in this project, not only in ElevenL
 - `python tools/hero_svg_anim.py assets/heroes lepide-auditor.html ...` makes the animated ones for the product pages: the dashboard and its two floating cards are captured as aligned layers and merged into one SVG whose own CSS makes the cards rise in and drift (still under reduced motion).
 - `python tools/hero_swap.py . <version>` swaps each page's HTML visual for its image, placed exactly where the HTML was. The swap saves each original HTML visual in `tools/hero-src/`; the capture scripts put it back in the browser before capturing. To change a visual, edit its file there and re-run the capture for that page. Serve the site on port 8765 first.
 
+
+## HubSpot forms and chat
+
+- `assets/hubspot.js` (on every page) switches the site to HubSpot forms and HubSpot chat, as the review asked. It is off until `PORTAL_ID` and the form IDs at its top are filled in; until then the site's own forms and the voice assistant keep working.
+- Each entry in `FORMS` maps one of our forms (newsletter, live-session registration, gated resources, free-tool downloads, demo, contact, partner, deal registration, jobs, ROI) to a HubSpot form ID. Leave an ID empty to keep our form for that one. Portal sign-in forms and search stay ours.
+- With `CHAT = true` HubSpot's tracking and chat load and the ElevenLabs assistant (`assets/voice-agent.js`) stays off.
+
+## Launch (SEO)
+
+See `launch/README.md`: 1,629 301 redirects from the old lepide.com URLs (Apache, nginx, Vercel and CSV), and `tools/launch_seo.py`, which removes `noindex` and adds canonicals, a sitemap and a production robots.txt when run with `--apply` on launch day. FAQs are in the HTML with FAQPage structured data (`tools/faq_static.py`).

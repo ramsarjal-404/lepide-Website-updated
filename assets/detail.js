@@ -65,3 +65,13 @@
     tw.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); edge();
   });
 })();
+
+/* self-assessment: each Yes = 1 point (tools/restore_assessments.py) */
+document.querySelectorAll('[data-assess]').forEach(box => {
+  const qs = box.querySelectorAll('.dx-as-list > li'), out = box.querySelector('.dx-as-score');
+  box.addEventListener('change', () => {
+    let score = 0, answered = 0;
+    qs.forEach(li => { const v = li.querySelector('input:checked'); if (v) { answered++; if (v.value === '1') score++; } });
+    out.innerHTML = `Your score <strong>${score}/${qs.length}</strong> <span>${answered} of ${qs.length} answered</span>`;
+  });
+});

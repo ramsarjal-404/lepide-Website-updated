@@ -21,7 +21,7 @@
 .lib-tabs::-webkit-scrollbar{display:none}
 .lib-tabs .ind{position:absolute; top:5px; bottom:5px; left:0; width:0; border-radius:50px; background:#102447; z-index:0; transition:transform .5s cubic-bezier(.16,1,.3,1), width .5s cubic-bezier(.16,1,.3,1)}
 .lib-tabs button{position:relative; z-index:1; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; border:0; cursor:pointer; font:700 14px "Open Sans",sans-serif; color:#334155; background:none; border-radius:50px; padding:10px 16px; transition:color .3s}
-.lib-tabs button em{font-style:normal; font-weight:800; font-size:11.5px; color:#64748B; transition:color .3s}
+.lib-tabs button em{font-style:normal; font-weight:800; font-size:11.5px; color:#627188; transition:color .3s}
 .lib-tabs button:hover{color:#1C4599}
 .lib-tabs button[aria-pressed="true"]{color:#fff}
 .lib-tabs button[aria-pressed="true"] em{color:#A6D9F5}
@@ -29,10 +29,10 @@
 @media (prefers-reduced-motion: reduce){ .lib-tabs .ind{transition:none} }
 .lib-srch{display:flex; align-items:center; gap:8px; height:50px; padding:0 18px; border-radius:50px; background:#fff; border:1px solid #D9E2EC; box-shadow:0 10px 24px -18px rgba(16,36,71,.35); min-width:min(260px,100%)}
 .lib-srch:focus-within{border-color:#1C4599; box-shadow:0 0 0 3px rgba(28,69,153,.12)}
-.lib-srch svg{width:17px; height:17px; fill:none; stroke:#64748B; stroke-width:2; stroke-linecap:round; flex:none}
+.lib-srch svg{width:17px; height:17px; fill:none; stroke:#627188; stroke-width:2; stroke-linecap:round; flex:none}
 .lib-srch input{border:0; outline:0; background:none; font:600 14px "Open Sans",sans-serif; color:#102447; width:100%; min-width:0}
-.lib-count{font-size:13px; font-weight:700; color:#64748B; margin:12px 0 18px}
-.lib-empty{padding:40px 0; text-align:center; color:#64748B; font-weight:600}
+.lib-count{font-size:13px; font-weight:700; color:#627188; margin:12px 0 18px}
+.lib-empty{padding:40px 0; text-align:center; color:#627188; font-weight:600}
 /* the grid */
 .lib-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:36px 26px}
 .lib-it{display:block; animation:libIn .45s cubic-bezier(.16,1,.3,1) backwards}
