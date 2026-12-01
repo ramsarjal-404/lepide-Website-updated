@@ -4869,7 +4869,7 @@ Times are to the first response. Out of hours, email support@lepide.com or use t
 - The best way and time to reach you
 ## Support options.
 ### Evaluation Support
-Evaluation Support is provided through the 15-day trial at the same level as Full Support, to help ensure you get the most from your Lepide Data Security Platform trial.
+Evaluation Support is provided at the same level as Full Support, to help ensure you get the most from your Lepide Data Security Platform evaluation.
 ### Full Support
 Included with any Lepide Data Security Platform license purchase and product updates or hotfixes, offers industry competitive response time to technical issues.
 ### Limited Support

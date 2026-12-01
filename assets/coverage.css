@@ -84,6 +84,7 @@
 .wa-item.open .wa-pm::after{transform:rotate(0)}
 .wa-body{display:grid; gap:24px; padding:0 22px 22px 76px}
 .wa-body[hidden]{display:none}
+.wa-lede{margin:0; max-width:72ch; font-size:var(--fs-body); line-height:var(--lh-body); color:var(--fg)}
 .wa-pts{list-style:none; margin:0; padding:0; display:grid; gap:12px; max-width:72ch}
 .wa-pts li{display:grid; grid-template-columns:20px minmax(0,1fr); gap:10px; font-size:var(--fs-body); line-height:var(--lh-body); color:var(--fg)}.wa-pts li::before{content:""; width:18px; height:18px; margin-top:3px; border-radius:50%; background:#EEF5FC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231c4599' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
 .motion-on .wa-pts.in li{animation:cbIn 450ms var(--ease-out) backwards; animation-delay:calc(var(--n) * 70ms)}
