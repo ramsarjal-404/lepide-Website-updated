@@ -1607,7 +1607,7 @@ html.lenis, html.lenis body{height:auto}
     { core: 23.5, draw(o) {   // a shield with the Lepide mark at its core
       o.lineWidth = 2.6; o.stroke(new Path2D('M24 3.5L40.5 9.5V22C40.5 33 33.5 41 24 45C14.5 41 7.5 33 7.5 22V9.5Z'));
       o.lineWidth = .9; o.stroke(new Path2D('M24 8L36.5 12.6V22C36.5 30.6 31.2 36.9 24 40.2C16.8 36.9 11.5 30.6 11.5 22V12.6Z'));
-      mark(o, 24, 23.5, 13.5);   // the Lepide mark at its heart (assets/brand/lepide-mark.svg), drawn in the logo blue
+      // the Lepide mark sits at its heart as the real, solid logo (drawn in paint(), not in dots)
     } },
   ];
   const MORPH = 1500, PULSE = 3400, HOLD = 2800;
@@ -1794,7 +1794,10 @@ html.lenis, html.lenis body{height:auto}
     ctx.globalAlpha = 1; ctx.fillStyle = '#2E98D4'; ctx.fill(lit); ctx.fill(markP);   // the Lepide mark, in the logo blue
     ctx.globalAlpha = .9; ctx.fill(flowF); ctx.globalAlpha = 1;   // data passing in front
 
-    if (scanA > 0) drawScanFront(cx, cy, sweep, scanA, reduced ? 0 : T);
+    if (scanA > 0) {   // the real Lepide mark (assets/brand/lepide-mark.svg), solid, in the logo blue
+      ctx.globalAlpha = scanA; ctx.fillStyle = '#2E98D4'; mark(ctx, cx - S / 2 + 24 * S / 48, cy - S / 2 + 23.5 * S / 48, 13.5 * S / 48); ctx.globalAlpha = 1;
+      drawScanFront(cx, cy, sweep, scanA, reduced ? 0 : T);
+    }
     // pointer: a scanner ring that threads the particles it touches
     if (hover && !reduced) {
       ctx.lineWidth = 1;
