@@ -695,3 +695,12 @@ a:hover .nv-arc svg{transform:translate(1px,-1px)}
   .nvm-more{margin-left:10px}
   .nvm-ft{flex-direction:column; gap:10px; padding:12px 10px 0}
 }
+
+/* ---------- pale blue bar (Dec 2026): the whole bar sits on Lepide's pale blue, items are plain text on it ---------- */
+html:not(.nv-open) .nv[data-t="l"] .nv-bar::before,.nv-bar::before{background:#E3EEFB; box-shadow:none}
+@media (min-width: 1121px){
+  .nv-items{padding:0; background:none; box-shadow:none}
+  .nv-items > li:not(.nv-ink):not(.nv-mcta)::before{display:none}
+  .nv-ink{top:0; bottom:0; left:0; transform:translateX(var(--ix,0px))}
+  .nv-it{color:var(--nv-blue); font-weight:700}
+}
