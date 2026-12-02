@@ -1,5 +1,5 @@
 /* The Lepide line system: the layout grid made visible, like a technical drawing, on structured blocks only.
-   Full-bleed hairlines, dashed dividers, + marks where lines cross, and one sky-blue accent line in the closing CTA.
+   Full-bleed hairlines, dashed dividers and + marks where lines cross. Not on FAQs or the closing CTA.
    Lines fade in as a block scrolls into view and never move after that. On phones only the hairlines stay.
    Styles: the "line system" block in assets/site.css (inline on the homepage). */
 (() => {
@@ -36,14 +36,6 @@
     el('ln-h', { left: px(cx - R - 60), width: px(2 * R + 120), top: px(cy) }, L); el('ln-v', { left: px(cx), top: px(Math.max(0, cy - R - 40)), height: px(Math.min(h, 2 * R + 80)) }, L);
     [[cx - R, cy - R, 'Top', 'Left'], [cx + R - s, cy - R, 'Top', 'Right'], [cx - R, cy + R - s, 'Bottom', 'Left'], [cx + R - s, cy + R - s, 'Bottom', 'Right']].forEach(([l, t, a, b]) => { const c = el('ln-cor', { left: px(l), top: px(t), width: px(s), height: px(s) }, L); c.style['border' + a + 'Width'] = '1px'; c.style['border' + b + 'Width'] = '1px'; });
   }
-  // the closing CTA on every page: two faint frame lines and the one sky-blue line running down into the heading or the mark
-  function final(sec) {
-    const head = sec && sec.querySelector('.head'); if (!head) return;
-    const L = layer(sec), sr = sec.getBoundingClientRect(), hr = head.getBoundingClientRect(), H = sr.height, cx = sr.width / 2, half = Math.min(hr.width / 2 + 48, sr.width / 2 - 16);
-    if (!narrow()) { el('ln-v solid', { left: px(cx - half), top: '0', height: px(H) }, L); el('ln-v solid', { left: px(cx + half), top: '0', height: px(H) }, L); el('ln-plus', { left: px(cx - half), top: px(hr.bottom - sr.top + 40) }, L); el('ln-plus', { left: px(cx + half), top: px(hr.bottom - sr.top + 40) }, L); }
-    const mz = sec.querySelector('#markZone'), end = (mz ? mz.getBoundingClientRect().top : hr.top) - sr.top - 18;
-    if (end > 24) { el('ln-v accent', { left: px(cx), top: '0', height: px(end) }, L); el('ln-plus accent', { left: px(cx), top: px(end) }, L); }
-  }
   const $ = (s) => document.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   function build() {
     const st = $('#problem .stats'); if (st) grid(st, $$('.stat', st), true);
@@ -53,7 +45,6 @@
     $$('.pb-list').forEach((n) => grid(n, $$(':scope > li', n), true));
     $$('.dx-outcomes').forEach((n) => grid(n, $$(':scope > li', n), false));
     $$('.dx-cmp').forEach(corners);
-    $$('section.final').forEach(final);
     hosts.forEach((h) => io.observe(h));
   }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const L = e.target.querySelector(':scope > .ln-layer'); L && L.classList.add('ln-in'); } }), { threshold: .15 });
