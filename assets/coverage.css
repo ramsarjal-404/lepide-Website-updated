@@ -147,6 +147,8 @@
   mask:radial-gradient(circle at 0 calc(100% - 66px),transparent 11px,#000 11.5px) left/51% 100% no-repeat, radial-gradient(circle at 100% calc(100% - 66px),transparent 11px,#000 11.5px) right/51% 100% no-repeat;
   transition:transform 350ms var(--ease-out)}
 .ft-c::after{content:""; position:absolute; left:20px; right:20px; top:calc(100% - 66px); border-top:2px dashed rgba(28,69,153,.28)}
+/* a soft shadow behind the cards: drawn on the row, so it follows the ticket shape (a box-shadow on the card would be cut off by its mask) */
+.ft:has(> .ft-c){filter:drop-shadow(0 12px 18px rgba(16,36,71,.08)) drop-shadow(0 2px 4px rgba(16,36,71,.05))}
 .ft-c:hover{box-shadow:inset 0 0 0 1.5px #1C4599}
 .ft-c:hover{transform:translateY(-4px) rotate(-1deg)}
 .ft-k{font-size:var(--fs-eyebrow); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#1C4599}
