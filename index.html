@@ -393,6 +393,7 @@ main{position:relative; z-index:1}
 .jr-step.is-active .jr-bar{animation:jrFill var(--jr-cycle) linear forwards}
 .jr.is-held .jr-step.is-active .jr-bar, .jr.is-static .jr-step.is-active .jr-bar{animation:none; transform:scaleX(1)}
 @keyframes jrFill{to{transform:scaleX(1)}}
+@media (max-width: 1099px){ #products .jr-video{margin-top:120px} #products .jr-ctas{margin-top:120px} }   /* room for the six dot rings above and below the video */
 .jr-ctas{position:relative; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:16px; margin-top:clamp(44px,5vw,68px); padding-inline:var(--gutter)}
 /* isometric step art: one blue stroke, lit top faces */
 .jr-art{stroke:var(--jr-blue); stroke-width:1.3; stroke-linejoin:round; stroke-linecap:round}
@@ -1341,14 +1342,14 @@ html.lenis, html.lenis body{height:auto}
     // 3 · six tools, one platform: six small dot rings (the six tools) sit out at the sides, three each side; a dotted
     //     stream runs from each into the video frame, and a fine dotted halo traces the frame itself (the one platform).
     //     Positions are a lattice; every particle takes one, and the spare particles stack exactly on it, so it stays crisp.
-    //     On narrow screens the dots hang loose behind the section.
+    //     On narrow screens the same picture turns upright: three rings above the video and three below, each dropping into the halo.
     seed = 41;
     for (let i = 0; i < N; i++) group[i * 2 + 1] = -1;
     const pr = relRect(secs[3], anchors[3]), frame = $('#products .jr-video-frame'), head = $('#products .jr-head');
-    if (frame && head && vw >= 1100) {
-      const lr = relRect(frame, anchors[3]), pts = [], halo = [], W = pr.x + pr.w;
+    if (frame && head) {
+      const lr = relRect(frame, anchors[3]), pts = [], halo = [], W = pr.x + pr.w, wide = vw >= 1100, rk = wide ? 1 : .55;
       // the halo: two rows of dots following the frame's rounded corners, just outside it
-      for (const [off, gap] of [[14, 5], [24, 8], [34, 13]]) {
+      for (const [off, gap] of (wide ? [[14, 5], [24, 8], [34, 13]] : [[7, 4], [12, 6]])) {
         const x0 = lr.x - off, y0 = lr.y - off, w = lr.w + off * 2, h = lr.h + off * 2, R = 20 + off, sw = w - 2 * R, sh = h - 2 * R, arc = Math.PI * R / 2, len = 2 * (sw + sh) + 4 * arc;
         for (let d = 0; d < len; d += gap) {
           let t = d, q;
@@ -1361,16 +1362,21 @@ html.lenis, html.lenis body{height:auto}
       }
       // the six tools: a ring of dots round a small dotted core, out in the margins
       const nodes = [], ys = [.2, .5, .8], gutL = lr.x - 24, gutR = W - (lr.x + lr.w + 24);
-      ys.forEach((fy, k) => { const ix = k === 1 ? .34 : .5; nodes.push([pr.x + gutL * ix, lr.y + lr.h * fy, -1, fy]); nodes.push([W - gutR * ix, lr.y + lr.h * fy, 1, fy]); });
+      if (wide) ys.forEach((fy, k) => { const ix = k === 1 ? .34 : .5; nodes.push([pr.x + gutL * ix, lr.y + lr.h * fy, -1, fy]); nodes.push([W - gutR * ix, lr.y + lr.h * fy, 1, fy]); });
+      else ys.forEach((fx) => { nodes.push([lr.x + lr.w * fx, lr.y - 80, -1, fx]); nodes.push([lr.x + lr.w * fx, lr.y + lr.h + 80, 1, fx]); });   // phones and tablets: three above the video, three below
       const ring = [];
       nodes.forEach(([cx, cy]) => {
-        for (const [rr, m] of [[32, 34], [23, 26], [14, 17]]) for (let k = 0; k < m; k++) { const a = k / m * Math.PI * 2 + rr; ring.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); }
-        for (let gy = -6; gy <= 6; gy += 4) for (let gx = -6; gx <= 6; gx += 4) if (gx * gx + gy * gy <= 50) ring.push([cx + gx, cy + gy]);
+        for (const [rr, m] of [[32, 34], [23, 26], [14, 17]]) { const mm = Math.round(m * (wide ? 1 : .7)); for (let k = 0; k < mm; k++) { const a = k / mm * Math.PI * 2 + rr; ring.push([cx + Math.cos(a) * rr * rk, cy + Math.sin(a) * rr * rk]); } }
+        if (wide) { for (let gy = -6; gy <= 6; gy += 4) for (let gx = -6; gx <= 6; gx += 4) if (gx * gx + gy * gy <= 50) ring.push([cx + gx, cy + gy]); } else ring.push([cx, cy], [cx - 3, cy], [cx + 3, cy], [cx, cy - 3], [cx, cy + 3]);
       });
       // a dotted stream from each tool into the frame's nearer edge, landing at the same height band
       const bez = (c, t) => { const r = 1 - t, a = r * r * r, b = 3 * r * r * t, d = 3 * r * t * t, e = t * t * t; return [a * c[0] + b * c[2] + d * c[4] + e * c[6], a * c[1] + b * c[3] + d * c[5] + e * c[7]]; };
       const stream = [];
-      nodes.forEach(([cx, cy, side, fy]) => {
+      if (!wide) nodes.forEach(([cx, cy, side]) => {   // short drops straight into the halo's top or bottom edge
+        const sy = cy - side * 22, ey = side < 0 ? lr.y - 12 : lr.y + lr.h + 12, n = Math.max(4, Math.round(Math.abs(ey - sy) / 4));
+        for (let k = 1; k < n; k++) stream.push([cx, sy + (ey - sy) * k / n]);
+      });
+      else nodes.forEach(([cx, cy, side, fy]) => {
         const sx = cx - side * 38, ex = side < 0 ? lr.x - 14 : lr.x + lr.w + 14, ey = lr.y + lr.h * (.35 + .3 * fy), mx = (sx + ex) / 2;
         const c = [sx, cy, mx, cy, mx, ey, ex, ey], n = Math.max(8, Math.round(Math.abs(ex - sx) / 4.5));
         for (let k = 1; k < n; k++) stream.push(bez(c, k / n));
