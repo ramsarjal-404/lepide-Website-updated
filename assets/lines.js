@@ -33,7 +33,7 @@
   // homepage hero: faint guide lines through the globe's centre and viewfinder corners round it
   function hero(f) {
     if (!f) return; const L = layer(f), w = f.clientWidth, h = f.clientHeight, cx = w / 2, cy = h / 2, R = Math.min(w, h * 1.1) * .62 * .8, s = narrow() ? 12 : 16;
-    el('ln-h', { left: px(cx - R - 60), width: px(2 * R + 120), top: px(cy) }, L); el('ln-v', { left: px(cx), top: px(Math.max(0, cy - R - 40)), height: px(Math.min(h, 2 * R + 80)) }, L);
+    const hl = Math.max(0, cx - R - 60); el('ln-h', { left: px(hl), width: px(Math.min(w, cx + R + 60) - hl), top: px(cy) }, L); el('ln-v', { left: px(cx), top: px(Math.max(0, cy - R - 40)), height: px(Math.min(h, 2 * R + 80)) }, L);
     [[cx - R, cy - R, 'Top', 'Left'], [cx + R - s, cy - R, 'Top', 'Right'], [cx - R, cy + R - s, 'Bottom', 'Left'], [cx + R - s, cy + R - s, 'Bottom', 'Right']].forEach(([l, t, a, b]) => { const c = el('ln-cor', { left: px(l), top: px(t), width: px(s), height: px(s) }, L); c.style['border' + a + 'Width'] = '1px'; c.style['border' + b + 'Width'] = '1px'; });
   }
   const $ = (s) => document.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
