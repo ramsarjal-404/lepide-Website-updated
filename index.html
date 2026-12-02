@@ -1338,22 +1338,46 @@ html.lenis, html.lenis body{height:auto}
       put(2, i, q[0], q[1]); flow.set([0, 0, -1, 0], i * 4);
     }
 
-    // 3 · the platform: the dots string themselves along the diagram's fan lines (raw data in on the left, clean signal out on
-    //     the right), the same curves the diagram's canvas runs its data along; on narrow screens they hang loose behind the steps
+    // 3 · six tools, one platform: six small dot rings (the six tools) sit out at the sides, three each side; a dotted
+    //     stream runs from each into the video frame, and a fine dotted halo traces the frame itself (the one platform).
+    //     Positions are a lattice; every particle takes one, and the spare particles stack exactly on it, so it stays crisp.
+    //     On narrow screens the dots hang loose behind the section.
     seed = 41;
     for (let i = 0; i < N; i++) group[i * 2 + 1] = -1;
     const pr = relRect(secs[3], anchors[3]), frame = $('#products .jr-video-frame'), head = $('#products .jr-head');
     if (frame && head && vw >= 1100) {
-      const lr = relRect(frame, anchors[3]), hb = relRect(head, anchors[3]);
-      // the strings run in to the video frame's left edge and out of its right edge, at its middle
-      const y = lr.y + lr.h / 2, x0 = lr.x - 12, x1 = lr.x + lr.w + 12, up = y - (hb.y + hb.h + 20), down = pr.h - 20 - y, W = pr.x + pr.w, LINES = 24, curves = [];
-      for (let k = 0; k < LINES; k++) {
-        const f = k / (LINES - 1) * 2 - 1, span = f < 0 ? up : down, ly = y + f * span;
-        curves.push([pr.x, ly, x0 * .38, ly, x0 * .8, y + f * span * .1, x0, y], [x1, y, x1 + (W - x1) * .2, y + f * span * .1, x1 + (W - x1) * .62, ly, W, ly]);
+      const lr = relRect(frame, anchors[3]), pts = [], halo = [], W = pr.x + pr.w;
+      // the halo: two rows of dots following the frame's rounded corners, just outside it
+      for (const [off, gap] of [[14, 5], [24, 8], [34, 13]]) {
+        const x0 = lr.x - off, y0 = lr.y - off, w = lr.w + off * 2, h = lr.h + off * 2, R = 20 + off, sw = w - 2 * R, sh = h - 2 * R, arc = Math.PI * R / 2, len = 2 * (sw + sh) + 4 * arc;
+        for (let d = 0; d < len; d += gap) {
+          let t = d, q;
+          if (t < sw) q = [x0 + R + t, y0]; else if ((t -= sw) < arc) { const a = -Math.PI / 2 + t / R; q = [x0 + w - R + Math.cos(a) * R, y0 + R + Math.sin(a) * R]; }
+          else if ((t -= arc) < sh) q = [x0 + w, y0 + R + t]; else if ((t -= sh) < arc) { const a = t / R; q = [x0 + w - R + Math.cos(a) * R, y0 + h - R + Math.sin(a) * R]; }
+          else if ((t -= arc) < sw) q = [x0 + w - R - t, y0 + h]; else if ((t -= sw) < arc) { const a = Math.PI / 2 + t / R; q = [x0 + R + Math.cos(a) * R, y0 + h - R + Math.sin(a) * R]; }
+          else if ((t -= arc) < sh) q = [x0, y0 + h - R - t]; else { t -= sh; const a = Math.PI + t / R; q = [x0 + R + Math.cos(a) * R, y0 + R + Math.sin(a) * R]; }
+          halo.push(q);
+        }
       }
+      // the six tools: a ring of dots round a small dotted core, out in the margins
+      const nodes = [], ys = [.2, .5, .8], gutL = lr.x - 24, gutR = W - (lr.x + lr.w + 24);
+      ys.forEach((fy, k) => { const ix = k === 1 ? .34 : .5; nodes.push([pr.x + gutL * ix, lr.y + lr.h * fy, -1, fy]); nodes.push([W - gutR * ix, lr.y + lr.h * fy, 1, fy]); });
+      const ring = [];
+      nodes.forEach(([cx, cy]) => {
+        for (const [rr, m] of [[32, 34], [23, 26], [14, 17]]) for (let k = 0; k < m; k++) { const a = k / m * Math.PI * 2 + rr; ring.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); }
+        for (let gy = -6; gy <= 6; gy += 4) for (let gx = -6; gx <= 6; gx += 4) if (gx * gx + gy * gy <= 50) ring.push([cx + gx, cy + gy]);
+      });
+      // a dotted stream from each tool into the frame's nearer edge, landing at the same height band
       const bez = (c, t) => { const r = 1 - t, a = r * r * r, b = 3 * r * r * t, d = 3 * r * t * t, e = t * t * t; return [a * c[0] + b * c[2] + d * c[4] + e * c[6], a * c[1] + b * c[3] + d * c[5] + e * c[7]]; };
-      const per = Math.ceil(NTOTAL / curves.length);   // every particle and its transit partner: twice the beads on each string
-      for (let i = 0; i < NTOTAL; i++) { const c = curves[i % curves.length], t = Math.min(1, (Math.floor(i / curves.length) + .5 + (rng() - .5) * .3) / per); const q = bez(c, t * .97); put(3, i, q[0], q[1]); }
+      const stream = [];
+      nodes.forEach(([cx, cy, side, fy]) => {
+        const sx = cx - side * 38, ex = side < 0 ? lr.x - 14 : lr.x + lr.w + 14, ey = lr.y + lr.h * (.35 + .3 * fy), mx = (sx + ex) / 2;
+        const c = [sx, cy, mx, cy, mx, ey, ex, ey], n = Math.max(8, Math.round(Math.abs(ex - sx) / 4.5));
+        for (let k = 1; k < n; k++) stream.push(bez(c, k / n));
+      });
+      pts.push(...halo, ...ring, ...stream);
+      const order = shuffle(Array.from({ length: NTOTAL }, (_, i) => i));
+      order.forEach((i, k) => { const q = pts[k % pts.length]; put(3, i, q[0], q[1]); });
     } else {
       for (let i = 0; i < NTOTAL; i++) put(3, i, pr.x + rng() * pr.w, pr.y + pr.h * (.15 + .8 * rng()));
     }
