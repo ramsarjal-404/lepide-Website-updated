@@ -1,4 +1,4 @@
-/* 404 page: a radar that sweeps and finds nothing, then the pages people usually want. */
+/* 404 page: a small Shield catch game beside the search, then the pages people usually want. */
 .nf{padding-block:calc(var(--header-h) + clamp(48px,8vh,88px)) clamp(72px,11vh,120px)}
 .nf-top{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:clamp(32px,5vw,72px); align-items:center}
 .nf h1{margin:12px 0 18px; font-size:var(--fs-h1); line-height:var(--lh-h1); letter-spacing:-.032em; font-weight:800}
@@ -6,23 +6,25 @@
 .nf-lede{margin:0 0 28px; max-width:52ch; font-size:var(--fs-intro); line-height:var(--lh-body); color:var(--fg);font-weight:400}
 .nf-ctas{display:flex; flex-wrap:wrap; gap:12px}
 
-.nf-radar{width:100%; max-width:380px; justify-self:center; overflow:visible}
-.nf-radar .ring{fill:none; stroke:rgba(28,69,153,.16); stroke-width:1.2}
-.nf-radar .ring.o{fill:#fff; stroke:rgba(28,69,153,.24); filter:drop-shadow(0 24px 40px rgba(16,36,71,.12))}
-.nf-radar .axis{stroke:rgba(28,69,153,.1); stroke-width:1; stroke-dasharray:3 5}
-.nf-radar .beam{stroke:#2E98D4; stroke-width:2; stroke-linecap:round}
-.nf-radar .sweep{transform-origin:160px 160px; animation:nfSweep 4.8s linear infinite}
-.nf-radar .blip circle{fill:var(--brand-mid); opacity:0}
-.nf-radar .b1 circle{animation:nfBlip 4.8s linear infinite; animation-delay:.55s}
-.nf-radar .b2 circle{animation:nfBlip 4.8s linear infinite; animation-delay:2.95s}
-.nf-radar .core{fill:var(--brand)}
-.nf-radar .code{font:800 34px/1 var(--font); letter-spacing:.08em; fill:var(--ink); text-anchor:middle}
-@keyframes nfSweep{to{transform:rotate(360deg)}}
-@keyframes nfBlip{0%{opacity:.9} 40%{opacity:0} 100%{opacity:0}}
-@media (prefers-reduced-motion: reduce){
-  .nf-radar .sweep,.nf-radar .blip circle{animation:none}
-  .nf-radar .blip circle{opacity:.35}
-}
+/* the Shield catch game panel (assets/nf-game.js) */
+.nfg{position:relative; width:100%; max-width:520px; aspect-ratio:1/1; justify-self:center; border-radius:28px; overflow:hidden; isolation:isolate;
+  background:radial-gradient(120% 90% at 25% 0%,#2556B5 0%,#173F94 46%,#0D2860 100%); box-shadow:0 34px 70px -34px rgba(16,36,71,.6), inset 0 0 0 1px rgba(166,217,245,.16);
+  color:#fff; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; cursor:crosshair}
+.nfg canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
+.nfg-hud{position:absolute; z-index:2; top:16px; left:18px; right:18px; display:flex; justify-content:space-between; gap:12px; font:800 12px/1 var(--font); letter-spacing:.14em; text-transform:uppercase; color:#A6D9F5; pointer-events:none}
+.nfg-hud .h{letter-spacing:.2em; color:#FF8A8A}
+.nfg-ov{position:absolute; z-index:3; inset:0; display:grid; place-content:center; justify-items:center; text-align:center; gap:14px; padding:28px;
+  background:radial-gradient(70% 60% at 50% 50%,rgba(13,40,96,.55),rgba(13,40,96,.82)); transition:opacity .4s, visibility .4s; cursor:default}
+.nfg-ov.off{opacity:0; visibility:hidden; pointer-events:none}
+.nfg-ov.lite{background:radial-gradient(70% 60% at 50% 50%,rgba(13,40,96,.25),rgba(13,40,96,.6))}
+.nfg-k{font:800 12px/1 var(--font); letter-spacing:.16em; text-transform:uppercase; color:#A6D9F5}
+.nfg-big{font:800 clamp(72px,15vw,128px)/.9 var(--font); letter-spacing:-.05em; color:transparent; -webkit-text-stroke:1.6px rgba(166,217,245,.85)}
+.nfg-ov p{margin:0; max-width:32ch; font-size:15.5px; line-height:1.5; color:#DCE7F5}
+.nfg-btn{height:48px; padding:0 24px; border-radius:50px; border:0; background:#fff; color:#1C4599; font:800 15px var(--font); cursor:pointer; box-shadow:0 12px 26px -12px rgba(0,0,0,.5); transition:transform .25s}
+.nfg-btn:hover{transform:translateY(-2px)}
+.nfg-btn:focus-visible{outline:2px solid #A6D9F5; outline-offset:3px}
+.nfg-hint{font-size:12.5px; color:rgba(220,231,245,.72)}
+@media (max-width:860px){ .nfg{max-width:none; aspect-ratio:auto; height:clamp(380px,112vw,520px)} }
 
 .nf-h{margin:clamp(56px,9vh,96px) 0 16px; font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
 .nf-links{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(24px,4vw,56px); border-top:1px solid var(--line)}
@@ -38,7 +40,6 @@
 
 @media (max-width:860px){
   .nf-top{grid-template-columns:1fr}
-  .nf-radar{max-width:180px; order:-1; justify-self:start}
   .nf-links{grid-template-columns:1fr}
 }
 .nf-search{display:flex; flex-wrap:wrap; gap:10px; max-width:560px; margin:0 0 18px}
