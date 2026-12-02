@@ -625,5 +625,235 @@
   "t": 28,
   "W": 764,
   "H": 573
+ },
+ "active-directory-security-tool-story-2.svg": {
+  "page": "active-directory-security-tool.html",
+  "alt": "Screenshot of the Lepide console: Who has admin rights (Easily audit the structure of your Active Directory)",
+  "bw": 584.3,
+  "bh": 320,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 376
+ },
+ "active-directory-security-tool-story-1.svg": {
+  "page": "active-directory-security-tool.html",
+  "alt": "Screenshot of the Lepide console: All object changes (Track and store all Active Directory events for future investigations)",
+  "bw": 584.3,
+  "bh": 334.2,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 391
+ },
+ "data-access-governance-story-4.svg": {
+  "page": "data-access-governance.html",
+  "alt": "Screenshot of the Lepide console: Permission changes (Keep on top of permission changes)",
+  "bw": 584.3,
+  "bh": 334.2,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 391
+ },
+ "data-access-governance-story-3.svg": {
+  "page": "data-access-governance.html",
+  "alt": "Screenshot of the Lepide console: Excessive permissions (Remediate over-permissioned users)",
+  "bw": 584.3,
+  "bh": 320,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 376
+ },
+ "data-access-governance-story-2.svg": {
+  "page": "data-access-governance.html",
+  "alt": "Screenshot of the Lepide console: Effective permissions · \\\\fs01\\Finance (Analyze effective permissions)",
+  "bw": 584.3,
+  "bh": 320,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 376
+ },
+ "data-access-governance-story-1.svg": {
+  "page": "data-access-governance.html",
+  "alt": "Screenshot of the Lepide console: Sensitive files and folders (Discover sensitive data)",
+  "bw": 584.3,
+  "bh": 346.7,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 403
+ },
+ "detect-and-prevent-insider-threats-story-5.svg": {
+  "page": "detect-and-prevent-insider-threats.html",
+  "alt": "Screenshot of the Lepide console: Compliance dashboard (Dedicated compliance dashboards)",
+  "bw": 584.3,
+  "bh": 320,
+  "l": 28,
+  "t": 28,
+  "W": 656,
+  "H": 376
+ },
+ "detect-and-prevent-insider-threats-story-4.svg": {
+  "page": "detect-and-prevent-insider-threats.html",
+  "alt": "Screenshot of the Lepide console: Threat model: mass file access (Automate threat response and containment)",
+  "bw": 584.3,
+  "bh": 342.8,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 399
+ },
+ "detect-and-prevent-insider-threats-story-3.svg": {
+  "page": "detect-and-prevent-insider-threats.html",
+  "alt": "Screenshot of the Lepide console: Audit trail · Lou.Bloom (Investigate incidents with full audit trails)",
+  "bw": 584.3,
+  "bh": 334.2,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 391
+ },
+ "detect-and-prevent-insider-threats-story-2.svg": {
+  "page": "detect-and-prevent-insider-threats.html",
+  "alt": "Screenshot of the Lepide console: Least privilege policy (Enforce least privilege to reduce risk)",
+  "bw": 584.3,
+  "bh": 320,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 376
+ },
+ "detect-and-prevent-insider-threats-story-1.svg": {
+  "page": "detect-and-prevent-insider-threats.html",
+  "alt": "Screenshot of the Lepide console: File reads · Lou.Bloom (Monitor the behavior of your privileged users)",
+  "bw": 584.3,
+  "bh": 320,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 376
+ },
+ "microsoft-365-copilot-security-story-3.svg": {
+  "page": "microsoft-365-copilot-security.html",
+  "alt": "Screenshot of the Lepide console: High-risk prompt detected (Copilot threat detection)",
+  "bw": 584.3,
+  "bh": 342.8,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 399
+ },
+ "microsoft-365-copilot-security-story-2.svg": {
+  "page": "microsoft-365-copilot-security.html",
+  "alt": "Screenshot of the Lepide console: Copilot users (Monitor Copilot access)",
+  "bw": 584.3,
+  "bh": 320,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 376
+ },
+ "microsoft-365-copilot-security-story-1.svg": {
+  "page": "microsoft-365-copilot-security.html",
+  "alt": "Screenshot of the Lepide console: Copilot conversation (Spot data access with complete conversation visibility)",
+  "bw": 584.3,
+  "bh": 320,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 376
+ },
+ "ransomware-protection-solution-story-9.svg": {
+  "page": "ransomware-protection-solution.html",
+  "alt": "Screenshot of the Lepide console: Incident report (Report with confidence)",
+  "bw": 584.3,
+  "bh": 335.7,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 392
+ },
+ "ransomware-protection-solution-story-8.svg": {
+  "page": "ransomware-protection-solution.html",
+  "alt": "Screenshot of the Lepide console: Classified files under threat (Identify the potential damage)",
+  "bw": 584.3,
+  "bh": 346.7,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 403
+ },
+ "ransomware-protection-solution-story-7.svg": {
+  "page": "ransomware-protection-solution.html",
+  "alt": "Screenshot of the Lepide console: Threat model: ransomware (Dedicated ransomware threat model)",
+  "bw": 584.3,
+  "bh": 342.8,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 399
+ },
+ "ransomware-protection-solution-story-6.svg": {
+  "page": "ransomware-protection-solution.html",
+  "alt": "Screenshot of the Lepide console: Anomaly · Ash.Williams (Identify changes in user behavior)",
+  "bw": 584.3,
+  "bh": 335.1,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 392
+ },
+ "ransomware-protection-solution-story-5.svg": {
+  "page": "ransomware-protection-solution.html",
+  "alt": "Screenshot of the Lepide console: Files and folders renamed (Spot files being renamed)",
+  "bw": 584.3,
+  "bh": 334.2,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 391
+ },
+ "ransomware-protection-solution-story-4.svg": {
+  "page": "ransomware-protection-solution.html",
+  "alt": "Screenshot of the Lepide console: Failed file reads · last hour (Detect failed file reads)",
+  "bw": 584.3,
+  "bh": 320,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 376
+ },
+ "ransomware-protection-solution-story-3.svg": {
+  "page": "ransomware-protection-solution.html",
+  "alt": "Screenshot of the Lepide console: Open shares (Open shares)",
+  "bw": 584.3,
+  "bh": 320,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 376
+ },
+ "ransomware-protection-solution-story-2.svg": {
+  "page": "ransomware-protection-solution.html",
+  "alt": "Screenshot of the Lepide console: Excessive permissions by user (Users with excessive permissions)",
+  "bw": 584.3,
+  "bh": 320,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 376
+ },
+ "ransomware-protection-solution-story-1.svg": {
+  "page": "ransomware-protection-solution.html",
+  "alt": "Screenshot of the Lepide console: Inactive users (Identify and disable inactive users)",
+  "bw": 584.3,
+  "bh": 320,
+  "l": 28,
+  "t": 28,
+  "W": 641,
+  "H": 376
  }
 }
