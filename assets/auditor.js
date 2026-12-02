@@ -57,6 +57,7 @@
 
   // ---------- reusable report: sortable columns, a filter per column, a real empty state ----------
   function report(el, cfg) {
+    if (!el) return;   // the visual is a still screenshot now (tools/stage_svg.py)
     let sort = -1, dir = 1; const f = cfg.cols.map(() => '');
     el.innerHTML = `<div class="cx-card"><div class="cx-rhead"><h4>${esc(cfg.title)}</h4><span class="cx-chip info">${esc(cfg.source)}</span><span class="cx-chip sp cnt"></span></div>
       <div class="cx-tw"><table class="cx-t"><thead><tr>${cfg.cols.map((c, i) => `<th scope="col"${cfg.w && cfg.w[i] ? ` style="width:${cfg.w[i]}"` : ''}><button type="button" data-s="${i}">${esc(c)} <em></em></button></th>`).join('')}</tr>
@@ -335,4 +336,20 @@
     });
   });
   wall.addEventListener('pointerleave', () => tiles.forEach(t => ['--s', '--tx', '--ty'].forEach(p => t.style.removeProperty(p))));
+})();
+
+/* still screenshots switched by the tabs beside them (tools/stage_svg.py): one image per tab, the selected tab's image shows */
+(() => {
+  document.querySelectorAll('.au-shot[data-tabs]').forEach(fig => {
+    const sec = fig.closest('section'), imgs = [...fig.querySelectorAll('img')];
+    const tl = sec && [...sec.querySelectorAll('[role=tablist]')].find(t => !fig.contains(t)); if (!tl) return;
+    const tabs = [...tl.querySelectorAll('[role=tab]')];
+    const pick = (i, focus) => { tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+      imgs.forEach((im, k) => { im.hidden = k !== i; }); if (focus) tabs[i].focus(); };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(i));
+      t.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return;
+        e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); });
+    });
+  });
 })();

@@ -672,7 +672,19 @@ a:hover .nv-arc svg{transform:translate(1px,-1px)}
   .nv-pm-plat{margin-left:0; flex-direction:column; gap:2px}
 }
 
-/* ---------- minimal menu (tools/nav_minimal.py): four menus, two plain columns each ---------- */
+/* ---------- pale blue bar (Dec 2026): the whole bar sits on Lepide's pale blue, items are plain text on it ---------- */
+html:not(.nv-open) .nv[data-t="l"] .nv-bar::before,.nv-bar::before{background:#E3EEFB; box-shadow:none}
+@media (min-width: 1121px){
+  .nv-items{padding:0; background:none; box-shadow:none}
+  .nv-items > li:not(.nv-ink):not(.nv-mcta)::before{display:none}
+  .nv-ink{top:0; bottom:0; left:0; transform:translateX(var(--ix,0px))}
+  .nv-it{color:var(--nv-blue); font-weight:700}
+}
+/* Book a demo in the bar: white with Lepide-blue text on the pale blue bar */
+.nv-cta,html:not(.nv-open) .nv[data-t="l"] .nv-cta{background:#fff; color:var(--nv-blue); box-shadow:0 0 0 1px rgba(28,69,153,.18)}
+.nv-cta:hover,html:not(.nv-open) .nv[data-t="l"] .nv-cta:hover{background:#fff; color:#153675; box-shadow:0 0 0 1.5px var(--nv-blue)}
+
+/* ---------- header menu (tools/nav_minimal.py): the review deck's menu, two plain columns per panel ---------- */
 .nvm{padding:22px 26px 18px}
 .nvm-cols{display:flex; gap:34px}
 .nvm-col{min-width:196px}
@@ -688,19 +700,36 @@ a:hover .nv-arc svg{transform:translate(1px,-1px)}
 .nvm-ft a{font-size:13.5px; font-weight:700; color:var(--nv-blue); text-decoration:none}
 .nvm-more span,.nvm-ft a span{display:inline-block; transition:transform 200ms var(--nv-out)}
 .nvm-more:hover span,.nvm-ft a:hover span{transform:translateX(3px)}
+/* the small row above the bar: Search, Customer Portal | Support | Contact Us. It folds away once the page scrolls. */
+/* it sits above the blue bar, straight on the page */
+.nv-top{position:relative; display:flex; justify-content:flex-end; align-items:center; gap:14px; height:32px; margin-bottom:6px; padding:0 22px; font-size:12.5px; transition:height 300ms var(--nv-out),margin 300ms var(--nv-out),opacity 200ms}
+/* no backing: its text follows the section behind it, dark on light sections and white on dark ones (nv.js sets .nv-top-d) */
+.nv-top .nv-search,.nv-tl a{transition:color 250ms}
+.nv.nv-top-d .nv-top .nv-search,.nv.nv-top-d .nv-tl a{color:#fff}
+.nv.nv-top-d .nv-tl a + a::before{color:rgba(255,255,255,.5)}
+.nv.nv-top-d .nv-tl a:hover,.nv.nv-top-d .nv-tl a[aria-current="page"]{color:#BFE0F7}
+.nv-top .nv-search{height:24px; padding:0 4px; gap:5px; font-size:12.5px; font-weight:600}
+.nv-top .nv-search svg{width:13px; height:13px}
+.nv-tl{display:flex; align-items:center}
+.nv-tl a{color:var(--nv-ink); text-decoration:none; font-weight:600; padding:2px 0}
+.nv-tl a + a::before{content:"|"; margin:0 10px; color:#9AA8BF; font-weight:400}
+.nv-tl a:hover,.nv-tl a[aria-current="page"]{color:var(--nv-blue)}
+.nv{top:env(safe-area-inset-top,0px); transition:top 300ms var(--nv-out)}
+html.nv-scrolled .nv{top:calc(14px + env(safe-area-inset-top,0px))}
+html.nv-scrolled .nv-top{height:0; margin-bottom:0; opacity:0; pointer-events:none}
+html.nv-scrolled .nv-top *{visibility:hidden}
+.nv-panel{top:calc(66px + var(--nv-toph,38px))}
+html.nv-scrolled .nv-panel{--nv-toph:0px}
+@media (min-width: 1121px){
+  .nv-menu{justify-content:flex-start; margin-left:26px}
+  .nv-it{padding:0 14px}
+}
 @media (max-width: 1120px){
+  .nv-top{display:none}
+  .nv{top:calc(10px + env(safe-area-inset-top,0px))}
   .nvm{padding:2px 0 6px}
   .nvm-cols{flex-direction:column; gap:16px}
   .nvm-a{margin:0; padding:8px 10px}
   .nvm-more{margin-left:10px}
   .nvm-ft{flex-direction:column; gap:10px; padding:12px 10px 0}
-}
-
-/* ---------- pale blue bar (Dec 2026): the whole bar sits on Lepide's pale blue, items are plain text on it ---------- */
-html:not(.nv-open) .nv[data-t="l"] .nv-bar::before,.nv-bar::before{background:#E3EEFB; box-shadow:none}
-@media (min-width: 1121px){
-  .nv-items{padding:0; background:none; box-shadow:none}
-  .nv-items > li:not(.nv-ink):not(.nv-mcta)::before{display:none}
-  .nv-ink{top:0; bottom:0; left:0; transform:translateX(var(--ix,0px))}
-  .nv-it{color:var(--nv-blue); font-weight:700}
 }

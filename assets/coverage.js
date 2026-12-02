@@ -57,11 +57,10 @@
     items.forEach((it, k) => {
       const open = k === i, btn = $('.wa-h button', it), body = $('.wa-body', it);
       it.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); body.hidden = !open;
-      if (!open) { $('.wa-scene', it).innerHTML = ''; return; }
-      const tab = D.tabs[k], s = SC[tab.scene.type](tab.scene), pts = $('.wa-pts', it);
-      scene = $('.wa-scene', it); scene.innerHTML = s.html;
-      [pts, scene].forEach(el => { el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); });
-      s.run();
+      const sc = $('.wa-scene', it), pts = $('.wa-pts', it), shot = $('.au-shot', it);   // a still screenshot (tools/stage_svg.py) replaces the live scene
+      if (!open) { if (sc) sc.innerHTML = ''; return; }
+      if (sc) { const tab = D.tabs[k], s = SC[tab.scene.type](tab.scene); scene = sc; sc.innerHTML = s.html; s.run(); }
+      [pts, sc || shot].filter(Boolean).forEach(el => { el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); });
     });
   };
   items.forEach((it, i) => $('.wa-h button', it).addEventListener('click', () => show(it.classList.contains('open') ? -1 : i)));

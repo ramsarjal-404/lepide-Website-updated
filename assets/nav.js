@@ -234,3 +234,24 @@
     items.forEach(x => { x.addEventListener('mouseenter', () => show(x.dataset.pm)); x.addEventListener('focus', () => show(x.dataset.pm)); });
   });
 })();
+
+/* the header's top row (Customer Portal | Support | Contact Us) folds away once the page scrolls (tools/nav_minimal.py) */
+(() => {
+  const nv = document.getElementById('nv'), top = nv && nv.querySelector('.nv-top');
+  // is the section behind the top row dark? (a .dark-band, or a dark background colour on the way up)
+  const dark = () => {
+    if (!top) return false;
+    const r = top.getBoundingClientRect(), x = r.right - 120, y = r.top + r.height / 2;
+    const el = document.elementsFromPoint(x, y).find(n => !nv.contains(n) && n !== document.documentElement);
+    for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
+      if (n.classList.contains('dark-band')) return true;
+      const m = getComputedStyle(n).backgroundColor.match(/[\d.]+/g);
+      if (m && (m[3] === undefined || +m[3] > .5)) return (.2126 * m[0] + .7152 * m[1] + .0722 * m[2]) / 255 < .45;
+    }
+    return false;
+  };
+  let q = 0;
+  const on = () => { document.documentElement.classList.toggle('nv-scrolled', scrollY > 40);
+    cancelAnimationFrame(q); q = requestAnimationFrame(() => nv && nv.classList.toggle('nv-top-d', dark())); };
+  addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); addEventListener('load', () => { on(); setTimeout(on, 400); setTimeout(on, 1500); }); on();
+})();

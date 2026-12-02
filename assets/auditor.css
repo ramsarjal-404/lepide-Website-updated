@@ -407,7 +407,7 @@ section[id]{scroll-margin-top:90px}
 @media (max-width: 1000px){
   .au-hero > .wrap{grid-template-columns:minmax(0,1fr)}
   .au-split, .au-split.rev{grid-template-columns:minmax(0,1fr)}
-  .au-split.rev .au-stage{order:2}
+  .au-split.rev .au-stage,.au-split.rev .au-shot{order:2}
   .au-stick{position:static}
   .pf-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .pf.lead{grid-column:1 / -1}
@@ -464,3 +464,9 @@ section[id]{scroll-margin-top:90px}
 .cvw-t:focus-visible{outline:2px solid #fff; outline-offset:3px}
 @media (max-width: 900px){ .cvw{grid-template-columns:minmax(0,1fr)} }
 @media (max-width: 560px){ .cvw-wall{grid-template-columns:repeat(2,minmax(0,1fr))} .cvw-name{opacity:1; transform:translate(-50%,0); bottom:10px; background:none; color:#102447; font-size:12px} .cvw-t img{width:38%; height:38%; transform:translateY(-8px)} }
+
+/* feature visuals as still screenshots (tools/stage_svg.py): each image is a little larger than the visual's box
+   (room for its shadow), so it is pulled out by that margin and the visual lands exactly where the HTML was */
+.au-shot{margin:0; min-width:0}
+.au-shot img[hidden]{display:none}
+.au-shot img{display:block; width:calc(var(--sw,1) * 100%); max-width:none; height:auto; margin:calc(var(--st,0) * -100%) 0 calc(var(--sb,0) * -100%) calc(var(--sl,0) * -100%)}
