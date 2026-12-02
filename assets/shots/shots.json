@@ -240,26 +240,6 @@
   "W": 764,
   "H": 622
  },
- "lepide-auditor-2.svg": {
-  "page": "lepide-auditor.html",
-  "alt": "Screenshot of the Lepide console: Speed up and simplify IT management with instant visibility and control (Account lockouts)",
-  "bw": 707.2,
-  "bh": 369.8,
-  "l": 28,
-  "t": 28,
-  "W": 764,
-  "H": 426
- },
- "lepide-auditor-1.svg": {
-  "page": "lepide-auditor.html",
-  "alt": "Screenshot of the Lepide console: Fast and simple change audit reports for user directories and file servers (All file server interactions)",
-  "bw": 707.2,
-  "bh": 516.3,
-  "l": 28,
-  "t": 28,
-  "W": 764,
-  "H": 573
- },
  "lepide-detect-3.svg": {
   "page": "lepide-detect.html",
   "alt": "Screenshot of the Lepide console: Advanced AI-led threat detection workflows (Threat detection workflow)",

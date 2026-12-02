@@ -41,6 +41,12 @@ MENU = [
                     ('Meet the team', '', 'meet-the-team.html'), ('News', '', 'news.html'), ('Careers', '', 'careers.html')], None)], []),
   ('Pricing', 'lepide-pricing.html'),
 ]
+CHEV = '<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+# the drawer's quick links (phones): Support, Contact us, Customer portal
+QUICK = ('<div class="nv-quick"><a href="support.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/>'
+         '<path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg>Support</a><a href="contact-us.html"><svg viewBox="0 0 24 24" aria-hidden="true">'
+         '<path d="M5 4.5h14a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-7.5L7 20.5V17H5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z"/></svg>Contact us</a><a href="customer-portal.html">'
+         '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg>Customer portal</a></div>')
 TOP = [('Customer Portal', 'customer-portal.html'), ('Support', 'support.html'), ('Contact Us', 'contact-us.html')]
 SEARCH = ('<button class="nv-search" type="button" aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="/"><svg viewBox="0 0 24 24" '
           'aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>Search</span></button>')
@@ -54,7 +60,7 @@ def items(here):
         if isinstance(m[1], str):
             lis.append(f'<li><a class="nv-it" href="{m[1]}"{" aria-current=\"page\"" if m[1] == here else ""}>{e(m[0])}</a></li>')
         else:
-            lis.append(f'<li class="nv-li"><button class="nv-it" type="button" aria-expanded="false" aria-controls="nvp-{k}">{e(m[0])}</button></li>'); k += 1
+            lis.append(f'<li class="nv-li"><button class="nv-it" type="button" aria-expanded="false" aria-controls="nvp-{k}">{e(m[0])} {CHEV}</button></li>'); k += 1
     return f'<ul class="nv-items"><li class="nv-ink" aria-hidden="true"></li>{"".join(lis)}<li class="nv-mcta"><a href="lepide-demo.html">Book a demo</a></li></ul>'
 
 def panel(here):
@@ -114,10 +120,12 @@ html.nv-scrolled .nv-top *{visibility:hidden}
 .nv-panel{top:calc(66px + var(--nv-toph,38px))}
 html.nv-scrolled .nv-panel{--nv-toph:0px}
 @media (min-width: 1121px){
+  .nv-it svg{display:none}   /* the deck's bar has no arrows; the phone drawer keeps them */
   .nv-menu{justify-content:flex-start; margin-left:26px}
   .nv-it{padding:0 14px}
 }
 @media (max-width: 1120px){
+  .nv-quick a:nth-child(3){grid-column:1 / -1}
   .nv-top{display:none}
   .nv{top:calc(10px + env(safe-area-inset-top,0px))}
   .nvm{padding:2px 0 6px}
@@ -169,6 +177,7 @@ if __name__ == '__main__':
         h2 = re.sub(r'\s*<button class="nv-search".*?</button>', '', h2, count=1, flags=re.S)
         h2 = re.sub(r'\s*<span class="nv-util">.*?</span>', '', h2, count=1, flags=re.S)
         h2 = re.sub(r'(<header class="nv" id="nv"[^>]*>)', lambda x: x.group(1) + '\n  ' + top(p.name), h2, count=1)
+        h2 = re.sub(r'<div class="nv-quick">.*?</div>', lambda _: QUICK, h2, count=1, flags=re.S)
         h2 = re.sub(r'<ul class="nv-items">.*?</ul>(?=\s*</div>)', lambda _: items(p.name), h2, count=1, flags=re.S)
         h2 = re.sub(r'<div class="nv-panel">.*</div>(?=\s*</header>)', lambda _: panel(p.name), h2, count=1, flags=re.S)
         assert 'nvp-4' in h2 and 'nvp-5' not in h2 and h2.count('nv-search') == 1, p.name

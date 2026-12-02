@@ -79,7 +79,7 @@
 .st-items::before{content:""; position:absolute; left:6px; top:12px; bottom:12px; width:2px; border-radius:2px; background:var(--line)}
 .st-items::after{content:""; position:absolute; left:6px; top:12px; width:2px; height:var(--fill,0%); max-height:calc(100% - 24px); border-radius:2px; background:#1C4599; transition:height 500ms var(--ease-out)}
 .st-i{position:relative; padding:26px 26px 28px; border-radius:22px; border:1px solid transparent; transition:background 400ms, border-color 400ms, opacity 400ms}
-.st-i::before{content:""; position:absolute; left:-27px; top:34px; width:12px; height:12px; border-radius:50%; background:var(--bg); border:2px solid var(--line-strong); transition:background 300ms, border-color 300ms, transform 300ms var(--ease-out)}
+.st-i::before{content:""; box-sizing:border-box; position:absolute; left:-27px; top:34px; width:12px; height:12px; border-radius:50%; background:var(--bg); border:2px solid var(--line-strong); transition:background 300ms, border-color 300ms, transform 300ms var(--ease-out)}
 .st-i.on::before{background:#1C4599; border-color:#1C4599; transform:scale(1.15)}
 .st-h{display:flex; align-items:center; gap:12px; margin-bottom:14px}
 .st-ic{width:40px; height:40px; display:grid; place-items:center; border-radius:12px; background:#EEF5FC; color:#1C4599; font-size:19px; transition:background 300ms, color 300ms}
