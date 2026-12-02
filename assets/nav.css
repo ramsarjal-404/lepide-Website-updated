@@ -671,3 +671,27 @@ a:hover .nv-arc svg{transform:translate(1px,-1px)}
   .nv-pm-f{display:flex; flex-direction:column; align-items:flex-start}
   .nv-pm-plat{margin-left:0; flex-direction:column; gap:2px}
 }
+
+/* ---------- minimal menu (tools/nav_minimal.py): four menus, two plain columns each ---------- */
+.nvm{padding:22px 26px 18px}
+.nvm-cols{display:flex; gap:34px}
+.nvm-col{min-width:196px}
+.nvm-col h4{margin:0 0 8px}
+.nvm-a{display:block; margin:0 -10px; padding:7px 10px; border-radius:10px; color:var(--nv-ink); text-decoration:none; font-size:14px; line-height:1.35; transition:background 160ms,color 160ms}
+.nvm-a b{font-weight:600}
+.nvm-a small{display:block; margin-top:1px; font-size:12.5px; color:var(--nv-muted)}
+.nvm-a:hover,.nvm-a:focus-visible{background:var(--nv-tint); color:var(--nv-blue)}
+.nvm-a[aria-current="page"]{color:var(--nv-blue)}
+.nvm-a[aria-current="page"] b::after{content:""; display:inline-block; width:6px; height:6px; margin-left:7px; border-radius:50%; background:#2E98D4; vertical-align:middle}
+.nvm-more{display:inline-block; margin-top:8px; font-size:13.5px; font-weight:700; color:var(--nv-blue); text-decoration:none}
+.nvm-ft{display:flex; gap:22px; margin-top:16px; padding-top:12px; border-top:1px solid var(--nv-line)}
+.nvm-ft a{font-size:13.5px; font-weight:700; color:var(--nv-blue); text-decoration:none}
+.nvm-more span,.nvm-ft a span{display:inline-block; transition:transform 200ms var(--nv-out)}
+.nvm-more:hover span,.nvm-ft a:hover span{transform:translateX(3px)}
+@media (max-width: 1120px){
+  .nvm{padding:2px 0 6px}
+  .nvm-cols{flex-direction:column; gap:16px}
+  .nvm-a{margin:0; padding:8px 10px}
+  .nvm-more{margin-left:10px}
+  .nvm-ft{flex-direction:column; gap:10px; padding:12px 10px 0}
+}
