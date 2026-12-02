@@ -2,8 +2,9 @@
    The agent only knows Lepide: its knowledge is agent/knowledge/*.md, its rules agent/system-prompt.md.
    tools/elevenlabs_setup.py creates the agent and fills in AGENT_ID below. Empty id = no widget, nothing loads. */
 (() => {
+  const ENABLED = false;           // hidden for now (review asks for HubSpot chat). true = show the assistant again
   const AGENT_ID = 'agent_5001m8k3n9cffjxsvrqkyhm6bah0';
-  if (!AGENT_ID || document.querySelector('elevenlabs-convai')) return;
+  if (!ENABLED || !AGENT_ID ||document.querySelector('elevenlabs-convai')) return;
   if (window.lpHubSpot && window.lpHubSpot.chat) return;   // HubSpot chat is on (assets/hubspot.js): it replaces this assistant
   const el = document.createElement('elevenlabs-convai');
   const attrs = {
