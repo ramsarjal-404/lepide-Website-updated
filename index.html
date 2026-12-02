@@ -715,6 +715,25 @@ html.lenis, html.lenis body{height:auto}
 @media (prefers-reduced-motion: reduce){ .wl-col{animation:none} }
 
 @media (max-width: 480px){ .ft-vitals{grid-template-columns:minmax(0,1fr)} .ft-signup{flex-basis:100%} }
+
+/* ---------- line system: a technical-drawing grid made visible on structured blocks (assets/lines.js draws the lines) ---------- */
+:root{--ln:rgba(20,40,80,.22); --ln-soft:rgba(20,40,80,.12); --ln-mark:rgba(28,69,153,.55); --ln-accent:#2E98D4}
+.ln-host{isolation:isolate}
+.ln-layer{position:absolute; inset:0; pointer-events:none; z-index:-1; opacity:0; transition:opacity 1.2s ease-out}
+.ln-layer.ln-in{opacity:1}
+.ln-h,.ln-v,.ln-plus,.ln-cor{position:absolute; display:block}
+.ln-h{height:1px; background:repeating-linear-gradient(90deg,var(--ln) 0 4px,transparent 4px 8px)}
+.ln-v{width:1px; background:repeating-linear-gradient(180deg,var(--ln) 0 4px,transparent 4px 8px)}
+.ln-h.solid,.ln-v.solid{background:var(--ln-soft)}
+.ln-v.accent{background:repeating-linear-gradient(180deg,var(--ln-accent) 0 5px,transparent 5px 10px); opacity:.75}
+.ln-plus{width:11px; height:11px; margin:-5px 0 0 -5px}
+.ln-plus::before,.ln-plus::after{content:""; position:absolute; background:var(--ln-mark)}
+.ln-plus::before{left:5px; top:0; width:1px; height:11px} .ln-plus::after{top:5px; left:0; height:1px; width:11px}
+.ln-plus.accent::before,.ln-plus.accent::after{background:var(--ln-accent)}
+.ln-cor{width:16px; height:16px; border:0 solid var(--ln-mark)}
+@media (prefers-reduced-motion: reduce){ .ln-layer{transition:none} }
+.stats{padding-block:36px}
+.wl-kpi{padding-block:22px} .wl-kpi li{border-left:0; padding-left:0}
 </style>
 <link rel="stylesheet" href="assets/nav.css?v=20261202k">
 </head>
@@ -2383,5 +2402,6 @@ void main() {
 <script src="assets/smooth-scroll.js?v=20261201g" defer></script>
 <script src="assets/band-shape.js?v=20261201g" defer></script>
 <script src="assets/hubspot.js?v=20261201g" defer></script><script src="assets/voice-agent.js?v=20261202a" defer></script>
+<script src="assets/lines.js?v=20261202a" defer></script>
 </body>
 </html>

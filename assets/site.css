@@ -194,3 +194,26 @@ html.lenis, html.lenis body{height:auto}
 /* the free trial as a quieter third option beside a hero's two buttons (tools/ctas.py) */
 .cta-trial{align-self:center; display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 4px; font-weight:700; font-size:15px; color:var(--ink); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px}
 .cta-trial:hover{text-decoration-thickness:2px}
+
+/* ---------- line system: a technical-drawing grid made visible on structured blocks (assets/lines.js draws the lines) ---------- */
+:root{--ln:rgba(20,40,80,.22); --ln-soft:rgba(20,40,80,.12); --ln-mark:rgba(28,69,153,.55); --ln-accent:#2E98D4}
+.ln-host{isolation:isolate}
+.ln-layer{position:absolute; inset:0; pointer-events:none; z-index:-1; opacity:0; transition:opacity 1.2s ease-out}
+.ln-layer.ln-in{opacity:1}
+.ln-h,.ln-v,.ln-plus,.ln-cor{position:absolute; display:block}
+.ln-h{height:1px; background:repeating-linear-gradient(90deg,var(--ln) 0 4px,transparent 4px 8px)}
+.ln-v{width:1px; background:repeating-linear-gradient(180deg,var(--ln) 0 4px,transparent 4px 8px)}
+.ln-h.solid,.ln-v.solid{background:var(--ln-soft)}
+.ln-v.accent{background:repeating-linear-gradient(180deg,var(--ln-accent) 0 5px,transparent 5px 10px); opacity:.75}
+.ln-plus{width:11px; height:11px; margin:-5px 0 0 -5px}
+.ln-plus::before,.ln-plus::after{content:""; position:absolute; background:var(--ln-mark)}
+.ln-plus::before{left:5px; top:0; width:1px; height:11px} .ln-plus::after{top:5px; left:0; height:1px; width:11px}
+.ln-plus.accent::before,.ln-plus.accent::after{background:var(--ln-accent)}
+.ln-cor{width:16px; height:16px; border:0 solid var(--ln-mark)}
+@media (prefers-reduced-motion: reduce){ .ln-layer{transition:none} }
+.au-trail-note{padding-block:18px; column-gap:56px}
+.pb-list{padding-block:28px}
+.dx-outcomes{padding-block:12px} .dx-outcomes li{background:none; box-shadow:none; border-radius:0; padding:20px 8px}
+.dx-cmp th, .dx-cmp td{border-bottom:1px dashed rgba(20,40,80,.18)!important}
+.dx-cmp td:first-child, .dx-cmp th:first-child{border-right:1px dashed rgba(20,40,80,.18)}
+.dx-facts dl > div{border-bottom:1px dashed rgba(20,40,80,.18); padding-block:10px}
