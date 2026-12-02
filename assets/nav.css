@@ -387,3 +387,13 @@ html.nv-scrolled .nv-panel{--nv-toph:0px}
   .nv-burger[aria-expanded="true"]::before,.nv-burger[aria-expanded="true"]::after{top:18px}
 }
 @media (prefers-reduced-motion: reduce){ .nv-burger,.nv-burger::before,.nv-burger::after{transition:none} }
+
+/* ---------- phone polish: no iPhone zoom on form fields, bigger tap areas, nothing under 12px ---------- */
+@media (max-width:760px){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]), select, textarea{font-size:16px !important}
+  /* taller hit areas; padding and matching negative margin leave the layout where it was */
+  .nv-bar .logo, .ft-brand .logo{padding-block:12px; margin-block:-12px}
+  .arrow-link, .kb-all, .lib-crumb a, .ft-vitals a{padding-block:10px; margin-block:-10px}
+  .pl-link{padding-block:9px 11px; margin-block:-9px}
+  .lib-new, .lib-tt, .pi-tp, .pi-meta time, .pi-meta span, .cs-top b, .cs-pdf, .cs-rk, .in-case small, .wl-card small, .site-footer small, .site-footer h4{font-size:12px}
+}

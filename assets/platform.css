@@ -26,7 +26,7 @@
 @keyframes pmSpin{to{transform:rotate(360deg)}}
 .pm-mods{list-style:none; margin:0; padding:0}
 .pm-mods li{position:absolute; left:calc(40em + 15.5em * cos(var(--a) * 1deg)); top:calc(23.5em + 15.5em * sin(var(--a) * 1deg)); transform:translate(-50%,-50%); z-index:2}
-.pm-mods a{position:relative; display:flex; align-items:center; gap:.6em; padding:.55em 1em .55em .55em; border-radius:5em; background:#fff; color:#121417; text-decoration:none; font-size:1.05em; font-weight:800; white-space:nowrap; box-shadow:0 1em 2.4em -1em rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.4); transition:transform 300ms var(--ease-out), box-shadow 300ms}
+.pm-mods a{position:relative; display:flex; align-items:center; gap:.6em; padding:.55em 1em .55em .55em; border-radius:5em; background:#fff; color:#121417; text-decoration:none; font-size:max(12px,1.05em); font-weight:800; white-space:nowrap; box-shadow:0 1em 2.4em -1em rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.4); transition:transform 300ms var(--ease-out), box-shadow 300ms}
 .pm-mods a .ic{width:2.1em; height:2.1em; padding:.45em; border-radius:50%; background:#EEF5FC; color:#1C4599; transition:background 300ms, color 300ms}
 .pm-mods em{position:absolute; left:50%; top:calc(100% + .6em); transform:translate(-50%,-.3em); padding:.35em .8em; border-radius:.7em; background:#102E72; color:#DCE7F5; font-style:normal; font-weight:600; font-size:.86em; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity 200ms, transform 250ms var(--ease-out); box-shadow:0 0 0 1px rgba(220,231,245,.18)}
 .pm-mods a.on, .pm-mods a:hover, .pm-mods a:focus-visible{transform:translateY(-.25em) scale(1.04); box-shadow:0 1.4em 3em -1em rgba(46,152,212,.7), 0 0 0 .2em rgba(46,152,212,.45)}
@@ -239,7 +239,7 @@
   .pm{aspect-ratio:42/47}
   .pm-in{font-size:calc(100cqw / 42); left:-19em; right:auto; width:64em}
   .pm-srcs, .pm-src-l, .pm-pkt:not(.hot), .pm-mods em{display:none}
-  .pm-mods a{font-size:1.32em}
+  .pm-mods a{font-size:max(12px,1.32em)}
   .pm-core{transform:translate(-50%,-50%) scale(1.15)}
   .pl-vis{height:auto; min-height:220px}
   .pl-files{grid-template-columns:repeat(2,minmax(0,1fr))}

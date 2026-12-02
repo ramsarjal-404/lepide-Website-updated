@@ -11,7 +11,7 @@
 .cs-sec:last-of-type{padding-bottom:clamp(24px,4vh,40px)}
 .cs-h{font-size:13px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#627188; margin:0 0 14px}
 .cs a{color:inherit; text-decoration:none}
-.cs-pdf{font-style:normal; font-size:10.5px; font-weight:800; letter-spacing:.1em; color:#627188; border:1px solid #D3DBEA; border-radius:6px; padding:2px 6px; line-height:1.2}
+.cs-pdf{font-style:normal; font-size:12px; font-weight:800; letter-spacing:.1em; color:#627188; border:1px solid #D3DBEA; border-radius:6px; padding:2px 6px; line-height:1.2}
 /* customer cards */
 .cs-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px}
 .cs-card{display:flex; flex-direction:column; gap:10px; padding:22px; border-radius:18px; background:#fff; border:1px solid #D9E2EC; min-height:210px;
@@ -19,7 +19,7 @@
 .cs-card:hover{transform:translateY(-4px); border-color:#C9D6EE; box-shadow:0 24px 40px -28px rgba(16,36,71,.45)}
 .cs-card:hover .cs-top .cs-ic{background:#1C4599; color:#fff}
 .cs-top{display:flex; align-items:center; gap:8px; color:#1C4599}
-.cs-top b{font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase}
+.cs-top b{font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase}
 .cs-top .cs-pdf{margin-left:auto}
 .cs-top .cs-ic{width:30px; height:30px; padding:6px; border-radius:9px; background:#EEF4FD; transition:background .3s,color .3s}
 .cs-n{font:800 clamp(1.25rem,1rem + .6vw,1.55rem)/1.12 var(--font); letter-spacing:-.02em; color:#102447; margin-top:4px}
@@ -46,7 +46,7 @@
 .cs-rws{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
 .cs-rw{display:flex; flex-direction:column; gap:8px; padding:22px; border-radius:16px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); color:#fff; transition:background .25s,transform .35s cubic-bezier(.16,1,.3,1)}
 .cs-rw:hover{background:rgba(255,255,255,.14); transform:translateY(-3px)}
-.cs-rk{font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#A6D9F5}
+.cs-rk{font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#A6D9F5}
 .cs-rn{font:800 1.6rem/1.1 var(--font); letter-spacing:-.02em; color:#fff}
 .cs-rs{font-size:14px; line-height:1.5; color:#DCE6F7}
 .cs-rw .lib-rm{color:#fff; margin-top:6px}

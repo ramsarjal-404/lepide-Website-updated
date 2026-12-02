@@ -15,7 +15,7 @@
   // an open grid: hairlines above and below, dashed dividers between items in each row, + where lines cross
   function grid(host, items, bleed) {
     if (!host || !items.length) return; const L = layer(host), hr = host.getBoundingClientRect(), H = hr.height;
-    const x0 = bleed ? -hr.left : 0, x1 = bleed ? innerWidth - hr.left : hr.width;
+    const x0 = bleed ? -hr.left : 0, x1 = bleed ? document.documentElement.clientWidth - 1 - hr.left : hr.width;
     el('ln-h solid', { left: px(x0), width: px(x1 - x0), top: '0' }, L); el('ln-h solid', { left: px(x0), width: px(x1 - x0), top: px(H - 1) }, L);
     if (narrow()) return;
     const rows = {}; items.forEach((it) => { const r = it.getBoundingClientRect(); (rows[Math.round(r.top)] ||= []).push(r); });
