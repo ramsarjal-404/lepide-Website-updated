@@ -125,7 +125,7 @@ main{position:relative; z-index:1}
 .hero .sub b{font-weight:700; color:var(--ink)}
 .hero .sub{font-size:clamp(1.05rem, .95rem + .4vw, 1.25rem); max-width:32em}
 .ctas{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
-.hero-field{position:relative; height:clamp(440px, 58vh, 540px); min-width:0; cursor:pointer;
+.hero-field{position:relative; height:clamp(440px, 58vh, 540px); min-width:0;
   -webkit-user-select:none; user-select:none; touch-action:pan-y}
 .hero-field canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
 
@@ -1578,262 +1578,82 @@ html.lenis, html.lenis body{height:auto}
 })();
 </script>
 <script>
-/* Hero art: Lepide AI security. The dots gather into one fixed image, a shield with the Lepide mark, and it stays still.
-   Around it a slow scan sweeps the data: dots light up as the sweep passes, and the risks it finds are named, then fade.
-   Particles shy away from the pointer under a scanner ring. Idle motion is off under reduced motion. Drawing stops off-screen. */
+/* Hero art: the protected world. A dotted globe is the organisation's data; a fine dome closes over it with the Lepide
+   shield and its solid mark at the centre, and AI moves around it in orbit, outside the dome. The globe, dome and mark never change;
+   only the orbiting dots move. The pointer tilts the view a little. Idle motion is off under reduced motion. Drawing stops off-screen. */
 (() => {
   const art = document.getElementById('heroField');
-  const canvas = document.getElementById('heroCanvas');
-  if (!art || !canvas) return;
-  const ctx = canvas.getContext('2d');
+  const cv = document.getElementById('heroCanvas');
+  if (!art || !cv) return;
+  const x = cv.getContext('2d');
   const motionOn = () => (window.lpMotion ? window.lpMotion.on() : !matchMedia('(prefers-reduced-motion: reduce)').matches);
   let reduced = !motionOn();
+  const NAVY = [20, 52, 125], SKY = [46, 152, 212], GREY = [138, 150, 170], TAU = Math.PI * 2, F = 2.8;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const V = { w: 0, h: 0, cx: 0, cy: 0, S: 0, rx: 0, ry: 0, trx: 0, try: 0, sway: 0 };
 
-  /* The images, drawn on a 48-unit grid (outlines 2.6 wide, fine detail about 1) and sampled into dots. `core` is where the pulse starts. */
-  const spark = (o, x, y, r) => o.fill(new Path2D(`M${x} ${y - r}L${x + r * .36} ${y - r * .36}L${x + r} ${y}L${x + r * .36} ${y + r * .36}L${x} ${y + r}L${x - r * .36} ${y + r * .36}L${x - r} ${y}L${x - r * .36} ${y - r * .36}Z`));
-  const dot = (o, x, y, r) => { o.beginPath(); o.arc(x, y, r, 0, Math.PI * 2); o.fill(); };
-  const line = (o, w, ...pts) => { o.lineWidth = w; o.beginPath(); o.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) o.lineTo(pts[i], pts[i + 1]); o.stroke(); };
-  const ring = (o, x, y, r, w) => { o.lineWidth = w; o.beginPath(); o.arc(x, y, r, 0, Math.PI * 2); o.stroke(); };
-  const st = (o, w, d) => { o.lineWidth = w; o.stroke(new Path2D(d)); };
-  // the Lepide mark: two rows of three slanted bars (lepide-mark.svg, 911 x 925 units), centred on (x, y), `size` wide
-  const MARK_BARS = [0, 272.2, 544.4].flatMap((bx) => [0, 496].map((by) => [bx, by]));
-  const mark = (o, x, y, size) => {
-    const k = size / 911, x0 = x - 455.5 * k, y0 = y - 462.5 * k;
-    MARK_BARS.forEach(([bx, by]) => o.fill(new Path2D(`M${x0 + bx * k} ${y0 + by * k}L${x0 + (bx + 187.5) * k} ${y0 + (by + 429) * k}H${x0 + (bx + 366.4) * k}L${x0 + (bx + 180.8) * k} ${y0 + by * k}Z`)));
-  };
-  const MARK_BOX = [24 - 7.4, 23.5 - 7.4, 24 + 7.4, 23.5 + 7.4];   // dots inside this box belong to the mark
-  const RING = [-90, -30, 30, 90, 150, 210].map((a) => [24 + 9.2 * Math.cos(a * Math.PI / 180), 23.5 + 9.2 * Math.sin(a * Math.PI / 180)]);
-  const SHAPES = [
-    { core: 23.5, draw(o) {   // a shield with the Lepide mark at its core
-      o.lineWidth = 2.6; o.stroke(new Path2D('M24 3.5L40.5 9.5V22C40.5 33 33.5 41 24 45C14.5 41 7.5 33 7.5 22V9.5Z'));
-      o.lineWidth = .9; o.stroke(new Path2D('M24 8L36.5 12.6V22C36.5 30.6 31.2 36.9 24 40.2C16.8 36.9 11.5 30.6 11.5 22V12.6Z'));
-      // the Lepide mark sits at its heart as the real, solid logo (drawn in paint(), not in dots)
-    } },
-  ];
-  const MORPH = 1500, PULSE = 3400, HOLD = 2800;
+  // the Lepide mark: two rows of three slanted bars (lepide-mark.svg, 911 x 925 units), one unit wide, centred
+  let md = ''; const k0 = 1 / 911, x0 = -455.5 * k0, y0 = -462.5 * k0;
+  for (const bx of [0, 272.2, 544.4]) for (const by of [0, 496]) md += `M${x0 + bx * k0} ${y0 + by * k0}L${x0 + (bx + 187.5) * k0} ${y0 + (by + 429) * k0}H${x0 + (bx + 366.4) * k0}L${x0 + (bx + 180.8) * k0} ${y0 + by * k0}Z`;
+  const MARK = new Path2D(md);
+  const SHIELD = new Path2D('M60 6L106 22V62C106 94 86 116 60 126C34 116 14 94 14 62V22Z');
+  const SHIELD_IN = new Path2D('M60 16L98 29.4V62C98 88.6 81.6 103.7 60 112.6C38.4 103.7 22 88.6 22 62V29.4Z');
 
-  let w = 0, h = 0, dpr = 1, N = 0, P = [], targets = [], scatter = [];
-  let formed = false, cur = 0, elapsed = 0, morphT0 = 0, last = performance.now(), hover = false, t0 = performance.now();
-  let mx = -9999, my = -9999, smx = -9999, smy = -9999, dirty = true, onScreen = true;
+  const fib = (n, r) => Array.from({ length: n }, (_, i) => { const y = 1 - (i + .5) / n * 2, rr = Math.sqrt(1 - y * y), a = i * 2.39996; return [Math.cos(a) * rr * r, y * r, Math.sin(a) * rr * r]; });
+  const noise3 = (a, b, c) => Math.sin(a * 5.1 + Math.sin(b * 3.3)) + Math.sin(b * 4.7 + c * 2.1) + Math.sin(c * 6.3 - a * 1.7);
+  const globe = fib(3200, .3).filter(([a, b, c]) => noise3(a / .3, b / .3, c / .3) > -.35 || Math.random() < .25);
+  const dome = (() => { const R = .45, d = [];
+    for (let k = 1; k < 9; k++) { const la = -Math.PI / 2 + k / 9 * Math.PI, r = Math.cos(la) * R, y = Math.sin(la) * R, m = Math.round(40 + r * 560); for (let i = 0; i < m; i++) { const a = i / m * TAU; d.push([Math.cos(a) * r, y, Math.sin(a) * r]); } }
+    for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI; for (let i = 0; i < 110; i++) { const la = i / 110 * TAU; d.push([Math.cos(la) * Math.cos(a) * R, Math.sin(la) * R, Math.cos(la) * Math.sin(a) * R]); } }
+    return d; })();
+  const ai = Array.from({ length: 90 }, () => ({ a: rnd(0, TAU), r: rnd(.56, .72), i: rnd(-1.2, 1.2), s: rnd(.6, 1.4) * (Math.random() < .5 ? -1 : 1) }));
 
-  /* ---------- shape ---------- */
-  function box() { const S = Math.round(Math.min(w, h) * 0.56); return { S, cx: w / 2, cy: h / 2 }; }
-  function sample(sh) {
-    const { S, cx, cy } = box();
-    const off = document.createElement('canvas'); off.width = off.height = S;
-    const o = off.getContext('2d', { willReadFrequently: true });
-    o.setTransform(S / 48, 0, 0, S / 48, 0, 0); o.lineCap = 'round'; o.lineJoin = 'round'; o.strokeStyle = o.fillStyle = '#000';
-    sh.draw(o);
-    const data = o.getImageData(0, 0, S, S).data;
-    let area = 0; for (let i = 3; i < data.length; i += 4) if (data[i] > 110) area++;
-    const step = Math.max(1, Math.sqrt(area / N));
-    const pts = [];
-    for (let y = step / 2; y < S; y += step) for (let x = step / 2; x < S; x += step) {
-      if (data[(Math.floor(y) * S + Math.floor(x)) * 4 + 3] > 110) { const ux = x * 48 / S, uy = y * 48 / S; pts.push([cx - S / 2 + x, cy - S / 2 + y, ux > MARK_BOX[0] && ux < MARK_BOX[2] && uy > MARK_BOX[1] && uy < MARK_BOX[3]]); }
-    }
-    for (let i = pts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pts[i], pts[j]] = [pts[j], pts[i]]; }
-    const out = [];
-    for (let i = 0; i < N; i++) { const p = pts[i % pts.length], extra = i >= pts.length; out.push([p[0] + (extra ? (Math.random() - .5) * step * .35 : 0), p[1] + (extra ? (Math.random() - .5) * step * .35 : 0), p[2]] /* spare dots stay on the line */); }
-    return out;
-  }
-  function scatterTargets() {
-    const out = [];
-    for (let i = 0; i < N; i++) out.push([24 + Math.random() * (w - 48), 24 + Math.random() * (h - 48)]);
-    return out;
+  let CR = [1, 0, 1, 0];
+  const setRot = (bx = 0) => { const a = V.rx + bx, b = V.ry + V.sway; CR = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)]; };
+  const P = (px, py, pz) => { const [ca, sa, cb, sb] = CR; let X = px * cb + pz * sb, Z = -px * sb + pz * cb; const Y = py * ca - Z * sa; Z = py * sa + Z * ca; const k = F / (F - Z); return [V.cx + X * k * V.S, V.cy + Y * k * V.S, Z, k]; };
+  const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`;
+  // dots in depth bins: the back ones smaller, lighter and bluer
+  function cloud(pts, o) {
+    setRot(.15); const bins = [[], [], [], [], [], []];
+    for (const p of pts) { const q = P(p[0], p[1], p[2]); const t = Math.max(0, Math.min(.999, (q[2] / .6 + 1) / 2)); bins[(t * 6) | 0].push(q[0], q[1], q[3]); }
+    const front = o.front || NAVY, back = o.back || SKY, a = o.alpha == null ? 1 : o.alpha, s0 = o.size * 1.15;
+    for (let b = 0; b < 6; b++) { const t = b / 5, arr = bins[b]; if (!arr.length) continue;
+      x.globalAlpha = a * (.5 + .5 * t); x.fillStyle = mix(back, front, t); const s = s0 * (.75 + .55 * t);
+      for (let i = 0; i < arr.length; i += 3) { const z = s * arr[i + 2]; x.fillRect(arr[i] - z / 2, arr[i + 1] - z / 2, z, z); } }
+    x.globalAlpha = 1;
   }
 
-  /* ---------- scan: rings around the still shield; a sweep finds risks in the data around it and names them ---------- */
-  const RISKS = ['Open share', 'Stale admin account', 'Sensitive file', 'Copilot can read this', 'Excess permissions', 'Unusual access', 'Shared with anyone'];
-  // AI assistants around the ring (24-unit brand marks from Simple Icons); they drift slowly and light up as the sweep passes
-  const AI_LOGOS = [
-    ['ChatGPT', '#111111', new Path2D('M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z')],
-    ['Claude', '#D97757', new Path2D('m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z')],
-    ['Gemini', '#8E75B2', new Path2D('M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81')],
-    ['GitHub Copilot', '#111111', new Path2D('M23.922 16.997C23.061 18.492 18.063 22.02 12 22.02 5.937 22.02.939 18.492.078 16.997A.641.641 0 0 1 0 16.741v-2.869a.883.883 0 0 1 .053-.22c.372-.935 1.347-2.292 2.605-2.656.167-.429.414-1.055.644-1.517a10.098 10.098 0 0 1-.052-1.086c0-1.331.282-2.499 1.132-3.368.397-.406.89-.717 1.474-.952C7.255 2.937 9.248 1.98 11.978 1.98c2.731 0 4.767.957 6.166 2.093.584.235 1.077.546 1.474.952.85.869 1.132 2.037 1.132 3.368 0 .368-.014.733-.052 1.086.23.462.477 1.088.644 1.517 1.258.364 2.233 1.721 2.605 2.656a.841.841 0 0 1 .053.22v2.869a.641.641 0 0 1-.078.256Zm-11.75-5.992h-.344a4.359 4.359 0 0 1-.355.508c-.77.947-1.918 1.492-3.508 1.492-1.725 0-2.989-.359-3.782-1.259a2.137 2.137 0 0 1-.085-.104L4 11.746v6.585c1.435.779 4.514 2.179 8 2.179 3.486 0 6.565-1.4 8-2.179v-6.585l-.098-.104s-.033.045-.085.104c-.793.9-2.057 1.259-3.782 1.259-1.59 0-2.738-.545-3.508-1.492a4.359 4.359 0 0 1-.355-.508Zm2.328 3.25c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm-5 0c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm3.313-6.185c.136 1.057.403 1.913.878 2.497.442.544 1.134.938 2.344.938 1.573 0 2.292-.337 2.657-.751.384-.435.558-1.15.558-2.361 0-1.14-.243-1.847-.705-2.319-.477-.488-1.319-.862-2.824-1.025-1.487-.161-2.192.138-2.533.529-.269.307-.437.808-.438 1.578v.021c0 .265.021.562.063.893Zm-1.626 0c.042-.331.063-.628.063-.894v-.02c-.001-.77-.169-1.271-.438-1.578-.341-.391-1.046-.69-2.533-.529-1.505.163-2.347.537-2.824 1.025-.462.472-.705 1.179-.705 2.319 0 1.211.175 1.926.558 2.361.365.414 1.084.751 2.657.751 1.21 0 1.902-.394 2.344-.938.475-.584.742-1.44.878-2.497Z')],
-    ['Perplexity', '#1FB8CD', new Path2D('M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z')]
-  ];
-  let scanPts = [], rIn = 0, rOut = 0;
-  function scanLayout() {
-    const { S } = box(); rIn = S * .55; rOut = Math.min(w, h) / 2 - 4; scanPts = [];
-    const n = Math.round(rOut * rOut / 900);
-    for (let i = 0; i < n; i++) scanPts.push({ r: rIn * 1.05 + Math.random() * (rOut * .97 - rIn * 1.05), a: Math.random() * Math.PI * 2, risk: null });
-    RISKS.forEach((t, i) => { scanPts[i].risk = t; scanPts[i].a = (i + Math.random() * .6) / RISKS.length * Math.PI * 2; scanPts[i].r = rIn * 1.1 + Math.random() * (rOut * .8 - rIn * 1.1); });
-  }
-  function drawScanBack(cx, cy, sw, A) {
-    ctx.lineWidth = 1;
-    for (let i = 0; i < 4; i++) { ctx.strokeStyle = `rgba(28,69,153,${.13 * A})`; ctx.beginPath(); ctx.arc(cx, cy, rIn + (rOut - rIn) * i / 3, 0, Math.PI * 2); ctx.stroke(); }
-    ctx.strokeStyle = `rgba(28,69,153,${.07 * A})`; ctx.beginPath();
-    for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; ctx.moveTo(cx + Math.cos(a) * rIn, cy + Math.sin(a) * rIn); ctx.lineTo(cx + Math.cos(a) * rOut, cy + Math.sin(a) * rOut); }
-    ctx.stroke();
-    const n = 28, span = 1.1;   // the sweep: a fading wedge behind a bright leading edge
-    for (let k = 0; k < n; k++) { ctx.fillStyle = `rgba(46,152,212,${.15 * (1 - k / n) * A})`; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, rOut, sw - span * (k + 1) / n, sw - span * k / n + .01); ctx.closePath(); ctx.fill(); }
-    ctx.fillStyle = '#fff'; ctx.globalAlpha = .9 * A; ctx.beginPath(); ctx.arc(cx, cy, rIn * .98, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;   // keep the shield clear of the wedge
-    ctx.strokeStyle = `rgba(46,152,212,${.75 * A})`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx + Math.cos(sw) * rIn, cy + Math.sin(sw) * rIn); ctx.lineTo(cx + Math.cos(sw) * rOut, cy + Math.sin(sw) * rOut); ctx.stroke();
-  }
-  function drawScanFront(cx, cy, sw, A, T) {
-    ctx.font = '600 11.5px "Plus Jakarta Sans", system-ui, sans-serif'; ctx.textBaseline = 'middle'; ctx.lineWidth = 1;
-    for (const p of scanPts) {
-      let d = (sw - p.a) % (Math.PI * 2); if (d < 0) d += Math.PI * 2;
-      const b = Math.exp(-d / (p.risk ? 2.2 : 1.3)), x = cx + Math.cos(p.a) * p.r, y = cy + Math.sin(p.a) * p.r;
-      if (!p.risk) { ctx.fillStyle = `rgba(28,69,153,${(.15 + .55 * b) * A})`; ctx.beginPath(); ctx.arc(x, y, 1.8, 0, Math.PI * 2); ctx.fill(); continue; }
-      ctx.fillStyle = `rgba(229,72,77,${(.25 + .75 * b) * A})`; ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI * 2); ctx.fill();
-      if (b > .12) {
-        ctx.strokeStyle = `rgba(229,72,77,${b * .5 * A})`; ctx.beginPath(); ctx.arc(x, y, 3.2 + (1 - b) * 14, 0, Math.PI * 2); ctx.stroke();
-        const tw = ctx.measureText(p.risk).width; let lx = x + (Math.cos(p.a) >= 0 ? 10 : -tw - 26); lx = Math.max(2, Math.min(w - tw - 18, lx)); const ly = y - 16;
-        ctx.globalAlpha = Math.min(1, b * 1.4) * A; ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(229,72,77,.45)';
-        ctx.beginPath(); ctx.roundRect(lx, ly - 11, tw + 16, 22, 11); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#B42318'; ctx.fillText(p.risk, lx + 8, ly + .5); ctx.globalAlpha = 1;
-      }
-    }
-    const br = Math.max(15, Math.min(20, rOut * .085)), lr = rOut - br - 2;
-    AI_LOGOS.forEach(([name, col, path], i) => {
-      const a = i / AI_LOGOS.length * Math.PI * 2 - Math.PI / 2 + .35 + T * .05, x = cx + Math.cos(a) * lr, y = cy + Math.sin(a) * lr;
-      let d = (sw - a) % (Math.PI * 2); if (d < 0) d += Math.PI * 2; const b = Math.exp(-d / 1.1);
-      ctx.globalAlpha = A;
-      if (b > .08) { ctx.strokeStyle = `rgba(46,152,212,${b * .55})`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, br + 3 + (1 - b) * 9, 0, Math.PI * 2); ctx.stroke(); }
-      ctx.save(); ctx.shadowColor = 'rgba(20,47,112,.16)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 4; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, br, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-      ctx.strokeStyle = b > .3 ? `rgba(46,152,212,${.35 + b * .5})` : 'rgba(28,69,153,.16)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, br, 0, Math.PI * 2); ctx.stroke();
-      const k = br * 1.1 / 24; ctx.save(); ctx.translate(x - 12 * k, y - 12 * k); ctx.scale(k, k); ctx.fillStyle = col; ctx.fill(path); ctx.restore();
-      ctx.globalAlpha = 1;
-    });
-  }
-
-  /* ---------- particles ---------- */
-  function initParticles() {
-    N = Math.max(700, Math.min(1200, Math.round(w * h / 300)));   // every dot forms the shield (no drifting data dots)
-    P = [];
-    for (let i = 0; i < N; i++) {
-      const x = Math.random() * w, y = Math.random() * h;
-      P.push({ bx: x, by: y, fx: x, fy: y, tx: x, ty: y, x, y, ox: 0, oy: 0, vx: 0, vy: 0,
-        r: 0.8 + Math.random() * 1.3, c: i % 7 === 0 ? 2 : i % 3 === 0 ? 1 : 0, seed: Math.random() * 1000,
-        delay: Math.random() * 420, bend: (Math.random() - 0.5) * 140, z: Math.random(),
-        flow: false, lane: Math.random(), spd: 0.10 + Math.random() * 0.16, dir: i % 8 === 3 ? -1 : 1 });
-    }
-  }
-  function morphTo(t) {
-    P.forEach((p, i) => { p.fx = p.bx; p.fy = p.by; p.tx = t[i][0]; p.ty = t[i][1]; p.mark = !!t[i][2]; });
-    morphT0 = performance.now(); dirty = true;
-  }
-  function burst(x, y, power) {
-    P.forEach((p) => {
-      const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1, f = power * Math.max(0.15, 1 - d / 320);
-      p.vx += dx / d * f + (Math.random() - 0.5) * 2; p.vy += dy / d * f + (Math.random() - 0.5) * 2;
-    });
-    dirty = true;
-  }
-
-  /* ---------- pointer ---------- */
-  // mouse only: on a phone a thumb scrolling past (or a tap) should leave the image alone
-  let lastPointer = 'mouse';
-  art.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType; });
-  art.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    const r = canvas.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
-    if (!hover) { smx = mx; smy = my; } hover = true; dirty = true;
-  });
-  art.addEventListener('pointerleave', () => { hover = false; mx = my = -9999; dirty = true; });
-  function goTo(i) { cur = (i + SHAPES.length) % SHAPES.length; elapsed = 0; formed = true; morphTo(targets[cur]); }
-
-  /* ---------- frame ---------- */
-  const ease = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  function paint(now) {
-    const dt = Math.min(64, now - last); last = now;
-    smx += (mx - smx) * 0.18; smy += (my - smy) * 0.18;
-    const { S, cx, cy } = box(), T = (now - t0) / 1000;
-    const px = hover ? (smx - cx) / w : 0, py = hover ? (smy - cy) / h : 0;
-    // idle life: a slow turn about the vertical axis, a breath, and a pulse that runs out from the AI core
-    const yaw = 0, cosY = Math.cos(yaw), sinY = Math.sin(yaw);
-    const breath = 1;
-    const coreY = cy - S / 2 + S * SHAPES[cur].core / 48;
-    const wave = true ? -1 : ((now - morphT0 + PULSE - MORPH) % PULSE) / PULSE * S * 0.62;   // the first pulse leaves the core as the image lands
-    const R = 92, near = [];
-    ctx.clearRect(0, 0, w, h);
-
-    const scanA = formed ? Math.min(1, (now - morphT0) / MORPH) : 0, sweep = (reduced ? 4.2 : T * 0.7) % (Math.PI * 2);
-    if (scanA > 0) drawScanBack(cx, cy, sweep, scanA);
-    const paths = [new Path2D(), new Path2D(), new Path2D()], markP = new Path2D(), lit = new Path2D(), halo = new Path2D(), far = new Path2D(), flowF = new Path2D(), flowB = new Path2D();
-    for (let i = 0; i < N; i++) {
-      const p = P[i];
-      const k = reduced ? 1 : Math.min(1, Math.max(0, (now - morphT0 - p.delay) / MORPH)), e = ease(k);
-      const ddx = p.tx - p.fx, ddy = p.ty - p.fy, len = Math.hypot(ddx, ddy) || 1, arc = Math.sin(Math.PI * e) * p.bend * Math.min(1, len / 240);
-      let bx = p.fx + ddx * e - ddy / len * arc, by = p.fy + ddy * e + ddx / len * arc;
-      p.bx = bx; p.by = by;   // the path position, without the idle motion, so a re-form starts from where the dot really is
-      if (p.flow && formed) {   // data in motion: elliptical lanes around the shield, tilted, the far side dimmer
-        const a = p.seed + T * p.spd * p.dir * (reduced ? 0 : 1), rr = .58 + p.lane * .34;
-        const ox = Math.cos(a) * S * rr * .78, oy = Math.sin(a) * S * rr * .30, tilt = -.32;
-        const fx = cx + ox * Math.cos(tilt) - oy * Math.sin(tilt), fy = cy + ox * Math.sin(tilt) + oy * Math.cos(tilt);
-        bx += (fx - bx) * e; by += (fy - by) * e; p.back = Math.sin(a) * p.dir < 0;
-      }
-      let glow = 0;
-      if (formed && !reduced && !p.flow) {
-        const rx = (bx - cx) * breath, ry = (by - coreY) * breath, depth = (p.z - .5) * S * .05;   // a thin slab, so the outline stays sharp as it turns
-        bx = cx + rx * cosY + depth * sinY; by = coreY + ry;
-        const d = Math.hypot(bx - cx, by - coreY), g = Math.exp(-Math.pow((d - wave) / 16, 2)) * k;
-        if (g > .02) { bx += (bx - cx) / (d || 1) * g * 1.5; by += (by - coreY) / (d || 1) * g * 1.5; glow = g; }
-      }
-      if (!reduced) {
-        const wob = formed ? 0.25 : 8;
-        bx += Math.sin(now * 0.0009 + p.seed) * wob; by += Math.cos(now * 0.0011 + p.seed * 1.3) * wob;
-        bx -= px * (6 + p.z * 22); by -= py * (6 + p.z * 22);
-        if (hover) {
-          const dx = bx + p.ox - smx, dy = by + p.oy - smy, d = Math.hypot(dx, dy);
-          if (d < R && d > 0.01) { const f = Math.pow(1 - d / R, 2) * 2.4; p.vx += dx / d * f; p.vy += dy / d * f; if (near.length < 18) near.push(p); }
-        }
-        p.vx = (p.vx - p.ox * 0.055) * 0.86; p.vy = (p.vy - p.oy * 0.055) * 0.86;
-        p.ox += p.vx; p.oy += p.vy;
-      }
-      p.x = bx + p.ox; p.y = by + p.oy;
-      const r = 1.45 * (formed ? 1 + glow * .25 : .9);   // every dot the same size, so the shape reads crisp (no splatter)
-      const path = p.flow && formed ? (p.back ? flowB : flowF) : p.mark && formed ? markP : glow > .45 ? lit : p.z < .3 ? far : paths[p.c];
-      path.moveTo(p.x + r, p.y); path.arc(p.x, p.y, r, 0, Math.PI * 2);
-    }
-    const shapeA = formed ? 0.92 : 0.45;
-    // one colour for every dot (brand blue); only the pulse running out from the core is brighter
-    ctx.globalAlpha = .38; ctx.fillStyle = '#2E98D4'; ctx.fill(flowB);   // data passing behind the shield
-    ctx.globalAlpha = shapeA; ctx.fillStyle = '#1C4599'; [far, ...paths].forEach((p) => ctx.fill(p));
-    ctx.globalAlpha = 1; ctx.fillStyle = '#2E98D4'; ctx.fill(lit); ctx.fill(markP);   // the Lepide mark, in the logo blue
-    ctx.globalAlpha = .9; ctx.fill(flowF); ctx.globalAlpha = 1;   // data passing in front
-
-    if (scanA > 0) {   // the real Lepide mark (assets/brand/lepide-mark.svg), solid, in the logo blue
-      ctx.globalAlpha = scanA; ctx.fillStyle = '#2E98D4'; mark(ctx, cx - S / 2 + 24 * S / 48, cy - S / 2 + 23.5 * S / 48, 13.5 * S / 48); ctx.globalAlpha = 1;
-      drawScanFront(cx, cy, sweep, scanA, reduced ? 0 : T);
-    }
-    // pointer: a scanner ring that threads the particles it touches
-    if (hover && !reduced) {
-      ctx.lineWidth = 1;
-      near.forEach((p) => { const d = Math.hypot(p.x - smx, p.y - smy); ctx.strokeStyle = 'rgba(28,69,153,' + (0.3 * (1 - d / (R + 30))).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(smx, smy); ctx.lineTo(p.x, p.y); ctx.stroke(); });
-      ctx.strokeStyle = 'rgba(28,69,153,.16)'; ctx.beginPath(); ctx.arc(smx, smy, R * 0.62, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = 'rgba(46,152,212,.8)'; ctx.lineWidth = 1.5; ctx.beginPath(); const a = now * 0.003; ctx.arc(smx, smy, R * 0.62, a, a + 1.2); ctx.stroke();
-      ctx.fillStyle = '#1C4599'; ctx.beginPath(); ctx.arc(smx, smy, 2.5, 0, Math.PI * 2); ctx.fill();
-    }
+  let w = 0, h = 0, onScreen = true, dirty = true;
+  function paint(t) {
+    x.clearRect(0, 0, w, h);
+    V.rx += (V.trx - V.rx) * .05; V.ry += (V.try - V.ry) * .05; V.sway = reduced ? 0 : Math.sin(t * .00035) * .07;
+    setRot(.15); const c = P(0, 0, 0);
+    const g = x.createRadialGradient(c[0], c[1], 0, c[0], c[1], V.S * .55); g.addColorStop(0, 'rgba(46,152,212,.14)'); g.addColorStop(1, 'rgba(46,152,212,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+    cloud(dome, { front: SKY, back: SKY, size: 1.3, alpha: .45 });
+    cloud(globe, { size: 1.6 });
+    cloud(ai.map((p) => { const a = p.a + (reduced ? 0 : t * .00028 * p.s); return [Math.cos(a) * p.r, Math.sin(a) * p.r * Math.sin(p.i), Math.sin(a) * p.r * Math.cos(p.i)]; }), { front: SKY, back: GREY, size: 2.4, alpha: .85 });
+    // the still emblem: a navy shield with the real Lepide mark in white, foreshortened a little with the tilt
+    const hk = V.S * .34 / 132; x.save(); x.translate(c[0], c[1]); x.transform(Math.cos(V.ry + V.sway), 0, 0, Math.cos(V.rx), 0, 0);
+    x.scale(hk, hk); x.translate(-60, -66);
+    x.shadowColor = 'rgba(20,47,112,.3)'; x.shadowBlur = 40; x.shadowOffsetY = 18;
+    const sg = x.createLinearGradient(0, 0, 50, 132); sg.addColorStop(0, '#2D61C2'); sg.addColorStop(1, '#132D6B'); x.fillStyle = sg; x.fill(SHIELD);
+    x.shadowColor = 'transparent'; x.strokeStyle = 'rgba(255,255,255,.22)'; x.lineWidth = 1; x.stroke(SHIELD_IN);
+    x.translate(60, 64); x.scale(48, 48); x.fillStyle = '#fff'; x.fill(MARK); x.restore();
     dirty = false;
   }
-  function loop(now) {
-    if (onScreen && !document.hidden && w && (!reduced || dirty)) paint(now); else last = now;
-    requestAnimationFrame(loop);
-  }
+  const loop = (t) => { if (onScreen && !document.hidden && w && (!reduced || dirty)) paint(reduced ? 5000 : t); requestAnimationFrame(loop); };
 
-  /* ---------- size, visibility, motion preference ---------- */
+  art.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || reduced) return; const r = art.getBoundingClientRect(); V.try = ((e.clientX - r.left) / r.width - .5) * .5; V.trx = -((e.clientY - r.top) / r.height - .5) * .3; });
+  art.addEventListener('pointerleave', () => { V.trx = V.try = 0; });
   function resize() {
-    const r = canvas.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-    const first = !w; w = r.width; h = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (first) initParticles();
-    targets = SHAPES.map(sample); scatter = scatterTargets(); scanLayout();
-    if (first) { morphTo(scatter); morphT0 -= MORPH * 2; armForm(); }
-    else { morphTo(formed ? targets[cur] : scatter); morphT0 -= MORPH * 2; }
-    dirty = true;
+    const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return;
+    w = r.width; h = r.height; const d = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.round(w * d); cv.height = Math.round(h * d); x.setTransform(d, 0, 0, d, 0, 0);
+    V.w = w; V.h = h; V.cx = w / 2; V.cy = h / 2; V.S = Math.min(w, h * 1.1) * .62; dirty = true;
   }
-  new ResizeObserver(resize).observe(canvas);
-  // the first image forms once most of the art is in view (on phones it starts below the fold), never half cut off
-  let armed = false, seen = 0;
-  function armForm() { armed = true; if (seen >= .7) setTimeout(() => { if (!formed) goTo(0); }, reduced ? 0 : 600); }
-  new IntersectionObserver((es) => {
-    onScreen = es[0].isIntersecting; seen = es[0].intersectionRatio; dirty = true;
-    if (armed && !formed && seen >= .7) setTimeout(() => { if (!formed) goTo(0); }, reduced ? 0 : 250);
-  }, { threshold: [0, .35, .7, 1] }).observe(art);
-  window.addEventListener('lp-motion-change', () => { reduced = !motionOn(); morphT0 -= MORPH * 2; dirty = true; });
+  new ResizeObserver(resize).observe(cv);
+  new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; dirty = true; }).observe(art);
+  window.addEventListener('lp-motion-change', () => { reduced = !motionOn(); V.trx = V.try = 0; dirty = true; });
   requestAnimationFrame(loop);
 })();
 </script>
