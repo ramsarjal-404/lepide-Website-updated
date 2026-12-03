@@ -1,5 +1,5 @@
-/* Lepide Data Security Platform overview: the platform map, the capability explorer, the consolidation, customer voices
-   and the FAQ. Scroll reveals and the platform list come from suite.js. All console data is illustrative. */
+/* Lepide Data Security Platform overview: the platform map, the architecture diagram, the security jobs, the consolidation, customer voices
+   and the FAQ. Scroll reveals and the platform list come from suite.js. The job screens redraw Lepide's product screens in the new console design. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -51,69 +51,139 @@
     light(0); syncMotion();
   }
 
-  // ---------- 1 · pillars: a soft spotlight and a slight tilt that follow the pointer ----------
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) $$('.pl-pillar').forEach(card => {
-    card.addEventListener('pointermove', e => {
-      const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      card.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-      if (motionOn()) { card.style.setProperty('--ry', ((x - .5) * 4).toFixed(2) + 'deg'); card.style.setProperty('--rx', ((.5 - y) * 3).toFixed(2) + 'deg'); }
+  // ---------- 1 · architecture: wires between the tiers, drawn from the live layout ----------
+  const ar = $('#arMap');
+  if (ar) {
+    const wires = $('.ar-wires', ar), mark = $('.ar-mark', ar), pills = $$('.ar-pillars li', ar), plat = $('.ar-plat', ar);
+    const out = $('.ar-out', ar), cov = $('.ar-cov', ar);
+    const mods = $$('.ar-mod', ar);
+    const R = 12;
+    // an elbow from (x1,y1) down to (x2,y2), turning at height ym, with rounded corners
+    const elbow = (x1, y1, x2, y2, ym) => {
+      if (Math.abs(x1 - x2) < 1) return `M${x1} ${y1}V${y2}`;
+      const r = Math.min(R, Math.abs(x2 - x1) / 2, Math.abs(ym - y1), Math.abs(y2 - ym)), s = x2 > x1 ? 1 : -1;
+      return `M${x1} ${y1}V${ym - r}Q${x1} ${ym} ${x1 + s * r} ${ym}H${x2 - s * r}Q${x2} ${ym} ${x2} ${ym + r}V${y2}`;
+    };
+    const draw = () => {
+      const b = ar.getBoundingClientRect(), W = b.width, H = b.height;
+      const box = el => { const r = el.getBoundingClientRect(); return { l: r.left - b.left, t: r.top - b.top, r: r.right - b.left, b: r.bottom - b.top, cx: r.left - b.left + r.width / 2 }; };
+      wires.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const m = box(mark), ps = pills.map(box), p = box(plat), o = box(out), c = box(cov), x = Math.round(p.cx) + .5;
+      const paths = [], dots = [];
+      if (ps.every(q => Math.abs(q.t - ps[0].t) < 2)) {
+        // pills in one row: fan out from the logo, gather again above the platform
+        const y1 = Math.round((m.b + ps[0].t) / 2), bot = Math.max(...ps.map(q => q.b)), j = Math.round((bot + p.t) / 2);
+        ps.forEach(q => { const qx = Math.abs(q.cx - x) < 2 ? x : Math.round(q.cx) + .5; paths.push(['a', elbow(x, m.b, qx, q.t, y1)], ['b', elbow(qx, q.b, x, j, j)]); });
+        paths.push(['b', `M${x} ${j}V${p.t}`]); dots.push([x, y1], [x, j]);
+      } else {
+        // pills stacked: one spine runs behind them
+        paths.push(['a', `M${x} ${m.b}V${p.t}`]);
+      }
+      paths.push(['c', `M${x} ${p.b}V${o.t}`], ['d', `M${x} ${o.b}V${c.t}`]);
+      dots.push([x, Math.round((p.b + o.t) / 2)], [x, Math.round((o.b + c.t) / 2)]);
+      wires.innerHTML = paths.map(([g, d], i) => `<path class="w w-${g}" d="${d}" id="arW${i}" pathLength="100"/>`).join('') + dots.map(([dx, dy]) => `<circle class="w-dot" cx="${dx}" cy="${dy}" r="4.5"/>`).join('');
+      addPulses();
+    };
+    // small lights travelling down the wires, like data moving through the platform
+    const addPulses = () => {
+      if (!motionOn()) return;
+      $$('path.w', wires).forEach((path, i) => {
+        const len = path.getTotalLength(); if (len < 30) return;
+        const c = document.createElementNS(SVGNS, 'circle'); c.setAttribute('r', '3'); c.setAttribute('class', 'w-pulse');
+        const am = document.createElementNS(SVGNS, 'animateMotion'); am.setAttribute('dur', Math.max(1.4, len / 90).toFixed(2) + 's'); am.setAttribute('begin', (i * .37 % 2.2).toFixed(2) + 's'); am.setAttribute('repeatCount', 'indefinite');
+        const mp = document.createElementNS(SVGNS, 'mpath'); mp.setAttribute('href', '#' + path.id); am.append(mp); c.append(am); wires.append(c);
+      });
+    };
+    let raf = 0;
+    const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+    if ('ResizeObserver' in window) new ResizeObserver(redraw).observe(ar); else addEventListener('resize', redraw);
+    addEventListener('lp-motion-change', redraw);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+    redraw();
+    // the six jobs light up in turn; hovering or focusing one holds it
+    let on = -1, t = 0, hold = false;
+    const light = i => { on = i; mods.forEach((a, k) => a.classList.toggle('on', k === i)); };
+    const cycle = () => { clearInterval(t); t = 0; if (!motionOn() || hold) return; t = setInterval(() => light((on + 1) % mods.length), 2200); };
+    mods.forEach((a, i) => {
+      const enter = () => { hold = true; clearInterval(t); light(i); }, leave = () => { hold = false; cycle(); };
+      a.addEventListener('pointerenter', enter); a.addEventListener('focus', enter);
+      a.addEventListener('pointerleave', leave); a.addEventListener('blur', leave);
     });
-    card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
-  });
+    inView(ar, v => {
+      if (v) { ar.classList.add('live'); try { wires.unpauseAnimations(); } catch (e) {} if (on < 0) light(0); cycle(); }
+      else { clearInterval(t); t = 0; try { wires.pauseAnimations(); } catch (e) {} }
+    }, { threshold: .2 });
+  }
 
-  // ---------- 2 · capability explorer ----------
+  // ---------- 2 · the security jobs: each step shows that job in the new Lepide console ----------
   const scenes = $('#pcScenes');
   if (scenes) {
-    const FEED = [['10:02', 'Paul.Allen added to Domain Admins', 'Active Directory', 1], ['10:02', 'Finance share: Everyone given Modify', 'File Server', 1], ['10:03', 'Payroll.xlsx copied to USB', 'File Server', 1], ['10:04', 'Mailbox rule created', 'Exchange Online', 0], ['10:05', 'Group policy edited', 'Active Directory', 0], ['10:06', 'Site shared externally', 'SharePoint', 0], ['10:07', 'Password reset for svc-backup', 'Entra ID', 0]];
-    scenes.innerHTML = `
-      <div class="sc" data-s="0"><div class="cx-card"><div class="cx-rhead"><h4>All changes</h4><span class="cx-chip info sp">Last 15 minutes</span></div><div class="sc-pad"><div class="sc-feed" id="scFeed"></div><div class="sc-cor">${ic('history')}3 related changes by Paul.Allen, correlated into one story</div></div></div></div>
-      <div class="sc" data-s="1"><div class="cx-card"><div class="cx-rhead"><h4>Lepide AI</h4><span class="cx-chip info sp">${ic('ai')}Insight</span></div><div class="sc-pad">
-        <div class="sc-noise"><b id="scCount">0</b>raw events today · <s>reviewed one by one</s></div>
-        <div class="sc-ins"><h5>${ic('alert')}Unusual mass access to the Finance share</h5><p>Neal.Gamby opened 412 files with sensitive data at 02:14. He normally works 09:00 to 18:00, and has never opened this share at night.</p><small>Suggested next steps</small>
-          <div class="sc-next"><span style="--n:0">${ic('check')}Check the session on FS01</span><span style="--n:1">${ic('check')}Review Neal.Gamby's recent permission changes</span><span style="--n:2">${ic('check')}Lock the account if the access wasn't expected</span></div></div></div></div></div>
-      <div class="sc" data-s="2"><div class="cx-card"><div class="cx-rhead"><h4>Permission policy</h4><span class="cx-chip ok sp">Active</span></div><div class="sc-pad">
-        <div class="sc-pol">${ic('lock')}Revoke access not used for 90 days<button class="sw" type="button" role="switch" aria-checked="true" aria-label="Policy active" tabindex="-1"></button></div>
-        <div class="sc-bars">${[['\\\\FS01\\Finance', 214, 18], ['\\\\FS01\\HR', 96, 11], ['\\\\FS02\\Legal', 58, 9], ['\\\\FS02\\Projects', 142, 63]].map(([n, g, u]) => `<div class="sc-bar"><span>${esc(n)}</span><span class="sc-track"><i style="--w:${g / 214 * 100}%;--u:${u / 214 * 100}%"></i><i class="u" style="--u:${u / 214 * 100}%"></i></span><em data-g="${g}" data-u="${u}">${g}</em></div>`).join('')}</div>
-        <div class="sc-sum">${ic('check')}409 unused permissions revoked automatically</div></div></div></div>
-      <div class="sc" data-s="3"><div class="cx-card"><div class="cx-rhead"><h4>Effective permissions</h4><span class="cx-chip sp">\\\\FS01\\Finance</span></div><div class="sc-pad">
-        <div class="sc-path"><span style="--n:0">${ic('user')}Lee.Russell</span><i style="--n:1"></i><span style="--n:2">${ic('users')}Interns</span><i style="--n:3"></i><span style="--n:4">${ic('users')}All Staff</span><i style="--n:5"></i><span class="end" style="--n:6">${ic('folder')}\\\\FS01\\Finance</span></div>
-        <div class="sc-eff"><span>Effective access: Full control, through a nested group</span><span class="cx-chip hi">Excessive</span></div></div></div></div>
-      <div class="sc" data-s="4"><div class="cx-card"><div class="cx-rhead"><h4>Classification</h4><span class="cx-chip info sp">On the fly</span></div><div class="sc-pad"><div class="sc-scan" id="scScan"><span class="sc-beam"></span>
-        ${[['New starters.xlsx', 'PII', 'hi'], ['Q3 forecast.pptx', 'Financial', 'med'], ['Clinic referrals.pdf', 'HIPAA', 'ok'], ['Card refunds.csv', 'PCI', 'med'], ['Lunch menu.docx', 'Not sensitive', ''], ['Supplier NDA.pdf', 'Legal', 'info']].map(([n, t, c]) => `<div class="sc-file">${ic('file-search')}${esc(n)}<span class="cx-chip ${c}">${t}</span></div>`).join('')}</div></div></div></div>`;
-    const list = $$('#pcList .pc-step'), sc = $$('.sc', scenes), prog = $$('#pcStage .pc-prog i');
-    let cur = -1, feedT = 0, fi = 0, extra = [];
-    const clear = () => { clearInterval(feedT); feedT = 0; extra.forEach(clearTimeout); extra = []; };
-    const later = (fn, ms) => extra.push(setTimeout(fn, motionOn() ? ms : 0));
-    const play = s => {
-      clear();
-      const el = sc[s];
-      if (s === 0) {
-        const feed = $('#scFeed'); feed.innerHTML = ''; fi = 0;
-        const push = () => { const [t, w, c, cor] = FEED[fi % FEED.length]; fi++; feed.insertAdjacentHTML('afterbegin', `<div class="sc-row new${cor ? ' cor' : ''}"><time>${t}</time><b title="${esc(w)}">${esc(w)}</b><span class="cx-chip">${esc(c)}</span></div>`); while (feed.children.length > 6) feed.lastElementChild.remove(); };
-        for (let k = 0; k < 4; k++) push();
-        if (motionOn()) feedT = setInterval(push, 1500);
-      }
-      if (s === 1) {
-        const n = $('#scCount'), target = 1248;
-        if (!motionOn()) n.textContent = target.toLocaleString('en-GB');
-        else { const t0 = performance.now(); const tick = now => { const k = Math.min(1, (now - t0) / 900); n.textContent = Math.round(target * (1 - Math.pow(1 - k, 3))).toLocaleString('en-GB'); if (k < 1 && cur === 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
-      }
-      if (s === 2) {
-        el.classList.remove('run'); void el.offsetWidth;
-        later(() => { el.classList.add('run'); $$('em[data-g]', el).forEach(e => { const g = +e.dataset.g, u = +e.dataset.u; if (!motionOn()) { e.textContent = u; return; } const t0 = performance.now(); const tick = now => { const k = Math.min(1, (now - t0) / 1200); e.textContent = Math.round(g - (g - u) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }); }, 500);
-      }
-      if (s === 4) {
-        const files = $$('.sc-file', el); files.forEach(f => f.classList.remove('tag'));
-        files.forEach((f, k) => later(() => f.classList.add('tag'), 350 + k * 420));
-      }
+    const markSvg = ($('.ar-mark svg') || $('.un-mark svg') || { outerHTML: '' }).outerHTML;
+    // a small chart: smooth lines, optional soft area fill, light grid, axis labels
+    const chart = (series, { ymax, yt, xl, w = 300, h = 92, area = false, tip = null, dots = true }) => {
+      const L = 26, B = 18, T = 8, R = 6, iw = w - L - R, ih = h - T - B;
+      const X = (i, n) => L + (n === 1 ? iw / 2 : iw * i / (n - 1)), Y = v => T + ih - ih * v / ymax;
+      const path = vals => { const p = vals.map((v, i) => [X(i, vals.length), Y(v)]); let d = `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`; for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c; d += `C${(b[0] + (c[0] - a[0]) / 6).toFixed(1)} ${(b[1] + (c[1] - a[1]) / 6).toFixed(1)} ${(c[0] - (e[0] - b[0]) / 6).toFixed(1)} ${(c[1] - (e[1] - b[1]) / 6).toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`; } return d; };
+      const id = 'g' + Math.random().toString(36).slice(2, 7);
+      let s = `<svg viewBox="0 0 ${w} ${h}" class="ui-ch" aria-hidden="true"><defs>${series.map((q, k) => `<linearGradient id="${id}${k}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${q.c}" stop-opacity=".32"/><stop offset="1" stop-color="${q.c}" stop-opacity="0"/></linearGradient>`).join('')}</defs>`;
+      yt.forEach(v => { s += `<line x1="${L}" x2="${w - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="gl"/><text x="${L - 5}" y="${(Y(v) + 3).toFixed(1)}" text-anchor="end">${v >= 1000 ? (v / 1000) + 'k' : v}</text>`; });
+      xl.forEach((t, i) => { s += `<text x="${X(i, xl.length).toFixed(1)}" y="${h - 4}" text-anchor="middle">${t}</text>`; });
+      series.forEach((q, k) => { const d = path(q.v); if (area) s += `<path d="${d}L${X(q.v.length - 1, q.v.length)} ${T + ih}L${L} ${T + ih}Z" fill="url(#${id}${k})"/>`; s += `<path d="${d}" fill="none" stroke="${q.c}" stroke-width="1.8" class="ln"/>`; if (dots) q.v.forEach((v, i) => { s += `<circle cx="${X(i, q.v.length).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.2" fill="#fff" stroke="${q.c}" stroke-width="1.4"/>`; }); });
+      if (tip) { const x = X(tip.i, tip.n), y = Y(tip.v); s += `<g class="tip"><rect x="${x - 40}" y="${y - 6}" width="80" height="26" rx="6"/><text x="${x}" y="${y + 5}" text-anchor="middle" class="t1">${tip.a}</text><text x="${x}" y="${y + 15}" text-anchor="middle">${tip.b}</text></g>`; }
+      return s + '</svg>';
     };
+    const B = '#2550A8', O = '#F08A5D', G = '#2FA37A', Rd = '#E5484D';
+    const leg = items => `<div class="ui-leg">${items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`;
+    const card = (t, sub, body, cls = '') => `<div class="ui-card ${cls}"><div class="ui-ct"><b>${t}</b>${sub ? `<em>${sub}</em>` : ''}</div>${body}</div>`;
+    const table = (cols, rows, total) => `<div class="ui-tbl"><table><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i === 0 ? ' class="b"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>${total ? `<div class="ui-foot">Total Records - ${total}</div>` : ''}</div>`;
+    const pill = (t, k = '') => `<span class="ui-pill ${k}">${t}</span>`;
+    const NAV = ['home', 'ai', 'shield', 'auditor', 'trust', 'detect', 'protect', 'identify', 'dashboards'];
+    const frame = (nav, crumb, title, tag, body, extra = '') => `<div class="ui" aria-hidden="true"><nav class="ui-nav"><span class="ui-logo">${markSvg}</span>${NAV.map(n => `<span class="${n === nav ? 'on' : ''}">${ic(n)}</span>`).join('')}</nav><div class="ui-main"><div class="ui-top"><span class="ui-search">${ic('search')}Search reports, folders, data sources</span><span class="ui-av">${ic('user')}</span></div><div class="ui-crumb">${crumb}</div><div class="ui-h"><h5>${title}</h5>${tag ? pill(tag, 'tag') : ''}</div>${body}</div>${extra}</div>`;
+    const XL5 = ['Mar 5', 'Mar 6', 'Mar 7', 'Mar 8', 'Mar 9'];
+    const excess = chart([{ c: Rd, v: [47, 47, 52, 47, 5, 1] }, { c: O, v: [40, 42, 50, 42, 8, 1] }, { c: G, v: [18, 27, 37, 42, 10, 1] }], { ymax: 60, yt: [10, 20, 30, 40, 50, 60], xl: XL5 });
+    const risk = chart([{ c: Rd, v: [10, 14, 35, 75, 120] }, { c: O, v: [55, 62, 50, 25, 15] }, { c: G, v: [75, 95, 110, 90, 50] }], { ymax: 135, yt: [35, 80, 135], xl: XL5, area: true, dots: false });
+    const S = [
+      { label: 'Lepide Identify: the Classified Files report', html: frame('identify', 'Lepide Identify › Reports', 'Classified Files', 'File Server',
+        table(['File Path', 'Content Type(s)', 'Compliance', 'Classification Date Time'], [
+          ['912.608.010.59', 'German passport number', pill('General Data Protection Regulation', 'b'), '17-10-2023 16:10:28'],
+          ['DCD01', 'Credit Card - American Express', pill('CCPA', 'b'), '21-01-2025 11:38:12'],
+          ['DCD01', 'Sexual Orientation', pill('CCPA', 'b'), '04-10-2023 10:15:48'],
+          ['DCD01', 'Credit Card - American Express', pill('CCPA', 'b'), '16-01-2024 12:51:07'],
+          ['912.608.010.59', 'German passport number', pill('General Data Protection Regulation', 'b'), '12-01-2024 06:25:21']], 5)) },
+      { label: 'Lepide Trust: the Permissions by Object report for a file server', html: frame('trust', 'Lepide Trust › Reports', 'Permissions by Object', 'File Server',
+        table(['User', 'Permission', 'Method', 'Applied To'], [
+          ['lpde4\\Catherine', 'Created files / write data', pill('Directly Applied', 'b'), 'This folder, subfolders and files'],
+          ['lpde4\\Finance Team', 'Created files / write data', pill('Indirect through group', 'o'), 'N/A'],
+          ['lpde4\\Rick.Deckard', 'Full Control', pill('Inherited'), 'This Object Only'],
+          ['lpde4\\James.Howard', 'Created files / write data', pill('Inherited'), 'This folder, subfolders and files'],
+          ['lpde4\\Justin.Hammer', 'Full Control', pill('Inherited'), 'This Object Only']], 5)) },
+      { label: 'Lepide Protect dashboard: excessive permissions, policy overview, inactive users and risk', html: frame('protect', 'Lepide Protect › Overview', 'Lepide Protect Dashboard', '',
+        `<div class="ui-grid">${card('Users with Excessive Permissions', 'By file server', excess)}${card('Comprehensive Policy Overview', 'Permission policy outcomes', `<ul class="ui-pol">${[['check', 'g', 'Total policy in progress', '1'], ['clock', 'o', 'Total policy in queue', '1'], ['x', 'r', 'Total policy failed', ''], ['check', 'g', 'Total policy completed', '1'], ['restore', 'b', 'Total policy restored', '0']].map(([i, k, t, n]) => `<li><span class="ui-pi ${k}">${ic(i)}</span>${t}<b>${n}</b></li>`).join('')}</ul>`)}${card('Inactive Users by File Server', '', chart([{ c: G, v: [20, 55, 8, 3, 12, 15, 10] }, { c: O, v: [8, 18, 5, 2, 45, 5, 30] }, { c: Rd, v: [13, 5, 10, 0, 8, 3, 6] }], { ymax: 60, yt: [10, 20, 30, 40, 50, 60], xl: XL5 }))}${card('Risk Assessment', '', chart([{ c: Rd, v: [30, 20, 45, 85, 30, 40] }, { c: O, v: [25, 30, 50, 40, 25, 10] }], { ymax: 100, yt: [20, 40, 60, 80, 100], xl: XL5, area: true, dots: false }))}</div>`) },
+      { label: 'Lepide AI: alerts about risky changes, with a chat assistant', html: frame('ai', 'Home › Lepide AI', 'Lepide AI', 'New',
+        `<div class="ui-ai"><div class="ui-card ui-inbox"><div class="ui-ct"><b>Inbox</b>${pill('4 unread', 'b')}</div><p class="ui-hi">Just a heads-up - I spotted some new updates and alerts while you were away. Thought you’d want to know!</p>${[
+          'FYI - LPDE4\\Neal.Gamby deleted a computer \\local\\LPDE4\\Computers\\ReceptionPC in LPDE4.local on 3/3/2026 12:20:10 PM. How do you want to proceed?',
+          'Just letting you know: LPDE4\\Neal.Gamby added members to a group \\local\\LPDE4\\Users\\Domain Admins in LPDE4.local on 3/3/2026 12:19:50 PM. Source: N/A. What’s your next move?',
+          'Just letting you know: LPDE4\\Neal.Gamby added members to a group \\local\\LPDE4\\Users\\Schema Admins in LPDE4.local on 3/3/2026 12:19:50 PM. Source: N/A. What’s your next move?',
+          'Noticed something — LPDE4\\Neal.Gamby tried to reset a password in LPDE4.local on 3/3/2026 12:18:58 PM. Do you want to take action on this?'].map(t => `<div class="ui-alert"><span class="ui-pi r">${ic('shield')}</span><div><p>${esc(t)}</p><div class="ui-btns"><span class="x">${ic('x')}Disable alert (don’t tell me about this again)</span><span>View Report</span><span>Tune Alert Settings</span></div></div></div>`).join('')}</div>
+        <div class="ui-card ui-chat"><span class="ui-orb"></span><h6>Hey Neal Gamby</h6><p>Need something? You can search right here</p><small>Try typing: “Show all file copy events from Finance” or “Who accessed HR files yesterday?”</small><div class="ui-ask">Need help? Type it here…<span>${ic('chevron-right')}</span></div><div class="ui-sug">${[['file-search', 'Report', ['Show me the reports of File Server', 'How can I monitor AD security logs for unauthorized access?']], ['ai', 'Suggestions', ['How can I configure AD?', 'How do I implement least privilege in AD for user accounts and groups?']], ['alert', 'Alerts', ['Dan configured alerts in Active Directory for privileged accounts', 'Richard set up alerts to monitor and notify about unauthorized access attempts in SharePoint Server']]].map(([i, t, qs]) => `<div><b>${ic(i)}${t}</b>${qs.map(q => `<span>${q}</span>`).join('')}</div>`).join('')}</div></div></div>`) },
+      { label: 'Lepide Auditor: the global dashboard, with the Users with Admin Privileges report', html: frame('auditor', 'Lepide Auditor › Dashboards', 'Global Dashboard', '',
+        `<div class="ui-grid">${card('Failed Logons', 'Active Directory', chart([{ c: Rd, v: [15, 2, 50, 20, 110, 10, 28] }], { ymax: 120, yt: [10, 30, 50, 70, 90, 110], xl: XL5, area: true, tip: { i: 4, n: 7, v: 110, a: 'Lpde4.local', b: '09-05-2025: 110' } }))}${card('High-Risk Copilot Searches', 'Microsoft 365', chart([{ c: B, v: [17, 15, 21, 21, 24, 40, 50] }], { ymax: 60, yt: [10, 20, 30, 40, 50, 60], xl: XL5, area: true }))}${card('User with Excessive Permissions', 'By file server', excess)}${card('Risk Assessment', '', risk)}</div>`,
+        `<div class="ui-pop">${card('Users with Admin Privileges', 'Active Directory', table(['Group name', 'Username', 'User Path', 'Permission'], [
+          ['LPD.LOCAL\\Administrators', 'Marty.Byrde', 'L.LOCAL\\US Office', pill('Direct', 'g')],
+          ['LPD.LOCAL\\Administrators', 'Neal.Gamby', 'L.LOCAL\\US Office', pill('Direct', 'g')],
+          ['LPD.LOCAL\\Administrators', 'Paul.Allen', 'L.LOCAL\\US Office', pill('Direct', 'g')],
+          ['LPD.LOCAL\\Administrators', 'Pete.Mitchell', 'L.LOCAL\\US Office', pill('Indirect via Group(s)', 'r')],
+          ['LPD.LOCAL\\Administrators', 'Rick.Deckard', 'L.LOCAL\\US Office', pill('Indirect via Group(s)', 'r')]]))}</div>`) }
+    ];
+    scenes.innerHTML = S.map((x, s) => `<figure class="sc sc-ui" data-s="${s}" role="img" aria-label="${esc(x.label)}">${x.html}</figure>`).join('');
+    const list = $$('#pcList .pc-step'), sc = $$('.sc', scenes), prog = $$('#pcStage .pc-prog i');
+    let cur = -1;
     const go = (s, force) => {
       if (s === cur && !force) return;
       cur = s;
       list.forEach((li, k) => li.classList.toggle('on', k === s));
       sc.forEach((el, k) => el.classList.toggle('on', k === s));
       prog.forEach((p, k) => { p.className = k < s ? 'done' : k === s ? 'on' : ''; });
-      play(s);
     };
     list.forEach((li, k) => $('.pc-h', li).addEventListener('click', () => go(k, true)));
     // on wide screens the step crossing the middle of the viewport drives the stage
@@ -122,8 +192,6 @@
       const io = new IntersectionObserver(es => { if (!wide.matches) return; es.forEach(e => { if (e.isIntersecting) go(+e.target.dataset.s); }); }, { rootMargin: '-45% 0px -50% 0px' });
       list.forEach(li => io.observe(li));
     }
-    // pause the stage's timers while it is off screen
-    inView($('#pcStage'), v => { if (!v) clear(); else if (cur >= 0) play(cur); }, { threshold: .15 });
     go(0);
   }
 
@@ -136,33 +204,18 @@
     $('#unReplay').addEventListener('click', () => { un.classList.remove('go'); setTimeout(run, motionOn() ? 700 : 0); });
   }
 
-  // ---------- 5 · customer voices (the live page's testimonials) ----------
-  const pvQ = $('#pvQuote'), pvW = $('#pvWho');
-  if (pvQ) {
-    const IMG = 'https://www.lepide.com/imagesrd/';
-    const V = [
-      { n: 'Drayke Jackson', r: 'Security Engineer', p: IMG + 'drayke-jackson.png', q: 'Lepide is straightforward to use and effective right off the bat. Plus, the level of patience, attentiveness and technical knowhow is far beyond most support and sales teams I’ve seen before.' },
-      { n: 'Kevin Gallagher', r: 'Systems Administrator', p: IMG + 'kevin-gallagher.png', q: 'Lepide gave as almost instant insight into changes into our AD environment. For auditing Group Policy, its reports are hands down the most intuitive.' },
-      { n: 'Agnel Dsilva', r: 'IT Administrator', p: IMG + 'agnel-dsilva.png', q: 'We chose Lepide as they were able to offer us threat detection and response, and a way of separating out reporting duties to a web console – all from one platform.' },
-      { n: 'Johnnie Ferguson', r: 'Network Administrator', p: IMG + 'johnnie-ferguson.png', q: 'Lepide saved money and time. Their sales rep answered my questions quickly, and our examiners really like the solution. The solution itself is really easy to use, manage, and configure for our requirements.' },
-      { n: 'Ricardo Lopez', r: 'Director of Compliance', p: IMG + 'ricardo-lopez.png', q: 'Lepide allowed us to capture forensic-level data without requiring high-volume storage or additional systems. Auditing began on day one. Immediate value.' },
-      { n: 'Senior IT Admin', r: 'Cyber Security specialist/Azure Architect · Manufacturing, 250M-500M USD', p: '', q: 'I have used Lepide for a long time and have always been happy with the product. The last time we did a penetration test, the vendor was very annoyed because the way I have Lepide configured caught a lot of things most people miss.' }
-    ];
-    const av = v => v.p ? `<img src="${v.p}" alt="" width="36" height="36" loading="lazy">` : `<i class="pv-av">IT</i>`;
-    pvW.innerHTML = V.map((v, i) => `<button type="button" role="tab" aria-selected="false" aria-controls="pvQuote" data-i="${i}">${av(v)}<span>${esc(v.n)}</span></button>`).join('');
-    const btns = $$('button', pvW); let i0 = -1;
-    const show = (i, focus) => {
-      i0 = i; const v = V[i];
-      pvQ.innerHTML = `<div class="pv-in"><blockquote>“${esc(v.q)}”</blockquote><figcaption>${v.p ? `<img src="${v.p}" alt="" width="48" height="48">` : ''}<span><b>${esc(v.n)}</b>${esc(v.r)}</span></figcaption></div>`;
-      btns.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; b.style.setProperty('--dur', motionOn() ? '7s' : '0s'); });
-      if (focus) btns[i].focus();
-    };
-    pvW.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
-    pvW.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); show((i0 + (e.key === 'ArrowRight' ? 1 : V.length - 1)) % V.length, true); } });
-    // the bar under the selected person fills over 7 seconds, then the next voice comes in (paused on hover or focus)
-    pvW.addEventListener('animationend', e => { if (e.animationName === 'pvFill' && motionOn()) show((i0 + 1) % V.length); });
-    $$('img', pvW).forEach(img => img.addEventListener('error', () => { img.replaceWith(Object.assign(document.createElement('i'), { className: 'pv-av', textContent: '•' })); }));
-    show(0);
+  // ---------- 5 · customer voices: clicking a card in the ticker opens the whole quote ----------
+  const vtD = $('#vtDlg');
+  if (vtD && vtD.showModal) {
+    const body = $('#vtBody', vtD);
+    $('#voices').addEventListener('click', e => {
+      const c = e.target.closest('.vt-card'); if (!c) return;
+      const who = $('.vt-who', c).cloneNode(true), s = c.dataset.src;
+      body.innerHTML = (s ? `<span class="vt-src">${esc(s)}</span>` : '') + `<blockquote>${esc($('.vt-q', c).textContent)}</blockquote>`;
+      body.append(who); vtD.showModal();
+    });
+    $('.vt-x', vtD).addEventListener('click', () => vtD.close());
+    vtD.addEventListener('click', e => { if (e.target === vtD) vtD.close(); });
   }
 
   // ---------- 6 · FAQ (questions and answers from the live page) ----------
