@@ -301,11 +301,16 @@
 .sc-ui{margin:0; container-type:inline-size}
 .ui{position:relative; height:100%; display:grid; grid-template-columns:4.4em minmax(0,1fr); gap:1.2em; padding:1.2em; border-radius:18px; overflow:hidden; font-family:"Manrope", var(--font); font-size:calc(100cqw / 66); color:#121417; background:linear-gradient(135deg,#F2F3F5 0%,#EEF1F7 55%,#F5EFEF 100%); box-shadow:0 0 0 1px var(--line), 0 30px 60px -36px rgba(28,69,153,.6); text-align:left; line-height:1.35}
 .ui .ic{width:1em; height:1em}
-.ui-nav{display:flex; flex-direction:column; align-items:center; gap:1.1em; padding:1em 0; border-radius:1.4em; background:rgba(255,255,255,.75); box-shadow:0 0 0 1px rgba(18,20,23,.06)}
-.ui-nav > span{display:grid; place-items:center; width:2.8em; height:2.8em; border-radius:.9em; color:#666B74; font-size:1em}
-.ui-nav > span .ic{font-size:1.5em}
-.ui-nav > span.on{background:#fff; color:#1C4599; box-shadow:0 .3em .8em -.3em rgba(18,20,23,.25)}
-.ui-logo svg{width:2.2em; height:2.2em; color:#1C4599}
+.ui-nav{display:flex; flex-direction:column; align-items:center; gap:.45em; min-height:0; overflow:hidden; padding:.9em 0; border-radius:1.3em; background:#fff; box-shadow:0 0 0 1px rgba(18,20,23,.07), 0 .4em 1.2em -.6em rgba(18,20,23,.18)}
+.ui-nav > span{display:grid; place-items:center; flex:none; width:2.9em; height:2.5em; border-radius:.8em; color:#666B74}
+.ui-nav > span svg{width:1.6em; height:1.6em}
+.ui-nav > span.on{background:#E8EEF9; color:#1C4599}
+.ui-nav > span.on svg{stroke-width:1.9}
+.ui-logo{height:2.6em !important; margin-bottom:.35em; position:relative}
+.ui-logo svg{width:1.9em !important; height:1.9em !important; color:#2E98D4}
+.ui-logo::after{content:""; position:absolute; left:.5em; right:.5em; bottom:-.45em; height:1px; background:rgba(18,20,23,.08)}
+.ui-sep{flex:none; width:1.6em; height:1px; margin:.25em 0; background:rgba(18,20,23,.08)}
+.ui-nav > .ui-set{margin-top:auto}
 .ui-main{display:flex; flex-direction:column; gap:.65em; min-width:0; min-height:0}
 .ui-top{display:flex; align-items:center; justify-content:space-between}
 .ui-search{display:inline-flex; align-items:center; gap:.7em; padding:.6em 1.1em; border-radius:2em; background:#fff; color:#8A9099; font-size:1.15em; box-shadow:0 0 0 1px rgba(18,20,23,.06)}
