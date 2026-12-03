@@ -101,7 +101,7 @@ def panel(here):
     comps = ''.join(f'<a class="nvx-comp nv-a" style="--n:{nx()}" href="{h}"{cur(h)}><b>{e(c)}</b><small>{e(s)}</small></a>' for c, s, h in PLATFORM['components'])
     others = ''.join(f'<a class="nvx-prod nv-a" style="--n:{nx()}" href="{h}"{cur(h)}><span class="nvx-ic">{IC[k]}</span>'
                      f'<span class="nvx-pt"><b>{e(t)}</b><span class="nvx-d">{e(d)}</span></span>{ARC}</a>' for k, t, h, d in PLATFORM['others'])
-    band = (f'<div class="nvx-band"><span class="nvx-bl">Explore</span><span class="nvx-bp">{pills(PLATFORM["band"])}</span>'
+    band = (f'<div class="nvx-band"><span class="nvx-bl">Platform</span><span class="nvx-bp">{pills(PLATFORM["band"])}</span>'
             f'<span class="nvx-bact"><a class="nvx-btn" href="lepide-demo.html"{cur("lepide-demo.html")}>Book a demo</a>'
             f'<a class="nvx-btn nvx-btn-o" href="lepide-pricing.html"{cur("lepide-pricing.html")}>Request a quote</a></span></div>')
     pg.append(
