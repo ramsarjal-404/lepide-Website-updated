@@ -9,7 +9,8 @@ the drawer at 1120px and below) and replaces what's inside it on every page:
     search, Support and Contact).
 The link to the page you're on gets aria-current="page". Styles: assets/nav.css, the "header menu" block at the end.
 build_detail.py copies the header from about-us.html, so pages it builds later get this menu too. Safe to run again.
-usage: python -I tools/nav_minimal.py <site root>"""
+usage: python -I tools/nav_minimal.py <site root>
+NOTE: the menu panels and the Platform label now come from tools/nav_review.py (menu review, 03.12.26); run it after this one."""
 import re, sys, html, pathlib
 
 # (label, [(group title, [(name, description, page)], (more label, page) or None)], [(footer link, page)])  or  (label, page) for a plain link

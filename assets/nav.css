@@ -397,3 +397,84 @@ html.nv-scrolled .nv-panel{--nv-toph:0px}
   .pl-link{padding-block:9px 11px; margin-block:-9px}
   .lib-new, .lib-tt, .pi-tp, .pi-meta time, .pi-meta span, .cs-top b, .cs-pdf, .cs-rk, .in-case small, .wl-card small, .site-footer small, .site-footer h4{font-size:12px}
 }
+
+/* ---------- review menu (tools/nav_review.py): Platform with three products, Solutions and Resources in columns, blue bands ---------- */
+.nvx{--nvx-band:linear-gradient(100deg,#163a86,#1C4599 55%,#2350B0)}
+.nvx-in{padding:24px 28px 22px}
+.nvx h4{margin:0 0 10px; font-size:14px; font-weight:700; letter-spacing:0; text-transform:none; color:var(--nv-blue)}
+.nvx-cols{display:flex; gap:0}
+.nvx-col{min-width:180px; padding:0 26px; border-left:1px dashed var(--nv-line2)}
+.nvx-col:first-child{padding-left:0; border-left:0}
+.nvx-col:last-child{padding-right:0}
+.nvx-a{display:block; margin:0 -10px; padding:6px 10px; border-radius:9px; color:var(--nv-ink); text-decoration:none; font-size:13.5px; line-height:1.35; transition:background 160ms,color 160ms}
+.nvx-a:hover,.nvx-a:focus-visible{background:var(--nv-tint); color:var(--nv-blue)}
+.nvx-a[aria-current="page"]{color:var(--nv-blue); font-weight:600}
+.nvx-more{display:inline-block; margin-top:8px; font-size:13px; font-weight:700; color:var(--nv-blue); text-decoration:none}
+.nvx-more span{display:inline-block; transition:transform 200ms var(--nv-out)}
+.nvx-more:hover span,a:hover > .nvx-more span{transform:translateX(3px)}
+/* the blue band at the foot */
+.nvx-band{display:flex; align-items:center; gap:14px 18px; flex-wrap:wrap; padding:16px 28px; background:var(--nvx-band); color:#fff}
+.nvx-bl{flex:none; min-width:104px; font-size:13.5px; font-weight:700}
+.nvx-bp{display:flex; flex-wrap:wrap; gap:8px}
+.nvx-pill{display:inline-flex; align-items:center; height:30px; padding:0 15px; border-radius:50px; border:1px solid rgba(255,255,255,.45); color:#fff; font-size:12.5px; font-weight:600; text-decoration:none; transition:background 160ms,border-color 160ms}
+.nvx-pill:hover,.nvx-pill:focus-visible,.nvx-pill[aria-current="page"]{background:rgba(255,255,255,.16); border-color:#fff}
+.nvx-bact{display:flex; gap:8px; margin-left:auto}
+.nvx-btn{display:inline-flex; align-items:center; height:34px; padding:0 17px; border-radius:50px; background:#fff; color:var(--nv-blue); font-size:13px; font-weight:700; text-decoration:none; transition:transform 200ms var(--nv-out),background 160ms}
+.nvx-btn:hover{transform:translateY(-1px)}
+.nvx-btn-o{background:transparent; color:#fff; border:1px solid rgba(255,255,255,.6)}
+.nvx-btn-o:hover{background:rgba(255,255,255,.14)}
+.nvx-band2{display:block; padding:6px 28px}
+.nvx-brow{display:flex; align-items:center; gap:14px; padding:10px 0}
+.nvx-brow + .nvx-brow{border-top:1px dashed rgba(255,255,255,.28)}
+/* Platform: products first, components quieter inside the platform card */
+.nvx-plat{width:820px}
+.nvx-prods{display:grid; grid-template-columns:1.25fr 1fr; gap:0}
+.nvx-main{padding-right:24px; border-right:1px dashed var(--nv-line2)}
+.nvx-side{display:grid; align-content:start; padding-left:24px}
+.nvx-side .nvx-prod + .nvx-prod{border-top:1px dashed var(--nv-line2)}
+.nvx-prod{position:relative; display:grid; grid-template-columns:40px 1fr; gap:4px 14px; padding:14px 40px 14px 12px; margin:0 -12px; border-radius:14px; color:var(--nv-ink); text-decoration:none; transition:background 160ms}
+.nvx-side .nvx-prod{margin:0 -12px 0 -12px}
+.nvx-prod:hover,.nvx-prod:focus-visible{background:var(--nv-tint)}
+.nvx-ic{display:grid; place-items:center; width:40px; height:40px; border-radius:11px; background:#E8F0FB; color:var(--nv-blue)}
+.nvx-ic svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.nvx-hero .nvx-ic{background:var(--nv-blue); color:#fff}
+.nvx-pt b{display:block; font-size:15px; font-weight:700; line-height:1.3}
+.nvx-hero .nvx-pt b{font-size:16.5px}
+.nvx-d{display:block; margin-top:4px; font-size:13px; line-height:1.5; color:var(--nv-muted)}
+.nvx-prod .nvx-arc{position:absolute; top:16px; right:10px}
+.nvx-arc{display:grid; place-items:center; width:24px; height:24px; border-radius:50%; border:1px solid var(--nv-line2); color:var(--nv-blue); transition:background 200ms,color 200ms,border-color 200ms}
+.nvx-arc svg{width:12px; height:12px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.nvx-prod:hover .nvx-arc,.nvx-prod:focus-visible .nvx-arc{background:var(--nv-blue); border-color:var(--nv-blue); color:#fff}
+.nvx-comps{margin-top:8px; padding:12px 14px 10px; border-radius:14px; background:var(--nv-soft); box-shadow:inset 0 0 0 1px var(--nv-line)}
+.nvx-cl{display:block; margin-bottom:6px; font-size:11.5px; font-weight:600; color:var(--nv-muted)}
+.nvx-cg{display:grid; grid-template-columns:1fr 1fr; gap:0 12px}
+.nvx-comp{display:block; margin:0 -8px; padding:6px 8px; border-radius:9px; color:var(--nv-ink); text-decoration:none; transition:background 160ms,color 160ms}
+.nvx-comp b{display:block; font-size:13px; font-weight:600}
+.nvx-comp small{display:block; font-size:12px; color:var(--nv-muted)}
+.nvx-comp:hover,.nvx-comp:focus-visible{background:#fff; color:var(--nv-blue); box-shadow:0 0 0 1px var(--nv-line)}
+.nvx-comp[aria-current="page"],.nvx-prod[aria-current="page"] b{color:var(--nv-blue)}
+/* Why Lepide: a list and the customer stories card */
+.nvx-split{display:flex; gap:28px; align-items:stretch}
+.nvx-split .nvx-cols{padding-right:28px; border-right:1px dashed var(--nv-line2)}
+.nvx-story{display:flex; flex-direction:column; width:260px; padding:16px 18px; border-radius:16px; background:var(--nv-tint); color:var(--nv-ink); text-decoration:none; transition:box-shadow 200ms}
+.nvx-story:hover,.nvx-story:focus-visible{box-shadow:0 0 0 1px var(--nv-line2),0 12px 26px -14px rgba(16,36,71,.35)}
+.nvx-faces{display:flex; margin-bottom:12px}
+.nvx-faces img{width:40px; height:40px; border-radius:50%; object-fit:cover; border:2px solid #fff}
+.nvx-faces img + img{margin-left:-10px}
+.nvx-story b{font-size:15px; font-weight:700; color:var(--nv-blue)}
+.nvx-story .nvx-more{margin-top:auto; padding-top:10px}
+@media (max-width: 1120px){
+  .nvx,.nvx-plat{width:auto}
+  .nvx-in{padding:4px 0 8px}
+  .nvx-cols,.nvx-prods,.nvx-split{display:flex; flex-direction:column; gap:16px}
+  .nvx-col{padding:0; border:0}
+  .nvx-main{padding:0; border:0}
+  .nvx-side{padding:0}
+  .nvx-prod,.nvx-side .nvx-prod{margin:0}
+  .nvx-split .nvx-cols{padding:0; border:0}
+  .nvx-story{width:auto}
+  .nvx-band{border-radius:14px; padding:14px 16px}
+  .nvx-band2{padding:4px 16px}
+  .nvx-brow{flex-direction:column; align-items:flex-start; gap:8px}
+  .nvx-bact{margin-left:0}
+}
