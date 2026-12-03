@@ -1,7 +1,7 @@
 /* The site menu, on every page: one floating bar whose single panel reshapes to fit each menu.
    The bar adapts to the light or dark section under it. At 1120px and below it becomes a full-height drawer. */
 .logo{display:inline-flex; align-items:center; text-decoration:none; color:#2E98D4; flex:none; line-height:0}
-.logo svg{height:26px; width:auto; flex:none}
+.logo svg{height:26px; width:auto; flex:none; overflow:visible}   /* the artwork reaches the very edge of its viewBox; let anti-aliased edges show instead of being shaved off */
 .nv{--nv-out:cubic-bezier(.16,1,.3,1); --nv-std:cubic-bezier(.2,0,0,1); --nv-ink:#102447; --nv-muted:#627188; --nv-fg:#334155; --nv-blue:#1C4599; --nv-tint:#EEF5FC; --nv-soft:#F8FAFC; --nv-line:rgba(28,69,153,.14); --nv-line2:rgba(28,69,153,.3);
   position:fixed; z-index:40; top:calc(14px + env(safe-area-inset-top,0px)); left:0; right:0; width:min(calc(100% - 32px),1240px); margin-inline:auto; font-family:var(--font)}
 /* the blur sits on a pseudo-element: a backdrop-filter on the bar itself would trap the fixed mobile drawer inside it */
