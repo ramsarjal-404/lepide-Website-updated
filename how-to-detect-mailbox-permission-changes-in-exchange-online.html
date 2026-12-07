@@ -102,26 +102,26 @@
 <li>Launch Windows PowerShell as an administrator, and run the following command to validate the credentails.
 <div class="dx-code"><pre><code>$UserCredential = Get-Credential</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>“Windows PowerShell Credential Request” dialog box appears. Enter the credentials of an Office 365 Global Admin Account, and click “OK”.</p>
-<figure><img alt="Windows PowerShell Credential Request" decoding="async" height="484" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure1-4.png" width="867"/>
+<figure><img alt="Windows PowerShell Credential Request" decoding="async" height="484" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure1-4-uff7235.png" width="867"/>
 <figcaption>Figure 1: Windows PowerShell Credential Request</figcaption>
 </figure>
 </li>
 <li>Run this command in Windows PowerShell to create the session with Outlook of Office 365
 <div class="dx-code"><pre><code>$Session = New-PSSession –ConfigurationName Microsoft.Exchange –ConnectionUri https://outlook.office365.com/powershell-liveid/ -Credential $UserCredential –Authentication Basic –AllowRedirection</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>The following screenshot shows the command run in the Windows PowerShell:</p>
-<figure><img alt="Command to create the session" decoding="async" height="187" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure2-4.png" width="877"/>
+<figure><img alt="Command to create the session" decoding="async" height="187" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure2-4-u72a9a0.png" width="877"/>
 <figcaption>Figure 2: Command to create the session with Outlook of Office 365</figcaption>
 </figure>
 </li>
 <li>Run the following command
 <div class="dx-code"><pre><code>Import-PSSession $Session</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="Import PSSession command run" decoding="async" height="174" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure3-4.png" width="768"/>
+<figure><img alt="Import PSSession command run" decoding="async" height="174" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure3-4-u54883c.png" width="768"/>
 <figcaption>Figure 3: Import PSSession command run</figcaption>
 </figure>
 <p>If you run the “Get-Mailbox” command, you will determine whether you are connected to Exchange Online organization, and you will also get your organization’s mailboxes list. Run the following command:</p>
 <div class="dx-code"><pre><code>Get-Mailbox</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>The following is the result of “Get-Mailbox” command run</p>
-<figure><img alt="List of all Office 365 mailboxes" decoding="async" height="138" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure4-3.png" width="877"/>
+<figure><img alt="List of all Office 365 mailboxes" decoding="async" height="138" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure4-3-u79110b.png" width="877"/>
 <figcaption>Figure 4: List of all Office 365 mailboxes</figcaption>
 </figure>
 </li>
@@ -129,14 +129,14 @@
 <h2 id="step-2-enable-online-exchange-server-mailbox-auditing">Step 2 – Enable Online Exchange Server mailbox auditing</h2>
 <p>Once you have established a connection with the Exchange Online Server, the next step is to enable mailbox audit logging. Run this command:</p>
 <div class="dx-code"><pre><code>Get-Mailbox -ResultSize Unlimited -Filter {RecipientTypeDetails -eq "UserMailbox"} | Set-Mailbox -AuditEnabled $true</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="Enabling mailbox audit logging" decoding="async" height="166" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure5-2.png" width="891"/>
+<figure><img alt="Enabling mailbox audit logging" decoding="async" height="166" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure5-2-u8ab3d1.png" width="891"/>
 <figcaption>Figure 5: Enabling mailbox audit logging</figcaption>
 </figure>
 <h3>Step 3- Confirm whether the audit has been enabled or not</h3>
 <p>Use the “Get-Mailbox” command to check whether you have successfully enabled auditing.</p>
 <p>A true value of the AuditEnabled property confirms that you have successfully enabled audit logging. Run the following command:</p>
 <div class="dx-code"><pre><code>Get-mailbox | select UserPrincipalName, auditenabled, AuditDelegate, AuditAdmin</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="Office 365 mailboxes audit status" decoding="async" height="139" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure6-2.png" width="877"/>
+<figure><img alt="Office 365 mailboxes audit status" decoding="async" height="139" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure6-2-u3dcf3f.png" width="877"/>
 <figcaption>Figure 6: Office 365 mailboxes audit status</figcaption>
 </figure>
 <h2 id="step-4-view-the-audit-reports-in-the-office-365-portal">Step 4 – View the audit reports in the Office 365 portal</h2>
@@ -146,17 +146,17 @@
 <li>Select “Security &amp; Compliance”.</li>
 <li>Go to “Search &amp; Investigation”.</li>
 <li>In the “Activities” dropdown list, scroll down to “Exchange Mailbox Activities”  “Added delegate mailbox permissions” or “Removed delegate mailbox permissions”, as per requirement. In our case, we have selected “Added delegate mailbox permissions”.
-<figure><img alt="Added delegate mailbox permissions" decoding="async" height="608" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure7-2.png" width="722"/>
+<figure><img alt="Added delegate mailbox permissions" decoding="async" height="608" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure7-2-u03e803.png" width="722"/>
 <figcaption>Figure 7: Selecting “Added delegate mailbox permissions” activity</figcaption>
 </figure>
 </li>
 <li>Specify a “Start date” and “End date” and click “Search”.
-<figure><img alt="Search result" decoding="async" height="588" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure8-2.png" width="738"/>
+<figure><img alt="Search result" decoding="async" height="588" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure8-2-u54e842.png" width="738"/>
 <figcaption>Figure 8: Search result</figcaption>
 </figure>
 </li>
 <li>Click on a record to view complete details.
-<figure><img alt="details of a permission change" decoding="async" height="588" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure8-3.png" width="738"/>
+<figure><img alt="details of a permission change" decoding="async" height="588" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure8-3-ufe09ab.png" width="738"/>
 <figcaption>Figure 9: Details of a permission change</figcaption>
 </figure>
 </li>
@@ -172,7 +172,7 @@
 <h2 id="lepide-exchange-online-auditor-a-better-way-to-audit-exc">Lepide Exchange Online Auditor – A better way to audit Exchange Online (Office 365)</h2>
 <p><a href="exchange-auditing.html">Lepide Exchange Online Auditor</a> <strong>(part of Lepide Data Security Platform)</strong> overcomes the drawbacks of native auditing. Configuring the solution is both simple and fast. The audit settings are easy to apply, and you start viewing audit reports quickly. You can add multiple Exchange Online Servers and view their reports from one console. The predefined reports answer the “who, what, when, and where” audit questions in a single line record. Working with these reports is very easy, as they enable you to filter, group and sort data as required.</p>
 <p>The following image shows Exchange Server Online Permission Changes:</p>
-<figure><img alt="Permission Modifications in Exchange Online" decoding="async" height="470" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure10-1.png" width="614"/>
+<figure><img alt="Permission Modifications in Exchange Online" decoding="async" height="470" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure10-1-ue338c6.png" width="614"/>
 <figcaption>Figure 10: All Permission Modifications in Exchange Online</figcaption>
 </figure>
 <p>Our <a href="exchange-auditing.html">Exchange Online audit</a> solution lets you easily find the answer to who, what, when, and where question of mailbox auditing in a single line record. The real-time alerts for permission changes are delivered through email, updates to Radar Tab, and push-notifications to Lepide Mobile App.</p>

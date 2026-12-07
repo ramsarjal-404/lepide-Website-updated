@@ -144,10 +144,10 @@
 <li>You have to edit either “Default Domain Policy” or create a new domain level policy and link it.</li>
 <li>Edit the default or a customized Group Policy to access “Group Policy Management Editor”.</li>
 <li>Go to “Computer Configuration” – “Windows Settings” – “Security Settings” – “Local Policies” – “Audit Policy” – “Audit object Access”.<br/>
-<figure><img alt="Audit Object Access" decoding="async" height="501" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step1-1.png" width="697"/><figcaption>Figure 1: Audit Object Access</figcaption></figure>
+<figure><img alt="Audit Object Access" decoding="async" height="501" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step1-1.png" width="697"/><figcaption>Figure 1: Audit Object Access</figcaption></figure>
 </li>
 <li>Double-click this policy to open “Properties” window<br/>
-<figure><img alt="Properties of Audit Object Access" decoding="async" height="514" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step2-1.png" width="431"/><figcaption>Figure 2: Properties of Audit Object Access</figcaption></figure>
+<figure><img alt="Properties of Audit Object Access" decoding="async" height="514" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step2-1.png" width="431"/><figcaption>Figure 2: Properties of Audit Object Access</figcaption></figure>
 </li>
 <li>Click the “Define these policy settings” checkbox.</li>
 <li>Now, click “Success” and “Failure” under “Audit these attempts”.</li>
@@ -160,16 +160,16 @@
 <li>In Windows File System, use Windows Explorer to select the folder that you want to audit.</li>
 <li>Right-click it and select “Properties”.</li>
 <li>Go to the “Security” tab.<br/>
-<figure><img alt="Security Tab of Folder Properties" decoding="async" height="506" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step3-1.png" width="375"/><figcaption>Figure 3: “Security” Tab of Folder Properties</figcaption></figure>
+<figure><img alt="Security Tab of Folder Properties" decoding="async" height="506" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step3-1.png" width="375"/><figcaption>Figure 3: “Security” Tab of Folder Properties</figcaption></figure>
 </li>
 <li>Click “Advanced” to access “Advanced Security Settings”. In the “Advanced Security Settings” window, go to the “Auditing” tab. It displays the existing auditing entries (if there are any).<br/>
-<figure><img alt="Auditing tab in Advanced Security Settings" decoding="async" height="527" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step4-1.png" width="716"/><figcaption>Figure 4: “Auditing” tab in “Advanced Security Settings.”</figcaption></figure>
+<figure><img alt="Auditing tab in Advanced Security Settings" decoding="async" height="527" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step4-1.png" width="716"/><figcaption>Figure 4: “Auditing” tab in “Advanced Security Settings.”</figcaption></figure>
 </li>
 <li>To add a new entry, click “Add”. “Auditing Entry” window appears on the screen.<br/>
-<figure><img alt="Configuring auditing entry" decoding="async" height="540" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step5-1.png" width="693"/><figcaption>Figure 5: Configuring auditing entry</figcaption></figure>
+<figure><img alt="Configuring auditing entry" decoding="async" height="540" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step5-1.png" width="693"/><figcaption>Figure 5: Configuring auditing entry</figcaption></figure>
 <p><strong>Note</strong>: You can select ‘Change Permissions’ if you want to audit permissions changes. <a href="how-to-track-permission-changes-on-file-servers.html">Learn more</a></p></li>
 <li>Click “Select a Principal” to select users whose activities you want to track. If you want to audit all users’ activities, enter “Everyone” in the “Enter the object name” box.<br/>
-<figure><img alt="Select users for auditing" decoding="async" height="258" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step6-1.png" width="471"/><figcaption>Figure 6: Select users for auditing</figcaption></figure>
+<figure><img alt="Select users for auditing" decoding="async" height="258" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step6-1.png" width="471"/><figcaption>Figure 6: Select users for auditing</figcaption></figure>
 </li>
 <li>Click “Check Names” to verify the provided input.</li>
 <li>Click “OK” to select the object. It takes you back to the “Auditing Entry” window.</li>
@@ -184,9 +184,9 @@
 <h2 id="step-3-search-relevant-event-ids-in-event-viewer-to-trac">Step 3 – Search Relevant Event IDs in Event Viewer to Track Deleted Files and Folders</h2>
 <p>Open Windows Event Viewer – Go to “Windows Logs” – “Security” – “Filter Current Log” – Search Event ID 4660 for file and folder deletion.</p>
 <p>In the following image, you can see the event id 4660 which has been logged after a folder has been deleted. However, the object’s name is not visible. In the next image, you can see the objects name as well which has been logged at the same time.</p>
-<figure><img alt="An object delete event is logged" decoding="async" height="443" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step7-1.png" width="640"/><figcaption>Figure 7: An object delete event (4660) is logged</figcaption></figure>
+<figure><img alt="An object delete event is logged" decoding="async" height="443" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step7-1.png" width="640"/><figcaption>Figure 7: An object delete event (4660) is logged</figcaption></figure>
 <p>The delete event ID 4660 does not contain the object name, so you have to view event ID 4663 to get that information. In the following image, which shows event 4663 (folder delete event), the object name (C:\Documents\Projects) is also visible.</p>
-<figure><img alt="Folder delete event " decoding="async" height="445" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step8-1.png" width="640"/><figcaption>Figure 8: Folder delete event (4663)</figcaption></figure>
+<figure><img alt="Folder delete event " decoding="async" height="445" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step8-1.png" width="640"/><figcaption>Figure 8: Folder delete event (4663)</figcaption></figure>
 <p>Here, you can see that time to log both event IDs 4660 and 4663 is the same.</p>
 <h2 id="using-powershell-to-filter-deletion-events">Using PowerShell to Filter Deletion Events</h2>
 <p>You can also use PowerShell to filter Security logs for deletion events:</p>
@@ -241,10 +241,10 @@
 <p>As we’ve seen from the above, tracking file and folder deletion in File Server using native auditing is cumbersome, error-prone, and lacks critical audit information.</p>
 <p>Thankfully, there’s a better way.</p>
 <p><a href="file-server-auditing.html">Lepide File Server Auditor</a> effortlessly tracks file and folder deletions with proactive and continuous monitoring. The following image shows the files and folders deletion report. You can see all necessary information related to files and folders deletion is displayed in a single line record.</p>
-<figure><img alt="File and Folder deletion report - screenshot" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/file-and-folder-deleted.webp" width="731"/><figcaption>Figure 9: File and Folder deletion report</figcaption></figure>
+<figure><img alt="File and Folder deletion report - screenshot" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/file-and-folder-deleted.webp" width="731"/><figcaption>Figure 9: File and Folder deletion report</figcaption></figure>
 <p>The highlighted record, which shows “Projects” in the “Object Name” column shows the same event in Lepide File Server Auditor.</p>
 <p>Watch the video below to see how Lepide helps track file and folder deletion activities.</p>
-<img alt="Video Thumb" decoding="async" height="360" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/video-thum-lepide.jpg" width="640"/>
+<img alt="Video Thumb" decoding="async" height="360" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/video-thum-lepide.jpg" width="640"/>
 <p>So, when it comes to <a href="file-server-auditing.html">tracking file and folder deletion</a>, native auditing clearly doesn’t provide as much value as Lepide File Server Auditor.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
 <summary><h3>Which Event ID shows deleted file names?</h3></summary>Event ID 4663 includes the object name and path. Event ID 4660 confirms deletion but does not include the file or folder name, so you must correlate both events using their timestamps.<summary><h3>How long are deletion events retained?</h3></summary>Retention depends on your Security log settings. By default, Windows may overwrite events when the log reaches its maximum size. Configure log size and retention policies in Event Viewer under 'Log Properties' to ensure adequate retention for your compliance requirements.<summary><h3>Does auditing need to be enabled before the deletion occurs?</h3></summary>Yes. Windows can only log deletion events if auditing is enabled at the time of deletion. You cannot retroactively audit deletions that occurred before configuring audit policies.<summary><h3>Why do I see Event ID 4663 but not 4660?</h3></summary>Event ID 4663 logs access attempts including delete operations, while 4660 specifically logs object deletion. Both should appear with the same timestamp for a deletion event. If 4660 is missing, verify your audit policy settings.

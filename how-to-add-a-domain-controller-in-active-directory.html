@@ -100,53 +100,53 @@
 <ul>
 <li>Log into your Active Directory Server with administrative credentials</li>
 <li>Open <strong>Server Manager</strong>, choose <strong>Add roles and features</strong><br/>
-<img alt="Add roles and features" decoding="async" height="722" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/04/server-manager-dashboard.jpg" width="1732"/>
+<img alt="Add roles and features" decoding="async" height="722" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/04/server-manager-dashboard.jpg" width="1732"/>
 </li>
 <li>Read through the <strong>Before you begin</strong> screen, which is for informational purposes only.<br/>
 Click <strong>Next</strong></li>
 <li><strong>Select installation type:</strong> If it is a virtual machine deployment, choose <strong>Remote Desktop Services installation</strong>. Otherwise, choose <strong>Role-based or Feature-based installation</strong>.<br/>
-<img alt="Role-based or Feature-based installation" decoding="async" height="440" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/04/select-installation-type.jpg" width="636"/>
+<img alt="Role-based or Feature-based installation" decoding="async" height="440" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/04/select-installation-type.jpg" width="636"/>
 </li>
 <li><strong>Select destination server:</strong> Select the destination server on which the role will be installed. Ensure that the IP address displayed is that of the selected server. Otherwise, close the Server Manager and retry.<br/>
-<img alt="Role-based or Feature-based installation" decoding="async" height="491" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/04/select-destination-server.jpg" width="637"/>
+<img alt="Role-based or Feature-based installation" decoding="async" height="491" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/04/select-destination-server.jpg" width="637"/>
 </li>
 <li><strong>Select server roles:</strong> Select the roles you want to install on this server. The basic requirement to promote this server into a domain controller is Active Directory Domain Services.<br/>
-<img alt="Select the roles" decoding="async" height="562" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/04/select-server-roles.jpg" width="633"/>
+<img alt="Select the roles" decoding="async" height="562" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/04/select-server-roles.jpg" width="633"/>
 </li>
 <li>The features for this role are ready to be installed. The basic features required for this service are selected by default.<br/>
 Click <strong>Next</strong><br/>
-<img alt="basic features required" decoding="async" height="561" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/04/select-features.jpg" width="639"/>
+<img alt="basic features required" decoding="async" height="561" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/04/select-features.jpg" width="639"/>
 </li>
 <li>Confirm your installation selections.
 <p><strong>Note</strong>: 	It is recommended that you select the option to <strong>Restart the destination server automatically if required</strong>.</p>
 </li>
 <li>Click the <strong>Install</strong> button. Once installation is complete, close the window.<br/>
-<img alt="Install" decoding="async" height="462" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/04/confirm-installation-selections.jpg" width="638"/>
+<img alt="Install" decoding="async" height="462" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/04/confirm-installation-selections.jpg" width="638"/>
 </li>
 </ul>
 <h2 id="promote-the-server-to-a-domain-controller">Promote the server to a domain controller</h2>
 <p><strong>Note</strong>: The following actions can be performed only if the user belongs to the Domain Admins group.</p>
 <p>Once the Active Directory Domain Services (ADDS) role is installed on this server, you will see a notification flag next to the Manage menu. Select <strong>Promote this server to a domain controller</strong></p>
-<figure><img alt="Promote the server" decoding="async" height="827" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/04/promote-the-server-to-a-domain-controller.jpg" width="1540"/></figure>
+<figure><img alt="Promote the server" decoding="async" height="827" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/04/promote-the-server-to-a-domain-controller.jpg" width="1540"/></figure>
 <p>This starts the ADDS configuration wizard. </p>
 <ul>
 <li>On the Deployment configuration step, select <strong>Add Domain controller to an existing domain</strong>. You need to specify the name of the domain in which the new DC will be added.<br/>
-<img alt="Deployment configuration" decoding="async" height="424" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/04/deployment-configuration.jpg" width="631"/>
+<img alt="Deployment configuration" decoding="async" height="424" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/04/deployment-configuration.jpg" width="631"/>
 </li>
 </ul>
 <p>The <strong>Domain controller options</strong> step is displayed: </p>
-<figure><img alt="Domain controller options" decoding="async" height="499" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/04/domain-controller-options.jpg" width="639"/></figure>
+<figure><img alt="Domain controller options" decoding="async" height="499" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/04/domain-controller-options.jpg" width="639"/></figure>
 <p>Options to make this Domain Controller a DNS server and a Global Catalog are selected by default. You can choose to make this DC a read-only DC if required. Select the site name for the DC and a unique password for the DSRM mode.</p>
 <p><strong>Note</strong>: 	DSRM mode helps gain access to an environment if all domain administrator accounts lose access or in case of DC failure.</p>
 <p>As in this case, a DNS Server is being configured, you will be warned that a delegation for this DNS server cannot be created. This can be safely ignored. </p>
 <p><strong>Additional options</strong>: Choose where you want your DC to replicate from. Active Directory can replicate from any domain controller or a specific one.</p>
-<figure><img alt="Additional options" decoding="async" height="476" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/04/additional-options.jpg" width="633"/></figure>
+<figure><img alt="Additional options" decoding="async" height="476" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/04/additional-options.jpg" width="633"/></figure>
 <ul>
 <li>On the <strong>Paths</strong> step, confirm the location for ADDS database files, log files and SYSVOL. </li>
 <li>You can either use the default location, or select another folder as required</li>
 <li>Review your selections<br/>
 Click <strong>Next</strong><br/>
-<img alt="Paths" decoding="async" height="567" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/04/install-screen.jpg" width="640"/>
+<img alt="Paths" decoding="async" height="567" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/04/install-screen.jpg" width="640"/>
 </li>
 <li>Windows will then perform prerequisites check. Once it is done, click <strong>Install</strong></li>
 <li>Your system will be rebooted after replication has taken place. Verify the health of the new domain controller by running dcdiag /v from the command line.</li>

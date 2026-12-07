@@ -125,7 +125,7 @@ $Output | Out-GridViewRun the script
 </code></pre><button class="dx-copy" type="button">Copy</button></div>
 </li>
 <li><strong>Run the script</strong>: Press F5 or click the Run button to execute the script.</li>
-<li><strong>Review the output</strong>: An example of the output is as follows<br/><img alt="Folder Permissions Report" decoding="async" height="380" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/02/folder-permissions-output.jpg" width="568"/></li>
+<li><strong>Review the output</strong>: An example of the output is as follows<br/><img alt="Folder Permissions Report" decoding="async" height="380" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/02/folder-permissions-output.jpg" width="568"/></li>
 <li><strong>Export permissions to a CSV file</strong>: Use the command below to export the permissions to a CSV file,:
 <div class="dx-code"><pre><code>
 $FolderPath = Get-ChildItem -Directory -Path "E:\Share80" -Recurse -Force
@@ -140,7 +140,7 @@ $Output += New-Object -TypeName PSObject -Property $Properties
 }
 $Output | Export-Csv -path "C:\mydata\FolderPermissions.csv"
 </code></pre><button class="dx-copy" type="button">Copy</button></div>
-<p>An example of the CSV file is as follows:<br/><img alt="Folder Permissions in CSV file" decoding="async" height="355" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/02/folder-permissions-csv-file.jpg" width="583"/></p>
+<p>An example of the CSV file is as follows:<br/><img alt="Folder Permissions in CSV file" decoding="async" height="355" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/02/folder-permissions-csv-file.jpg" width="583"/></p>
 </li>
 </ol>
 <h3>Key Parameter Reference</h3>
@@ -209,7 +209,7 @@ $Output | Export-Csv -path "C:\mydata\FolderPermissions.csv"
 <h2 id="how-lepide-helps">How Lepide Helps</h2>
 <p>An alternative method to get and export folder permissions which requires no knowledge of PowerShell scripting is to use <a href="ntfs-permissions-reporting-tool.html">Lepide Auditor for File Server</a>.</p>
 <p>By running the Permissions by Object report from the Lepide Solution, you can see all permissions for a specific object. An example is shown below:</p>
-<figure><img alt="permissions by object report" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/09/permissions-by-object.webp" width="731"/></figure>
+<figure><img alt="permissions by object report" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/09/permissions-by-object.webp" width="731"/></figure>
 <p>In this example, the selected object is Employee’s Account details. The report shows the permissions for the selected object and includes information on how the permissions are derived – Direct, Inherited or Indirect via a Group.</p>
 <p>To run this report:</p>
 <ul>

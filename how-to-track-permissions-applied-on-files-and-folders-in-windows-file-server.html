@@ -112,21 +112,21 @@
 <li><strong>Locate the File or Folder:</strong> Open File Explorer and navigate to the file or folder whose permissions you want to check.</li>
 <li><strong>Open Properties:</strong> Right-click the file or folder and select <strong>Properties</strong>.</li>
 <li><strong>Open Advanced Security Settings:</strong> Select the <strong>Security</strong> tab to view the users and groups listed for the object. Click <strong>Advanced</strong> to view detailed permission entries.</li>
-<li><strong>Review NTFS Permissions:</strong> In the <strong>Permissions</strong> tab, review the users and groups, their assigned access rights, and whether permissions are inherited or explicitly assigned. The <strong>Inherited from</strong> column identifies the parent object from which a permission entry is inherited. Entries marked <strong>None</strong> are explicitly assigned. <img alt="View NTFS permissions in Windows Server" decoding="async" height="533" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/check-ntfs-file-folder-permissions-windows-server.webp" width="800"/></li>
+<li><strong>Review NTFS Permissions:</strong> In the <strong>Permissions</strong> tab, review the users and groups, their assigned access rights, and whether permissions are inherited or explicitly assigned. The <strong>Inherited from</strong> column identifies the parent object from which a permission entry is inherited. Entries marked <strong>None</strong> are explicitly assigned. <img alt="View NTFS permissions in Windows Server" decoding="async" height="533" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/check-ntfs-file-folder-permissions-windows-server.webp" width="800"/></li>
 </ol>
 <h3>Check Share Permissions on a Shared Folder</h3>
 <p>Share permissions control access to shared folders over the network. They work alongside NTFS permissions to determine what users can access through a network share.</p>
 <ol>
 <li><strong>Locate the Shared Folder:</strong> Open File Explorer and navigate to the shared folder whose permissions you want to check.</li>
 <li><strong>Open Share Permissions:</strong> Right-click the folder and select Properties → Sharing → Advanced Sharing → Permissions.</li>
-<li><strong>Review Share Permissions:</strong> Check the users and groups listed under <strong>Group or user names</strong>. Select each entry to view its assigned permissions, including <strong>Read</strong>, <strong>Change</strong>, and <strong>Full Control</strong>, and any configured Deny entries. <img alt="Check shared folder permissions in Windows Server" decoding="async" height="533" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/check-shared-folder-permissions-windows-server.webp" width="800"/></li>
+<li><strong>Review Share Permissions:</strong> Check the users and groups listed under <strong>Group or user names</strong>. Select each entry to view its assigned permissions, including <strong>Read</strong>, <strong>Change</strong>, and <strong>Full Control</strong>, and any configured Deny entries. <img alt="Check shared folder permissions in Windows Server" decoding="async" height="533" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/check-shared-folder-permissions-windows-server.webp" width="800"/></li>
 </ol>
 <h3>Check Effective Permissions for a User</h3>
 <p>Effective permissions help administrators determine the access a particular user or group has to a file or folder after Windows evaluates applicable NTFS permission entries, including inherited permissions and group memberships.</p>
 <ol>
 <li><strong>Open Advanced Security Settings:</strong> Right-click the file or folder and select Properties → Security → Advanced.</li>
 <li><strong>Select Effective Access:</strong> In the Advanced Security Settings window, open the <strong>Effective Access</strong> tab.</li>
-<li><strong>Select a User or Group:</strong> Click <strong>Select a user</strong>, enter the user or group name, and click <strong>OK</strong>. <img alt="View effective permissions for a user" decoding="async" height="533" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/check-effective-file-folder-permissions-windows-serve.webp" width="800"/></li>
+<li><strong>Select a User or Group:</strong> Click <strong>Select a user</strong>, enter the user or group name, and click <strong>OK</strong>. <img alt="View effective permissions for a user" decoding="async" height="533" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/check-effective-file-folder-permissions-windows-serve.webp" width="800"/></li>
 <li><strong>View Effective Access:</strong> Click <strong>View effective access</strong> to calculate and display the selected identity’s effective NTFS permissions.</li>
 </ol>
 <p><strong>Note:</strong> For files and folders accessed through a network share, share permissions also restrict access. The Effective Access results should not be treated as a complete assessment of network access unless the applicable share permissions have also been evaluated.</p>
@@ -169,11 +169,11 @@
 <h2 id="how-lepide-file-server-auditor-analyzes-file-and-folder-">How Lepide File Server Auditor Analyzes File and Folder Permissions</h2>
 <p>With comprehensive permissions management software like <a href="file-server-auditing.html">Lepide File Server Auditor</a> in place, administrators can <a href="ntfs-permissions-reporting-tool.html">analyze current effective permissions held by users</a> on files and folders, as well as modifications made to permissions.</p>
 <p>Our solution allows you to view permissions assigned to everyone, filter and sort reports, identify stale objects, and determine whether permission inheritance is broken at a particular level.</p>
-<figure><img alt="permissions by users report" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/permission-by-user.webp" width="612"/></figure>
+<figure><img alt="permissions by users report" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/permission-by-user.webp" width="612"/></figure>
 <p>Lepide File Server Auditor generates reports for inherited, direct, and indirect permissions. All 13 default permissions are represented using different colors and icons in our reports.</p>
-<figure><img alt="Graphical view of Effective Permissions - screenshot" decoding="async" height="486" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/ntfs-share-effective-permissions.jpg" width="617"/></figure>
+<figure><img alt="Graphical view of Effective Permissions - screenshot" decoding="async" height="486" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/ntfs-share-effective-permissions.jpg" width="617"/></figure>
 <p>Effective permissions on an object are calculated after carefully analyzing and comparing both the NTFS and share permissions being applied.</p>
-<figure><img alt="excessive permissions report" decoding="async" height="380" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/exessive-permissions.webp" width="552"/></figure>
+<figure><img alt="excessive permissions report" decoding="async" height="380" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/exessive-permissions.webp" width="552"/></figure>
 <p>You can also keep <a href="how-to-track-permission-changes-on-file-servers.html">track of all changes in the permissions</a> of files and folders and <a href="lepide-protect.html">roll back any applied permissions</a>.</p>
 <p>Lepide can add more context to your permissions management by <a href="data-classification.html">classifying files that contain sensitive data</a>. With this context, you can track who has access to sensitive, regulated data and receive alerts when permissions are changed.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

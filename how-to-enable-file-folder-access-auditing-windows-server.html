@@ -151,7 +151,7 @@
 <li>Right-click the new GPO and select <strong>Edit</strong>.</li>
 <li><strong>Navigate</strong> to: Computer Configuration – Policies – Windows Settings – Security Settings – Advanced Audit Policy Configuration – Audit Policies – Object Access</li>
 <li>Double-click <strong>Audit File System</strong>.<br/>
-<img alt="Enable Audit File System using Advanced Audit Policy" decoding="async" height="665" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/enable-audit-file-system.jpg" width="749"/></li>
+<img alt="Enable Audit File System using Advanced Audit Policy" decoding="async" height="665" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/enable-audit-file-system.jpg" width="749"/></li>
 <li>Select <strong>Configure the following audit events</strong>.</li>
 <li>Select <strong>Success</strong>, <strong>Failure</strong>, or <strong>both</strong>:
 <ul>
@@ -175,7 +175,7 @@ auditpol /get /subcategory:”File System”</li>
 <li>Enter a name for the GPO and select <strong>OK</strong>.</li>
 <li>Right-click the new GPO and select <strong>Edit</strong>.</li>
 <li><strong>Navigate to</strong>: Computer Configuration – Policies – Windows Settings – Security Settings – Local Policies – Audit Policy</li>
-<li>Double-click <strong>Audit object access</strong>. <img alt="Enable Audit Object Access using Basic Audit Policy" decoding="async" height="682" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/enable-audit-object-access.jpg" width="620"/></li>
+<li>Double-click <strong>Audit object access</strong>. <img alt="Enable Audit Object Access using Basic Audit Policy" decoding="async" height="682" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/enable-audit-object-access.jpg" width="620"/></li>
 <li>Select <strong>Define these policy settings</strong>.</li>
 <li>Select <strong>Success</strong>, <strong>Failure</strong>, or <strong>both</strong>.</li>
 <li>Select <strong>Apply</strong>, and then select <strong>OK</strong>.</li>
@@ -206,7 +206,7 @@ auditpol /get /category:”Object Access”</li>
 </ul>
 </li>
 <li>If <strong>Applies to</strong> is displayed, select <strong>This file only</strong> or <strong>This object only</strong>.</li>
-<li>Select the permissions that you want to audit, such as: Read data, Write data, Delete, Change permissions, Take ownership <img alt="Enable auditing for a specific file" decoding="async" height="514" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/enable-file-auditing.jpg" width="620"/></li>
+<li>Select the permissions that you want to audit, such as: Read data, Write data, Delete, Change permissions, Take ownership <img alt="Enable auditing for a specific file" decoding="async" height="514" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/enable-file-auditing.jpg" width="620"/></li>
 <li>Select <strong>OK</strong> to save the auditing entry.</li>
 <li>Select <strong>Apply</strong>, and then select <strong>OK</strong> to close Advanced Security Settings.</li>
 <li>Select <strong>OK</strong> to close the file’s Properties dialog box.</li>
@@ -236,7 +236,7 @@ auditpol /get /category:”Object Access”</li>
 <li>In the Actions pane, select <strong>Filter Current Log</strong>.</li>
 <li>In the <strong>Event IDs</strong> field, enter: <strong>4656</strong> or <strong>465</strong>8 or <strong>4660</strong> or <strong>4663</strong> or <strong>4670</strong></li>
 <li>Select <strong>OK</strong>.</li>
-<li>Open an event and review. The following image shows the logged event for a file access. <img alt="4663 events in Event Viewer" decoding="async" height="536" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/event-4663-details.jpg" width="720"/>
+<li>Open an event and review. The following image shows the logged event for a file access. <img alt="4663 events in Event Viewer" decoding="async" height="536" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/event-4663-details.jpg" width="720"/>
 <ul>
 <li><strong>Account Name:</strong> the user associated with the activity</li>
 <li><strong>Object Type:</strong> confirm that the value is ‘File’</li>
@@ -281,7 +281,7 @@ auditpol /get /category:”Object Access”</li>
 <h2 id="how-lepide-auditor-helps-with-file-and-folder-auditing">How Lepide Auditor helps with File and Folder Auditing</h2>
 <p>The <a href="file-server-auditing.html">Lepide File Server Auditor</a> enables you to easily track any modifications being made to File Server, including files and folders themselves. You can track file copy events, file read attempts, file modifications, moves, creations, deletions and more with just the click of a button. You can also track whenever users attempt to read files (both successfully and failed attempts).</p>
 <p>These reports take seconds to generate and provide all the critical <a href="file-server-auditing.html">file server auditing</a> information that you need to detect potential threats or unwanted changes being made.</p>
-<figure><img alt="Lepide Report on successful reads" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/successful-reads.webp" width="731"/><figcaption>Figure 13: File access report</figcaption></figure>
+<figure><img alt="Lepide Report on successful reads" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/successful-reads.webp" width="731"/><figcaption>Figure 13: File access report</figcaption></figure>
 <h3>Native Auditing vs. Third-Party Solutions</h3>
 <div class="dx-tw"><table>
 <tbody>

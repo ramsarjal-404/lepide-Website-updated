@@ -120,13 +120,13 @@
 <h2 id="what-to-check-before-transferring-fsmo-roles">What to Check before Transferring FSMO Roles?</h2>
 <p>Before FSMO roles are transferred, it’s a good idea to check how the FSMO roles are assigned now. To do this, we can use the netdom query tool which requires a single command or PowerShell which requires two cmdlet commands.</p>
 <p><strong>List Current FSMO Role Holders using netdom</strong>: <em>netdom query fsmo</em></p>
-<figure><img alt="netdom" decoding="async" height="378" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/05/netdom.jpg" width="580"/></figure>
+<figure><img alt="netdom" decoding="async" height="378" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/05/netdom.jpg" width="580"/></figure>
 <p><strong>List Current FSMO Role Holders using PowerShell</strong>: You can list which domain controllers hold FSMO roles with these two PowerShell commands:</p>
 <p>To get domain level FSMO roles:</p>
 <div class="dx-code"><pre><code>get-addomain | select InfrastructureMaster, PDCEmulator, RIDMaster</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>To get forest level FSMO roles:</p>
 <div class="dx-code"><pre><code>Get-ADForest | select DomainNamingMaster, SchemaMaster</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="forest level FSMO roles" decoding="async" height="511" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/05/forest-level-fsmo-roles.jpg" width="626"/>
+<figure><img alt="forest level FSMO roles" decoding="async" height="511" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/05/forest-level-fsmo-roles.jpg" width="626"/>
 </figure>
 <p>To perform the FSMO roles transfer, the user account must be a member of the appropriate administrator group, as shown below:</p>
 <ul>

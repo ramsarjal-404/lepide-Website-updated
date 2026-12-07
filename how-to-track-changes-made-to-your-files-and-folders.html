@@ -120,21 +120,21 @@
 <ol start="1">
 <li>Open the ‘Run’ window, type ‘gpmc.msc’, and click OK</li>
 </ol>
-<figure><img alt="run gpmc.msc" decoding="async" height="227" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step1-3.png" width="420"/></figure>
+<figure><img alt="run gpmc.msc" decoding="async" height="227" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step1-3.png" width="420"/></figure>
 <p>Run ‘<strong>gpmc.msc</strong>’ on DC or workstation where Administration Tools pack installed.</p>
 <ol start="2">
 <li>Right-click on a domain policy and select Edit</li>
 </ol>
-<figure><img alt="select Edit" decoding="async" height="347" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step2-3.png" width="580"/></figure>
+<figure><img alt="select Edit" decoding="async" height="347" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step2-3.png" width="580"/></figure>
 <ol start="3">
 <li>Double-click on ‘Audit object access’</li>
 </ol>
-<figure><img alt="Audit object access" decoding="async" height="300" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step3-3.png" width="763"/></figure>
+<figure><img alt="Audit object access" decoding="async" height="300" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step3-3.png" width="763"/></figure>
 <p>Now expand as Computer Configuration → Windows Settings → Security Settings → Local Policies → Audit Policy and double-click ‘Audit object access’.</p>
 <ol start="4">
 <li>Select the check-boxes Success, Failure or both (as per your auditing needs)</li>
 </ol>
-<figure><img alt="security policy setting" decoding="async" height="500" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step4-2.png" width="422"/></figure>
+<figure><img alt="security policy setting" decoding="async" height="500" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step4-2.png" width="422"/></figure>
 <ul>
 <li>Audit only successful attempts – Select ‘Success’ check box</li>
 <li>Audit only failed attempts – Select ‘Failure’ check box</li>
@@ -143,7 +143,7 @@
 <ol start="5">
 <li>Right-click the folder and select Properties</li>
 </ol>
-<figure><img alt="select Properties" decoding="async" height="325" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step5-3.png" width="498"/></figure>
+<figure><img alt="select Properties" decoding="async" height="325" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step5-3.png" width="498"/></figure>
 <p>Now in Windows Explorer:</p>
 <ul>
 <li>Select the folder on which you want to track/audit activities</li>
@@ -153,28 +153,28 @@
 <ol start="6">
 <li>In the Properties windows click the Security tab, and then click Advanced</li>
 </ol>
-<figure><img alt="Properties windows" decoding="async" height="474" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step6-2.png" width="368"/></figure>
+<figure><img alt="Properties windows" decoding="async" height="474" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step6-2.png" width="368"/></figure>
 <ol start="7">
 <li>Click the Auditing tab, and click Edit</li>
 </ol>
-<figure><img alt="auditing tab" decoding="async" height="603" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step7-2.png" width="703"/></figure>
+<figure><img alt="auditing tab" decoding="async" height="603" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step7-2.png" width="703"/></figure>
 <p>In the Advanced Security Settings for dialog box, click the Auditing tab, and click Edit.</p>
 <p>In the new dialogue box, click Add and add Everyone to the list.</p>
 <p>Now, in the Auditing entry for window, select Full control and click OK. Finally, close all open windows by clicking OK buttons</p>
 <ol start="8">
 <li>Open ‘Event Viewer’</li>
 </ol>
-<figure><img alt="open event viewer" decoding="async" height="379" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step8-2.png" width="563"/></figure>
+<figure><img alt="open event viewer" decoding="async" height="379" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step8-2.png" width="563"/></figure>
 <p>Go to start menu to open ‘Event Viewer’. Once ‘Event Viewer’ opens:</p>
 <p>Expand ‘Windows Logs’ → Select ‘Security’ → Click on ‘Filter Current Log..’</p>
 <ol start="9">
 <li>Enter the event ID you want to search. Here, we are entering Event ID 4656 (the event that is generated when ‘a handle to an object was requested’).</li>
 </ol>
-<figure><img alt="Filter Current Log" decoding="async" height="544" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step9-1.png" width="547"/></figure>
+<figure><img alt="Filter Current Log" decoding="async" height="544" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step9-1.png" width="547"/></figure>
 <ol start="10">
 <li>When all the events having ID are listed, double-click on any event to see its details.</li>
 </ol>
-<figure><img alt="event properties" decoding="async" height="440" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step10-2.png" width="632"/></figure>
+<figure><img alt="event properties" decoding="async" height="440" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step10-2.png" width="632"/></figure>
 <p>Search for other relevant event IDs given below.</p>
 <div class="dx-tw"><table>
 <tbody>
@@ -247,7 +247,7 @@
 <p>For more effective file server auditing, it is important to be constantly keeping an eye on changes. Fortunately, third-party auditing solutions, like Lepide File Server Auditor, can simplify this process using intuitive UIs and user-friendly features to automate what would otherwise be very time consuming tasks.</p>
 <h2 id="how-lepide-file-server-auditor-can-help-you-better-track">How Lepide File Server Auditor can help you better track file and folder changes</h2>
 <p><a href="file-server-auditing.html">Lepide File Server Auditor</a> captures file/folder events in order to monitor each and every activity of users in both Windows File Servers and NetApp filers. The solution generates an “All Modifications Report” in the “Audit Reports” tab that displays detailed information about all changes (in both Grid view and Graph View) that have been made by users in file systems. Below is a screenshot with an example of the “All Modifications Report”.</p>
-<figure><img alt="Lepide File Server Change Audit" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/all-file-server-interaction.webp" width="731"/></figure>
+<figure><img alt="Lepide File Server Change Audit" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/all-file-server-interaction.webp" width="731"/></figure>
 <h3>Native Auditing vs. Lepide File Server Auditor</h3>
 <div class="dx-tw"><table>
 <tbody>

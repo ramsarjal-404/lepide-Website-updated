@@ -103,33 +103,33 @@
 <ol>
 <li>Type “ADSIEdit.MSC” in “Run” box or in “Command Prompt”. Press “Enter” key and open its console.</li>
 <li>Right-click top most node in left panel (“ADSI Edit”).<br/>
-<figure><img alt="ADSI Edit" decoding="async" height="125" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure1-7.png" width="228"/><figcaption>Figure 1: Right-click on “ADSI Edit”
+<figure><img alt="ADSI Edit" decoding="async" height="125" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure1-7-ubafd4f.png" width="228"/><figcaption>Figure 1: Right-click on “ADSI Edit”
 </figcaption></figure>
 </li>
 <li>Click “Connect to” to open “Connection settings” window.</li>
 <li>In “Connection Settings” window, click “Select a well known Naming Context” and select “Default Naming Context” in the drop-down menu.<br/>
-<figure><img alt="Connection settings window" decoding="async" height="393" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure2-4.png" width="394"/><figcaption>Figure 2: “Connection Settings” window
+<figure><img alt="Connection settings window" decoding="async" height="393" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure2-4-u86bf26.png" width="394"/><figcaption>Figure 2: “Connection Settings” window
 </figcaption></figure>
 </li>
 <li>Click “OK”. It establishes the connection with Default Naming Context and display its tree structure in the left panel.</li>
 <li>Expand “Default Naming Context” to access the very first node titled “DC=www,DC=domain,DC=com”.</li>
 <li>Right-click it and select “Properties” to access its properties.</li>
 <li>Switch to “Security” tab.<br/>
-<figure><img alt="Security tab" decoding="async" height="462" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure3-6.png" width="414"/><figcaption>Figure 3: “Security” tab in “Properties”
+<figure><img alt="Security tab" decoding="async" height="462" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure3-6-uc84349.png" width="414"/><figcaption>Figure 3: “Security” tab in “Properties”
 </figcaption></figure>
 </li>
 <li>To access “Advanced Security Settings” window click “Advanced”.</li>
 <li>Switch to “Auditing” tab.<br/>
-<figure><img alt="Advanced Security Settings Window" decoding="async" height="480" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure4-2.png" width="709"/><figcaption>Figure 4: Advanced Security Settings Window
+<figure><img alt="Advanced Security Settings Window" decoding="async" height="480" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure4-2-ud1b50b.png" width="709"/><figcaption>Figure 4: Advanced Security Settings Window
 </figcaption></figure>
 <p>Here, add the auditing entry for the users whose actions you want to monitor. If the auditing entry is already added then you can skip this step.</p>
 </li>
 <li>Now, click “Add” to add an auditing entry if it does not exist already<br/>
-<figure><img alt="Auditing Entries window" decoding="async" height="504" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure5-2.png" width="642"/><figcaption>Figure 5: Auditing Entries
+<figure><img alt="Auditing Entries window" decoding="async" height="504" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure5-2-u74d9cb.png" width="642"/><figcaption>Figure 5: Auditing Entries
 </figcaption></figure>
 </li>
 <li>Click “Select a Principal” to access the window to add the users, whose actions you want to audit.<br/>
-<figure><img alt="Select user window" decoding="async" height="258" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure6-3.png" width="471"/><figcaption>Figure 6: Select user
+<figure><img alt="Select user window" decoding="async" height="258" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure6-3-u45cee4.png" width="471"/><figcaption>Figure 6: Select user
 </figcaption></figure>
 </li>
 <li>If you want to audit the activities of every user and object in the network, type “Everyone” in the text box. Else you can type the username such as Administrator</li>
@@ -146,7 +146,7 @@
 </ul>
 </li>
 <li>Now click “OK” to add the auditing entry. It takes you back to the “Advanced Security Settings” window, which now displays the auditing entry, “Everyone” with these permissions.<br/>
-<figure><img alt="auditing entries window" decoding="async" height="490" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure7-1.png" width="712"/><figcaption>Figure 7: Window displaying auditing entries
+<figure><img alt="auditing entries window" decoding="async" height="490" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure7-1-u7450ca.png" width="712"/><figcaption>Figure 7: Window displaying auditing entries
 </figcaption></figure>
 </li>
 <li>Click “Apply” and “OK” to close this window. It brings you back to “Security” tab of the object properties.</li>
@@ -159,25 +159,25 @@
 <li>Open “Event Viewer” console and go to “Windows Logs” ➔ “Security”.</li>
 <li>Search for the <strong>event ID 4726</strong> (AD User/Account deleted event id) and <strong>event ID 4743</strong> (Computer account deleted event id). These event IDs identify the user and computer account deletions.
 <p>The following screenshots shows the Event ID 4726 for user account deletion.</p>
-<figure><img alt="Event Properties window" decoding="async" height="404" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure8-1.png" width="580"/><figcaption>Figure 8: Event Properties – User Account deletion
+<figure><img alt="Event Properties window" decoding="async" height="404" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure8-1-u5b62a4.png" width="580"/><figcaption>Figure 8: Event Properties – User Account deletion
 </figcaption></figure>
 <p>You can scroll down to view which user account was deleted.</p>
-<figure><img alt="Displaying deleted user details" decoding="async" height="441" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure9-3.png" width="636"/><figcaption>Figure 9: Displaying deleted user details
+<figure><img alt="Displaying deleted user details" decoding="async" height="441" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure9-3-ud01388.png" width="636"/><figcaption>Figure 9: Displaying deleted user details
 </figcaption></figure>
 <p>Similarly, the following screenshot of Event ID 4743 shows a deleted computer account.</p>
-<figure><img alt="Event properties – Computer Account deletion" decoding="async" height="441" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure10-1.png" width="638"/><figcaption>Figure 10: Event properties – Computer Account deletion
+<figure><img alt="Event properties – Computer Account deletion" decoding="async" height="441" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure10-1-u2dd562.png" width="638"/><figcaption>Figure 10: Event properties – Computer Account deletion
 </figcaption></figure>
 <p>You can scroll down to view the computer object that was deleted.</p>
-<figure><img alt="Displaying deleted computer account details" decoding="async" height="443" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure11-2.png" width="638"/><figcaption>Figure 11: Displaying deleted computer account details
+<figure><img alt="Displaying deleted computer account details" decoding="async" height="443" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure11-2-u9e37bc.png" width="638"/><figcaption>Figure 11: Displaying deleted computer account details
 </figcaption></figure>
 </li>
 </ol>
 <h2 id="track-user-and-computer-accounts-deletion-with-lepide-ac">Track User and Computer Accounts Deletion with Lepide Active Directory Auditor</h2>
 <p><a href="active-directory-auditing.html">Lepide Active Directory auditing</a> solution enables you to easily see all changes made in Active Directory Objects; including user and computer accounts. It can give you instant alerts whenever any modifications are made to objects, which enable you to act faster in mitigating the implications that could arise.</p>
 <p>The following screenshot displays a “User Deleted” report. You can select an event to dig deeper into the who, what, when and where details of the change. In the left panel, you can see a list of all Active Directory audit reports that can help give you complete insight into the changes taking place in your AD:</p>
-<figure><img alt="User Deleted Report" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2022/10/user-deleted-ad.webp" width="731"/><figcaption>Figure 12: User Deleted Report</figcaption></figure>
+<figure><img alt="User Deleted Report" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2022/10/user-deleted-ad.webp" width="731"/><figcaption>Figure 12: User Deleted Report</figcaption></figure>
 <p>Similarly, the following screenshots show a “Computer Deleted” report:</p>
-<figure><img alt="Computer Deleted Report" decoding="async" height="477" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure12-2.png" width="614"/><figcaption>Figure 13: Computer Deleted Report</figcaption></figure>
+<figure><img alt="Computer Deleted Report" decoding="async" height="477" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure12-2-ub4ec8b.png" width="614"/><figcaption>Figure 13: Computer Deleted Report</figcaption></figure>
 <p><a href="active-directory-auditing.html">Lepide Active Directory Auditor</a> is more than just an auditing solution, it is all you will ever need in order to detect and reverse any unwanted or unauthorized changes in Active Directory. Lepide <a href="active-directory-auditing.html">AD auditing</a> solution helps you retrieve deleted objects and undo the changes made to modified objects. Our solution regularly captures backup snapshots of Active Directory at periodic intervals. You can restore deleted and modified objects, including User Accounts and Computer Accounts, from these snapshots, even when deleted objects aren’t in “tombstone” or “logically deleted” states.</p>
 <h3>Conclusion</h3>
 <p>I hope I’ve delivered what I promised at the beginning of this article. That being, showing you how to track deleted user and computer accounts in Active Directory (and hopefully demonstrating why Lepide Active Directory Auditor is the best way of doing this). Quite obviously, native auditing generates so many logs that it can be difficult for administrators to derive any meaning from them. Lepide’s Active Directory Auditor, on the other hand, is an automated solution that pro-actively audits, monitors and alerts on changes to Active Directory and Group Policy Objects. Sit back and let Lepide Active Directory Auditor do all the work!</p>

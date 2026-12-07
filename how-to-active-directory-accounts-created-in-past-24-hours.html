@@ -109,7 +109,7 @@
 <li>Edit any existingor newly create GPO at domain controller level to access “Group Policy Management Editor”. You can create a new GPO and link it to the domain.<strong>NOTE:</strong> Our experts recommend never to edit the “Default Domain Policy” and “Default Domain Controller Policy”.</li>
 <li>Navigate to “Computer Configuration” → “Policies” → “Windows Settings” → “Security Settings” → “Local Policies”.</li>
 <li>Select “Audit Policy” to view its policies in the right pane<br/>
-<figure><img alt="Group Policy Management Editor - screenshot" decoding="async" height="523" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Fig-1-7.jpg" width="695"/><figcaption>Figure 1: “Group Policy Management Editor”</figcaption></figure>
+<figure><img alt="Group Policy Management Editor - screenshot" decoding="async" height="523" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Fig-1-7-uefcf12.jpg" width="695"/><figcaption>Figure 1: “Group Policy Management Editor”</figcaption></figure>
 </li>
 <li>Right-click “Audit account management”to access its properties.</li>
 <li>Click to select “Define these policy settings” checkbox. Select both “Success” and “Failure” checkboxes.</li>
@@ -128,7 +128,7 @@
 </ol>
 <h3>Step 2: Tracking newly created accounts using Event Viewer</h3>
 <p>The event ID for user creation is 4720. Following is a screenshot of the same.</p>
-<figure><img alt="Event ID 4720" decoding="async" height="438" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Fig-2-4.jpg" width="626"/><figcaption>Figure 2: Event ID 4720 for User Creation</figcaption></figure>
+<figure><img alt="Event ID 4720" decoding="async" height="438" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Fig-2-4-u06a985.jpg" width="626"/><figcaption>Figure 2: Event ID 4720 for User Creation</figcaption></figure>
 <p>The steps to spot users created in the last 24-hours in the ‘Event Viewer” are:</p>
 <ul>
 <li>Open “Windows Event Viewer”.</li>
@@ -136,10 +136,10 @@
 <li>Click “Filter Current Log”,on the “Action” menu in the right-pane. In case if a filter is already applied, click “Clear Filter”.</li>
 <li>From “Logged” drop-down list, select the corresponding time period to filter the events based on when they occurred (here we select 24 hours from the list).</li>
 <li>Type Event ID (4720 for user account creation) in “Event IDs” that you want the filter to display.<br/>
-<figure><img alt="Filter Current Log" decoding="async" height="549" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Fig-3-3.jpg" width="541"/><figcaption>Figure 3: “Filter Current Log” window</figcaption></figure>
+<figure><img alt="Filter Current Log" decoding="async" height="549" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Fig-3-3-u2122d8.jpg" width="541"/><figcaption>Figure 3: “Filter Current Log” window</figcaption></figure>
 </li>
 <li>To apply the filter, click “OK”The screenshot given below displays a list of user accounts created in the last 24 hours:<br/>
-<figure><img alt="Event Viewer" decoding="async" height="462" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Fig-4-3.jpg" width="687"/><figcaption>Figure 4: Users created in last 24 hours displayed in Event Viewer</figcaption></figure>
+<figure><img alt="Event Viewer" decoding="async" height="462" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Fig-4-3-u8af336.jpg" width="687"/><figcaption>Figure 4: Users created in last 24 hours displayed in Event Viewer</figcaption></figure>
 </li>
 </ul>
 <h3>Issues with Native Method</h3>
@@ -147,7 +147,7 @@
 <h2 id="how-to-use-lepide-active-directory-auditor-to-get-list-o">How to Use Lepide Active Directory Auditor to Get List of Accounts Created</h2>
 <p><a href="active-directory-auditing.html">Lepide Active Directory </a><a href="active-directory-auditing.html">Auditor</a> (part of Lepide Data Security Platform) helps IT admins keep an eye on activities in your Active Directory through real-time alerting and comprehensive reporting. Our solution enables you to perform attribute level filtering and sorting to get in-depth details for each of the reported events.</p>
 <p>Following is a screenshot of a report generated using <a href="active-directory-auditing.html">Lepide Active Directory Auditor</a> showing details like who created a user, when it was created and from where:</p>
-<figure><img alt="UserCreated - screenshot" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/user-created.webp" width="731"/><figcaption>Figure 5: “UserCreated” report</figcaption></figure>
+<figure><img alt="UserCreated - screenshot" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/user-created.webp" width="731"/><figcaption>Figure 5: “UserCreated” report</figcaption></figure>
 <p>Our robust solution enables attribute level filtering and sorting options which offers in-depth details of each of the reported events.</p>
         <aside class="dx-cta" aria-label="See Lepide in action">
           <h2>See how Lepide can help.</h2>

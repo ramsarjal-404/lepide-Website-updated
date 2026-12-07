@@ -103,7 +103,7 @@
 <li>Connect to Office 365 PowerShell by running the PowerShell ISE as Administrator and executing the following command:</li>
 <p><div class="dx-code"><pre><code>Install-Module -Name ExchangeOnlineManagement
 Connect-ExchangeOnline -UserPrincipalName paul@adminabc.onmicrosoft.com</code></pre><button class="dx-copy" type="button">Copy</button></div><br/>
-<img alt="Office 365 Login" decoding="async" height="504" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2023/07/microsoft-sign-in.jpg" width="527"/></p>
+<img alt="Office 365 Login" decoding="async" height="504" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2023/07/microsoft-sign-in.jpg" width="527"/></p>
 <li>To identify a specific mailbox to get permissions use the following command:<br/>
 <code>Get-Mailbox -Identity ‘Adam_Smith@adminabc.onmicrosoft.com'</code>
 </li>
@@ -125,14 +125,14 @@ $S = Get-Mailbox -Identity ‘Adam_Smith@adminabc.onmicrosoft.com'|?{$_.GrantSen
 $P, $Q, $R, $S| out-file 'C:\data\Test.csv'</code></pre><button class="dx-copy" type="button">Copy</button></div>
 </li>
 <li>Review the report:<br/>
-<img alt="Report" decoding="async" height="619" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2023/07/mailbox-permissions-csv-file.jpg" width="555"/>
+<img alt="Report" decoding="async" height="619" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2023/07/mailbox-permissions-csv-file.jpg" width="555"/>
 </li>
 </ol>
 <h2 id="using-lepide-auditor-for-exchange">Using Lepide Auditor for Exchange</h2>
 <p>The native method for reporting on Exchange Online Mailbox Permissions is both complex and time consuming.</p>
 <p><a href="exchange-auditing.html">Lepide Auditor for Exchange</a> gives complete visibility into your Exchange Online mailbox permissions using the Permissions by Mailbox Report. This predefined report provides complete audit information quickly and easily without the need for any PowerShell scripting expertise.</p>
 <p>Below is an example of the Permissions by Mailbox report:<br/>
-<img alt="Mailbox Permissions Report" decoding="async" height="405" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2023/07/mailbox-permissions.jpg" width="610"/>
+<img alt="Mailbox Permissions Report" decoding="async" height="405" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2023/07/mailbox-permissions.jpg" width="610"/>
 </p>
 <p>To run the report:</p>
 <ul>

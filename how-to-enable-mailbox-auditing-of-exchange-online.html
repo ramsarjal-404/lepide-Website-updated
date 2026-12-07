@@ -102,15 +102,15 @@
 <p>Launch Windows PowerShell on your computer as an administrator, and run the following command to connect to Exchange Online (Office 365)</p>
 <div class="dx-code"><pre><code>$UserCredential = Get-Credential</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>The dialog box requesting for credentials of Office 365 appears on the screen. Enter username and password of a Global Admin Account of Office 365, and click OK.</p>
-<figure><img alt="Windows PowerShell Credential Request Window" decoding="async" height="484" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure1.jpg" width="867"/><figcaption>Figure 1: Windows PowerShell Credential Request Window</figcaption></figure>
+<figure><img alt="Windows PowerShell Credential Request Window" decoding="async" height="484" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure1-ucf0a29.jpg" width="867"/><figcaption>Figure 1: Windows PowerShell Credential Request Window</figcaption></figure>
 <p>Execute the following command</p>
 <div class="dx-code"><pre><code>$Session = New-PSSession –ConfigurationName Microsoft.Exchange –ConnectionUri https://outlook.office365.com/powershell-liveid/ -Credential $UserCredential –Authentication Basic –AllowRedirection</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="Windows PowerShell Command" decoding="async" height="187" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure2.jpg" width="877"/><figcaption>Figure 2: Windows PowerShell Command</figcaption></figure>
+<figure><img alt="Windows PowerShell Command" decoding="async" height="187" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure2-u06cf2d.jpg" width="877"/><figcaption>Figure 2: Windows PowerShell Command</figcaption></figure>
 <p>Next, execute the following command</p>
 <div class="dx-code"><pre><code>Import-PSSession $Session</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>Execute the following command to confirm that you have connected to Exchange Online organization, and to get a list of all the mailboxes in your organization.</p>
 <div class="dx-code"><pre><code>Get-Mailbox</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="List of all Office 365 mailboxes" decoding="async" height="138" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure3.jpg" width="877"/><figcaption>Figure 3: List of all Office 365 mailboxes</figcaption></figure>
+<figure><img alt="List of all Office 365 mailboxes" decoding="async" height="138" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure3-u9ffef4.jpg" width="877"/><figcaption>Figure 3: List of all Office 365 mailboxes</figcaption></figure>
 <h3>Step 2 – Enable Office 365 User Mailbox Auditing</h3>
 <p>After you have connected to your Exchange Online, the next step is to enable mailbox audit logging for a particular mailbox, or for all the mailboxes in your organization.</p>
 <p>This example enables mailbox audit logging for user Lahuara1’s mailbox.</p>
@@ -121,7 +121,7 @@
 <h3>Step 3- Confirm Whether the Audit Has been Enabled or Not</h3>
 <p>To confirm whether you have successfully enabled the audit or not, you have to run the “Get-Mailbox” command. AuditEnabled property’s “True” value confirms that you have successfully enabled mailbox audit logging.</p>
 <div class="dx-code"><pre><code>Get-mailbox | select UserPrincipalName, auditenabled, AuditDelegate, AuditAdmin</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="Office 365 mailboxes with audit enabled" decoding="async" height="139" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure4.jpg" width="877"/><figcaption>Figure 4: Office 365 mailboxes with audit enabled</figcaption></figure>
+<figure><img alt="Office 365 mailboxes with audit enabled" decoding="async" height="139" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure4-u845926.jpg" width="877"/><figcaption>Figure 4: Office 365 mailboxes with audit enabled</figcaption></figure>
 <h3>Issue with Native Auditing</h3>
 <p>Sometimes users can find it difficult to enable auditing for Exchange Online mailboxes via PowerShell, especially when encountered with an error that needs to be overcome. Pre-defined reports are also not available in the native auditing method, which can make it difficult to focus on a particular object or operation. You do not have dedicated reports that can be generated in real-time to track permissions, role, mail contact, groups, public folders, remote domain and unified messaging.</p>
 <p>So, what are your options?</p>
@@ -129,7 +129,7 @@
 <p><a href="exchange-auditing.html">Lepide Exchange Online Auditor</a> <strong>(part of Lepide Data Security Platform)</strong> provides you a complete visibility of what is happening in your Exchange Online environment. With more than 35 pre-defined reports, you can track all changes made to particular objects and create a long audit trail. These reports can be customized using advanced filtration, search, sorting, grouping by and other functions and can be saved as CSV, PDF, or MHT files on the disk.</p>
 <p>You can apply real-time or threshold-based alerts that can be sent as emails to recipients, updates to LiveFeed reports at the console’s Radar Tab and as push-notifications to Lepide Mobile App. You can schedule the delivery of audit reports to be sent through email or by saving as files on the shared locations.</p>
 <p>Following is a screenshot of “All Modifications in Exchange Online” report.</p>
-<figure><img alt="All Modifications in Exchange Online report" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/all-exchange-online-changes.webp" width="731"/><figcaption>Figure 5: All modifications in Exchange Online report</figcaption></figure>
+<figure><img alt="All Modifications in Exchange Online report" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/all-exchange-online-changes.webp" width="731"/><figcaption>Figure 5: All modifications in Exchange Online report</figcaption></figure>
 <p>Lepide’s <a href="exchange-auditing.html">Exchange Online auditing</a> solution makes auditing easier and faster.</p>
         <aside class="dx-cta" aria-label="See Lepide in action">
           <h2>See how Lepide can help.</h2>

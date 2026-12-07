@@ -98,8 +98,8 @@
 <strong>Quick Answer</strong>: To restore deleted objects in Active Directory, use Active Directory Administrative Center (ADAC) or PowerShell if Active Directory Recycle Bin was enabled before deletion and the objects are still within their deleted-object lifetime. If Recycle Bin was not enabled, you may be able to recover deleted objects through tombstone reanimation or a suitable Active Directory backup, although recovery may be limited.
 <p><strong>Lifecycle of Deleted Objects in Active Directory</strong></p>
 <p>The following diagrams illustrate how deleted objects are handled in Active Directory with and without Active Directory Recycle Bin enabled.</p>
-<img alt="AD deleted object lifecycle without Recycle Bin" decoding="async" height="792" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/ad-deleted-object-lifecycle-without-recycle-bin.webp" width="1985"/><figcaption>Figure: Lifecycle of a deleted Active Directory object without Recycle Bin</figcaption>
-<img alt="AD deleted object lifecycle with Recycle Bin" decoding="async" height="793" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/ad-deleted-object-lifecycle-with-recycle-bin.webp" width="1983"/><figcaption>Figure: Lifecycle of a deleted Active Directory object with Recycle Bin enabled</figcaption><p>Enabling Active Directory Recycle Bin allows administrators to restore deleted objects with their preserved attributes and group memberships during the deleted-object lifetime. However, <a href="how-to-enable-active-directory-recycle-bin.html">Recycle Bin must be enabled</a> before deletion and cannot be disabled once enabled.</p>
+<img alt="AD deleted object lifecycle without Recycle Bin" decoding="async" height="792" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/ad-deleted-object-lifecycle-without-recycle-bin.webp" width="1985"/><figcaption>Figure: Lifecycle of a deleted Active Directory object without Recycle Bin</figcaption>
+<img alt="AD deleted object lifecycle with Recycle Bin" decoding="async" height="793" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/ad-deleted-object-lifecycle-with-recycle-bin.webp" width="1983"/><figcaption>Figure: Lifecycle of a deleted Active Directory object with Recycle Bin enabled</figcaption><p>Enabling Active Directory Recycle Bin allows administrators to restore deleted objects with their preserved attributes and group memberships during the deleted-object lifetime. However, <a href="how-to-enable-active-directory-recycle-bin.html">Recycle Bin must be enabled</a> before deletion and cannot be disabled once enabled.</p>
 <h2 id="prerequisites-for-restoring-deleted-ad-objects">Prerequisites for Restoring Deleted AD Objects</h2>
 <p>Before restoring deleted objects in Active Directory, verify the following requirements:</p>
 <ul>
@@ -117,7 +117,7 @@
 <li><strong>Open Active Directory Administrative Center:</strong> Press <strong>Windows + R</strong>, type <code>dsac.exe</code>, and press <strong>Enter</strong>.</li>
 <li><strong>Open the Deleted Objects container:</strong> In the navigation pane, select your domain and open the <strong>Deleted Objects</strong> container.</li>
 <li><strong>Locate the deleted object:</strong> Find and select the user, group, or organizational unit you want to restore.</li>
-<li><strong>Restore the object:</strong> Right-click the deleted object and select <strong>Restore</strong> to return it to its original location. Alternatively, select <strong>Restore To</strong> to restore it to a different container. <img alt="Restore deleted AD object using ADAC" decoding="async" height="887" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/restore-deleted-ad-object-adac.webp" width="1774"/></li>
+<li><strong>Restore the object:</strong> Right-click the deleted object and select <strong>Restore</strong> to return it to its original location. Alternatively, select <strong>Restore To</strong> to restore it to a different container. <img alt="Restore deleted AD object using ADAC" decoding="async" height="887" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/restore-deleted-ad-object-adac.webp" width="1774"/></li>
 <li><strong>Verify restoration:</strong> Navigate to the target organizational unit in ADAC or Active Directory Users and Computers (ADUC) and confirm that the restored object is present.</li>
 </ol>
 <p><strong>Note:</strong> If the object’s original parent container has been deleted, restore the parent first or use <strong>Restore To</strong> to select an existing destination. Restoration may also fail if another object already uses the same distinguished name.</p>
@@ -132,7 +132,7 @@
 <li><strong>Find the Deleted Active Directory Object</strong>
 <p>Run the following command to locate the deleted user account:</p>
 <div class="dx-code"><pre><code>Get-ADObject -Filter 'msDS-LastKnownRDN -eq "testuser3" -and isDeleted -eq $true -and isRecycled -ne $true' -IncludeDeletedObjects -Properties lastKnownParent,msDS-LastKnownRDN,isRecycled</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<p>The command displays the deleted object, including its <code>ObjectGUID</code> and <code>DistinguishedName</code>. Confirm that the returned object is the intended user before proceeding. <img alt="Find deleted AD object using PowerShell" decoding="async" height="887" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/find-deleted-ad-object-powershell.webp" width="1774"/></p>
+<p>The command displays the deleted object, including its <code>ObjectGUID</code> and <code>DistinguishedName</code>. Confirm that the returned object is the intended user before proceeding. <img alt="Find deleted AD object using PowerShell" decoding="async" height="887" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/find-deleted-ad-object-powershell.webp" width="1774"/></p>
 </li>
 <li><strong>Restore the Deleted Object</strong>
 <p>Copy the <code>ObjectGUID</code> from Step 2 and execute:</p>
@@ -165,7 +165,7 @@
 <div class="dx-code"><pre><code>CN=testuser3,OU=Users,DC=domain,DC=com</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>Select <strong>Replace</strong> and click <strong>Enter</strong> to add the operation.</p>
 </li>
-<li><strong>Restore the object:</strong> Select the <strong>Synchronous</strong> and <strong>Extended</strong> checkboxes, then click <strong>Run</strong> to execute both modifications in a single LDAP operation. <img alt="Restore deleted AD object using LDP.exe" decoding="async" height="1024" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/restore-deleted-ad-object-ldp.webp" width="1536"/></li>
+<li><strong>Restore the object:</strong> Select the <strong>Synchronous</strong> and <strong>Extended</strong> checkboxes, then click <strong>Run</strong> to execute both modifications in a single LDAP operation. <img alt="Restore deleted AD object using LDP.exe" decoding="async" height="1024" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/restore-deleted-ad-object-ldp.webp" width="1536"/></li>
 <li><strong>Verify restoration:</strong> Open Active Directory Users and Computers (ADUC) and confirm that the object appears in the specified organizational unit. For restored user accounts, reset the password, review the account status, and restore any missing attributes or group memberships as required.</li>
 </ol>
 <p><strong>Important:</strong> Tombstone reanimation does not restore all original object attributes or group memberships. It is available only while the tombstone remains recoverable. For complete restoration, a suitable Active Directory backup may be required.</p>
@@ -190,7 +190,7 @@
 <li><code>tombstoneLifetime</code> — Specifies the configured tombstone lifetime in days.</li>
 <li><code>msDS-DeletedObjectLifetime</code> — Specifies the configured deleted-object lifetime in days.</li>
 </ul>
-<p>If either attribute is not set, Active Directory uses its applicable default. An unset <code>tombstoneLifetime</code> has an effective value of 60 days; an unset <code>msDS-DeletedObjectLifetime</code> inherits the effective tombstone lifetime. <img alt="Check AD deleted object and tombstone lifetimes" decoding="async" height="1024" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/ad-deleted-object-tombstone-lifetime.webp" width="1536"/></p>
+<p>If either attribute is not set, Active Directory uses its applicable default. An unset <code>tombstoneLifetime</code> has an effective value of 60 days; an unset <code>msDS-DeletedObjectLifetime</code> inherits the effective tombstone lifetime. <img alt="Check AD deleted object and tombstone lifetimes" decoding="async" height="1024" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/ad-deleted-object-tombstone-lifetime.webp" width="1536"/></p>
 </li>
 <li>To change a lifetime, select the relevant attribute, click <strong>Edit</strong>, enter the required number of days, and confirm the change.</li>
 <li>Click <strong>OK</strong> to save the changes.</li>
@@ -218,10 +218,10 @@
 <li><strong>Generate Snapshot-Based Reports:</strong> Generate reports showing historical Active Directory and Group Policy object states, including supported attributes, permissions, and configuration details.</li>
 </ul>
 <p>The Lepide Object Restore Wizard allows administrators to select a backup snapshot, review detected changes, and choose the objects or changes they want to restore.</p>
-<figure><img alt="Lepide Object Restore Wizard" decoding="async" height="382" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/lepide-object-restore-wizard.png" width="612"/>
+<figure><img alt="Lepide Object Restore Wizard" decoding="async" height="382" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/lepide-object-restore-wizard.png" width="612"/>
 <figcaption>Figure: Lepide Object Restore Wizard</figcaption>
 </figure>
-<figure><img alt="Lepide Restore AD Objects" decoding="async" height="382" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/lepide-restore-objects.png" width="612"/>
+<figure><img alt="Lepide Restore AD Objects" decoding="async" height="382" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/lepide-restore-objects.png" width="612"/>
 <figcaption>Figure: Select Deleted Items to Restore</figcaption>
 </figure>
 <p>To learn more about these capabilities, <a href="lepide-demo.html">schedule a demo</a> of <a href="restore-deleted-ad-objects.html">Lepide Data Security Platform Object Restore</a>.</p>

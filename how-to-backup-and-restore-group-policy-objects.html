@@ -100,30 +100,30 @@
 <p>The following steps describe the process of backing up and restoring Group Policy Objects (in the same domain) using PowerShell cmdlets:</p>
 <h3>Step 1 – Open Active Directory Module for Windows PowerShell</h3>
 <p>Navigate to the Start → All Programs, and click on the “Administrative Tools”; click on the Active Directory Module for Windows PowerShell.</p>
-<figure><img alt="Active Directory Module for Windows PowerShell" decoding="async" height="422" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure-1.png" width="372"/></figure>
+<figure><img alt="Active Directory Module for Windows PowerShell" decoding="async" height="422" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure-1-u01c381.png" width="372"/></figure>
 <h3>Step 2 – Use Backup-GPO -All cmdlet to backup all Group Policy Objects</h3>
 <p>If you want to backup all Group Policy Objects in the domain, you have to execute the following command.</p>
 <div class="dx-code"><pre><code>Backup-GPO -All -Path &lt;string&gt; [-Comment &lt;string&gt;] [-Domain &lt;string&gt;] [-Server &lt;string&gt;] [&lt;CommonParameters&gt;]
 </code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>To backup a single Group Policy Object, execute the following command.</p>
 <div class="dx-code"><pre><code>Backup-GPO [-Name] &lt;string&gt; -Path &lt;string&gt; [-Comment &lt;string&gt;] [-Domain &lt;string&gt;] [-Server &lt;string&gt;] [&lt;CommonParameters&gt;]</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="execute the command" decoding="async" height="260" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure-2.png" width="604"/></figure>
+<figure><img alt="execute the command" decoding="async" height="260" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure-2-u1a5ee5.png" width="604"/></figure>
 <h3>Step 3 – Open Group Policy Backup Location</h3>
 <p>Go to the location where backups of the Group Policy Objects have been stored. Note that the backup folder is named by a GUID. This text inside the middle brackets is the backup ID.</p>
-<figure><img alt="GPO Backup Location" decoding="async" height="268" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure-3.png" width="699"/></figure>
+<figure><img alt="GPO Backup Location" decoding="async" height="268" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure-3-uf6ff35.png" width="699"/></figure>
 <h3>Step 4 – Use Restore-GPO -All cmdlet to restore all Group Policy Objects</h3>
 <p>If you want to restore all Group Policy Objects, you have to execute the following command.</p>
 <div class="dx-code"><pre><code>Restore-GPO -All -Path &lt;string&gt; [-Domain &lt;string&gt;] [-Server &lt;string&gt;] [&lt;CommonParameters&gt;]</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>You can execute the following command at Windows PowerShell to restore only one Group Policy Object.</p>
 <div class="dx-code"><pre><code>Restore-GPO –BackupId &lt;Guid&gt; -Path &lt;string&gt; [-Domain &lt;string&gt;] [-Server &lt;string&gt;] [&lt;CommonParameters&gt;]</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="run command " decoding="async" height="294" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure-4-1.png" width="601"/></figure>
+<figure><img alt="run command " decoding="async" height="294" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure-4-1-u4c2186.png" width="601"/></figure>
 <p>You can refresh the Group Policy Management console to see the required Group Policy Object back in the list of Group Policy Objects.</p>
-<figure><img alt="Group Policy Management console" decoding="async" height="414" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure-5.png" width="727"/></figure>
+<figure><img alt="Group Policy Management console" decoding="async" height="414" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure-5-u71fb7a.png" width="727"/></figure>
 <h2 id="backing-up-and-restoring-gpo-using-lepide-group-policy-a">Backing up and restoring GPO using Lepide Group Policy Auditor</h2>
 <p><a href="group-policy-auditing.html">Lepide Group Policy Auditor</a> <strong>(part of Lepide Data Security Platform)</strong> can be used to create regular snapshots of Group Policy Objects. It <a href="restore-deleted-ad-objects.html">stores the state of Group Policy Objects</a> and lets the user restore back to this original state whenever required. In the following image, we can see the different options available for creating regular backups. Simply select the schedule time and the application will create regular backups:</p>
-<figure><img alt="Group Policy backup setting" decoding="async" height="433" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure-6.png" width="550"/></figure>
+<figure><img alt="Group Policy backup setting" decoding="async" height="433" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure-6-ub33fb1.png" width="550"/></figure>
 <p>In the following image, “Lepide Object Restore Wizard” has been shown. Here, you can select all the Group Policy Objects and follow the onscreen instructions in this wizard:</p>
-<figure><img alt="Lepide Object Restore Wizard" decoding="async" height="593" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure-7.png" width="739"/></figure>
+<figure><img alt="Lepide Object Restore Wizard" decoding="async" height="593" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure-7-uf08ad5.png" width="739"/></figure>
 <p>Please note that you will have to restore the entire object, as the individual attributes cannot be restored. Additionally, these backups cannot be used to restore the entire Windows Server environment or in a newly restored environment, because the application only creates snapshots of the Group Policy Objects and they cannot be used for complete recovery.</p>
 <h3>Conclusion</h3>
 <p>When you need to backup and restore Group Policy Objects, you have numerous options open to you; including using Windows PowerShell commands. However, this method is very manual and for that reason can be repetitive and time consuming to perform on a regular basis. A better alternative would be to use Lepide’s <a href="group-policy-auditing.html">Group Policy auditing</a> software, as it allows you to automate the entire backup and restoration process.</p>

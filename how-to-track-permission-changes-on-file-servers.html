@@ -104,34 +104,34 @@ In this article, we will show you how to audit File server permissions using eve
 Follow below given steps to enable auditing and track related events in Event Viewer:
 <h3>Step 1: Open Local Security Policy</h3>
 Go to “Administrative Tools” and open “Local security policy”.
-<figure><img alt="Local Security Policy" decoding="async" height="403" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step1.png" width="719"/>
+<figure><img alt="Local Security Policy" decoding="async" height="403" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step1.png" width="719"/>
 <figcaption>Figure 1: Local Security Policy</figcaption></figure>
 <h3>Step 2: Enable Audit Object Access policy.</h3>
 In “Local Security Policy”, click “Local Policies”, and click “Audit Policy”. List of all Local Security Policies is displayed in the right pane.
-<figure><img alt="Local Security Policy" decoding="async" height="373" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step2.png" width="716"/>
+<figure><img alt="Local Security Policy" decoding="async" height="373" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step2.png" width="716"/>
 <figcaption>Figure 2: Local Security Policies</figcaption></figure>
 In the policy list, double click “Audit object access” to open “Properties” window.
-<figure><img alt="Audit Object Access Properties" decoding="async" height="512" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step3.png" width="430"/>
+<figure><img alt="Audit Object Access Properties" decoding="async" height="512" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step3.png" width="430"/>
 <figcaption>Figure 3: Audit Object Access Properties</figcaption></figure>
 Select “Success” and “Failure” checkboxes. Click “Apply” and “OK”.
 <h3>Step 3: Track permission changes</h3>
 Next, locate the folders whose permission changes have to be tracked. Right-click on it and select “Properties” from the context menu. In “Properties” window, switch to “Security Tab”.
-<figure><img alt="Properties Window" decoding="async" height="488" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step4.png" width="375"/>
+<figure><img alt="Properties Window" decoding="async" height="488" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step4.png" width="375"/>
 <figcaption>Figure 4: Properties Window</figcaption></figure>
 Click “Advanced” to access the advanced settings
 <h3>Step 4: Add a new auditing entry</h3>
 In “Advanced Security Settings”, go to “Auditing” tab.
-<figure><img alt="Add a new audit entry" decoding="async" height="527" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step5.png" width="719"/>
+<figure><img alt="Add a new audit entry" decoding="async" height="527" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step5.png" width="719"/>
 <figcaption>Figure 5: Add a new audit entry</figcaption></figure>
 Click “Add” to add a new auditing entry. “Auditing entry… ” window appears on the screen.
-<figure><img alt="Add a new audit entry" decoding="async" height="550" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step6.png" width="684"/>
+<figure><img alt="Add a new audit entry" decoding="async" height="550" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step6.png" width="684"/>
 <figcaption>Figure 6: Add a new Audit Entry</figcaption></figure>
 Enter the following information in this dialog box:
 Principal: Click on “Select a Principal” link to select users for auditing. You can also select “Everyone”, for that type “Everyone” in the text box and click “Check
-<figure><img alt="Select user... window" decoding="async" height="259" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step7.png" width="472"/>
+<figure><img alt="Select user... window" decoding="async" height="259" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step7.png" width="472"/>
 <figcaption>Figure 7: Select user</figcaption></figure>
 Click “OK”. It takes you back to “Auditing Entry” window.
-<figure><img alt="creating auditing entry" decoding="async" height="600" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step8.png" width="707"/>
+<figure><img alt="creating auditing entry" decoding="async" height="600" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step8.png" width="707"/>
 <figcaption>Figure 8: Creating auditing entry</figcaption></figure>
 Type: In “Type” drop-down menu, select “Success”, “Fail” or “All” as per requirement. It is recommended to audit “All” changes.
 Applies To: Select “This folder, subfolders and files” to apply this auditing to all files and folders in the selected folder.
@@ -141,17 +141,17 @@ Click “OK” to close the window.
 Click “Apply” and “OK” to close the “Advanced Security Settings…” window. Click “OK” to close the folder’s “Properties”.
 <h3>Step 5: View changes in Event Viewer</h3>
 After you have enabled the auditing, the events will be logged in the system whenever a change in permissions of that folder is detected. To view the logs, go to Control panel → Administrative Tools → Event viewer. Now open the event logs and go to “Windows Logs”, and select “Security”. All the events in this category are displayed in the middle pane.
-<figure><img alt="Windows Event Viewer" decoding="async" height="558" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step9.png" width="721"/>
+<figure><img alt="Windows Event Viewer" decoding="async" height="558" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step9.png" width="721"/>
 <figcaption>Figure 9: Windows Event Viewer</figcaption></figure>
 <h3>Step 6: Search for the Event ID 4670</h3>
 On the right side, select the “Filter current log…” option. From this option, you can easily add filters to find specific event logs from all the logs on the file server. Search for the <strong>Event ID 4670 that corresponds to permission changes on an object</strong>.
 After you have found the events, double-click any event to view its properties in the “Event Properties” window. Here, you find all the details related to the event.
-<figure><img alt="event properties window" decoding="async" height="445" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step10.png" width="640"/>
+<figure><img alt="event properties window" decoding="async" height="445" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step10.png" width="640"/>
 <figcaption>Figure 10: Event properties window</figcaption></figure>
 <h2 id="how-lepide-file-server-auditor-tracks-permission-changes">How Lepide File Server Auditor Tracks Permission Changes</h2>
 <a href="file-server-auditing.html">Lepide File Server Auditor</a> gives you an easy way to detect, monitor, and report on file server permission changes.
 Just select the report from the list of pre-defined reports, specify a date range whose report you want, and click the “Generate” button.
-<img alt="Lepide File Permission Changes Reports" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/file-permission-changes-1.webp" width="731"/>
+<img alt="Lepide File Permission Changes Reports" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/file-permission-changes-1.webp" width="731"/>
 Figure 11: Permission modification reportThis report gives the following information.
 <ul>
 <li>What – Permission that was changed.</li>

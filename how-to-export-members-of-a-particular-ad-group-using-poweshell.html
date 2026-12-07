@@ -117,7 +117,7 @@
 </ul>
 <h2 id="how-to-use-get-adgroupmember-cmdlet">How to Use Get-ADGroupMember cmdlet</h2>
 <p>You can just type the Get-ADGroupMember cmdlet in a PowerShell window and you’ll be prompted to enter the name of the group you want to use.</p>
-<figure><img alt="Get-ADGroupMember cmdlet" decoding="async" height="451" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure1-5-1.jpg" width="605"/><figcaption>Figure 1</figcaption></figure>
+<figure><img alt="Get-ADGroupMember cmdlet" decoding="async" height="451" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure1-5-1-u40c0c5.jpg" width="605"/><figcaption>Figure 1</figcaption></figure>
 <p>You can add the name of the group to the command as shown below and format the output by piping the results to the Select-Object cmdlet:</p>
 <div class="dx-code"><pre><code>Get-ADGroupMember -Identity Administrators | Select-Object name, objectClass,distinguishedName</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p><strong>Sample Output</strong></p>
@@ -131,7 +131,7 @@ SamAccountName : jsmith<br/>
 SID : S-1-5-21-1234567890-1234567890-1234567890-1234</p>
 <p>Combine the Get-ADGroup and Get-ADGroupMember cmdlets to perform more complex searches. In the example below, I list all members of groups with domain local scope:</p>
 <div class="dx-code"><pre><code>Get-ADGroup -Filter {GroupScope -eq "DomainLocal"} | Get-ADGroupMember | Select-Object name, objectClass,distinguishedName</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="list all members of groups with domain local scope" decoding="async" height="278" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure2-5-1.jpg" width="661"/><figcaption>Figure 2</figcaption></figure>
+<figure><img alt="list all members of groups with domain local scope" decoding="async" height="278" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure2-5-1-u760fae.jpg" width="661"/><figcaption>Figure 2</figcaption></figure>
 <p><strong>Using the -Recursive Parameter for Nested Groups</strong></p>
 <p>You can add the -Recursive parameter to Get-ADGroupMember to list all members of child groups.</p>
 <div class="dx-code"><pre><code>Get-ADGroupMember -Identity 'Enterprise Admins' -Recursive</code></pre><button class="dx-copy" type="button">Copy</button></div>
@@ -264,7 +264,7 @@ SID : S-1-5-21-1234567890-1234567890-1234567890-1234</p>
 <h2 id="how-lepide-change-reporter-free-tool-helps">How Lepide Change Reporter (Free Tool) Helps</h2>
 <p>This method of exporting group members using PowerShell is time-consuming and requires a good knowledge of PowerShell scripting. In addition, the results returned using this method are in a format that’s very hard to read and difficult to analyze.</p>
 <p>A more straightforward approach is to use the <a href="freeware-change-reporter-for-active-directory.html">Lepide Change Reporter for Active Directory (Free Tool)</a>. The ‘List All Group Members’ Report can be used to show all members of Active Directory groups:</p>
-<figure><img alt="list all group members Lepide Auditor" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/list-all-group-members.webp" width="731"/></figure>
+<figure><img alt="list all group members Lepide Auditor" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/list-all-group-members.webp" width="731"/></figure>
         <aside class="dx-cta" aria-label="See Lepide in action">
           <h2>See how Lepide can help.</h2>
           <p>Lepide gives you visibility into who has access to your sensitive data, what they are doing with it, and alerts you to threats in real time.</p>

@@ -106,7 +106,7 @@
 <li>Right-click the already existing or new GPO, and select “Edit” option from the context menu. It opens Group Policy Management Editor.</li>
 <li>In the left navigation pane, expand the nodes to navigate through “Computer Configuration” ➔ “Policies” ➔ “Windows Settings” ➔ “Security Settings” ➔ “Advanced audit policy configuration” ➔ “Audit Policies”.</li>
 <li>Click “DS Access” node to list all of its policies in the right panel.<br/>
-<figure><img alt="group policy management editor" decoding="async" height="566" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step1-1.jpg" width="787"/><figcaption>Figure 1: Enable auditing of changes in Organizational Units</figcaption></figure>
+<figure><img alt="group policy management editor" decoding="async" height="566" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step1-1.jpg" width="787"/><figcaption>Figure 1: Enable auditing of changes in Organizational Units</figcaption></figure>
 </li>
 <li>Double-click “Audit Directory Service access” policy to access its properties.</li>
 <li>Configure it for both “Success” and “Failure” audit events.</li>
@@ -131,7 +131,7 @@
 <li>Right-click the top node titled “DC=www,DC=domain,DC=com” and click “Properties”.</li>
 <li>In “Properties”, switch to “Security” tab and click “Advanced” button to access “Advanced Security Settings for www”.</li>
 <li>Switch to “Auditing” tab.<br/>
-<figure><img alt="advanced security settings in ADSI Edit" decoding="async" height="521" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step2-1.jpg" width="767"/><figcaption>Figure 2: Advanced Security Settings in ADSI Edit</figcaption></figure>
+<figure><img alt="advanced security settings in ADSI Edit" decoding="async" height="521" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step2-1.jpg" width="767"/><figcaption>Figure 2: Advanced Security Settings in ADSI Edit</figcaption></figure>
 </li>
 <li>Click “Add” to add a new auditing entry. It shows “Auditing entry for www” on the screen.</li>
 <li>Click “Select a Principal” link. It shows “Select User, Computer, Service Account or Group” window.</li>
@@ -141,7 +141,7 @@
 <li>Enter “All” “Type” box to audit both successful and failed events.</li>
 <li>Select “This object and all descendent objects” in the “Applies to” field. It enables the auditing on the descendant objects of Organizational Units also.</li>
 <li>Select “Full Control” in the “Permissions” to audit everything.<br/>
-<figure><img alt="auditing entry" decoding="async" height="531" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step3-1.jpg" width="637"/><figcaption>Figure 3: Creating audit entry</figcaption></figure>
+<figure><img alt="auditing entry" decoding="async" height="531" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step3-1.jpg" width="637"/><figcaption>Figure 3: Creating audit entry</figcaption></figure>
 </li>
 <li>Click “Apply” and “OK”.</li>
 <li>Close the console</li>
@@ -155,15 +155,15 @@
 <li><strong>Event ID 5141:</strong> A directory service object (Organizational Unit) was deleted.</li>
 </ul>
 <p>In these events’ types, you can see who created, modified, deleted, or changed permissions of a GPO. The following screenshot shows an OU creation event (5137). You can get information like Username, Event time, new OU’s name in this window.</p>
-<figure><img alt="OU creation event" decoding="async" height="438" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step4.jpg" width="626"/><figcaption>Figure 4: OU creation event</figcaption></figure>
+<figure><img alt="OU creation event" decoding="async" height="438" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step4.jpg" width="626"/><figcaption>Figure 4: OU creation event</figcaption></figure>
 <p>You can scroll down in the event to view the name of the created organizational unit.</p>
-<figure><img alt="displaying the name of created OU" decoding="async" height="438" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step5.jpg" width="626"/><figcaption>Figure 5: Displaying the name of created OU</figcaption></figure>
+<figure><img alt="displaying the name of created OU" decoding="async" height="438" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step5.jpg" width="626"/><figcaption>Figure 5: Displaying the name of created OU</figcaption></figure>
 <p>The following screenshot displays the log of multiple events like 5141 for deleted organizational unit and 5136 for modified organizational units.</p>
-<figure><img alt="changes made to Organizational Unit" decoding="async" height="456" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step6.jpg" width="653"/><figcaption>Figure 6: Native log of all changes made to Organizational Unit</figcaption></figure>
+<figure><img alt="changes made to Organizational Unit" decoding="async" height="456" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step6.jpg" width="653"/><figcaption>Figure 6: Native log of all changes made to Organizational Unit</figcaption></figure>
 <h2 id="using-lepide-active-directory-auditor-to-audit-ou-change">Using Lepide Active Directory Auditor to audit OU changes</h2>
 <p>In large organizations, native auditing can generate a lot of noise, and it can be difficult to find the required events from the multiple Gigabytes of event logs. Interpreting information from event logs is also very difficult. <a href="active-directory-auditing.html">Lepide Active Directory Auditor</a> (part of Lepide Data Security Platform) audits all Active Directory changes to help you get the answers to the four key IT auditing questions – who, what, when and where.</p>
 <p>With these predefined reports, you can do a detailed investigation by creating a long audit trail of events. The following screenshot shows all changes made to your Organizational Units. You can add real-time alerts to be received via email and through the Lepide Mobile App:</p>
-<figure><img alt="Organizational Unit Modified report - screenshot" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/ou-changes.webp" width="731"/></figure>
+<figure><img alt="Organizational Unit Modified report - screenshot" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/ou-changes.webp" width="731"/></figure>
         <aside class="dx-cta" aria-label="See Lepide in action">
           <h2>See how Lepide can help.</h2>
           <p>Lepide gives you visibility into who has access to your sensitive data, what they are doing with it, and alerts you to threats in real time.</p>

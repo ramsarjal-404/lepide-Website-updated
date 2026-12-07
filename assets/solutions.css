@@ -247,6 +247,11 @@
 .vs-mk em{font-style:normal; font:700 11px var(--mono); color:var(--muted)}
 .vs-c:hover .vs-mk b:first-child{transform:translateX(4px)}
 .vs-c:hover .vs-mk b:last-child{transform:translateX(-4px)}
+/* real logos: white tile with the mark inside; badge-style logos (own square background) fill the tile */
+.vs-mk b.vs-lg{background:#fff; border-color:var(--line); overflow:hidden}
+.vs-mk b.vs-lg img{width:24px; height:24px; object-fit:contain; display:block}
+.vs-mk b.vs-fill{border-color:transparent}
+.vs-mk b.vs-fill img{width:100%; height:100%; object-fit:cover}
 .vs-t{font-size:16.5px; font-weight:800; line-height:1.3; color:var(--ink)}
 .vs-go{margin-top:auto; font-size:14px; font-weight:700; color:#1C4599}
 .vs-go span{display:inline-block; transition:transform 300ms var(--ease-out)}

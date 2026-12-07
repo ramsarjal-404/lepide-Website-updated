@@ -108,12 +108,12 @@ Perform the following steps to apply policy:
 <li>Right-click “Default domain policy” or any customized domain wide policy.<strong>NOTE:</strong> Our experts recommended to create a new customized GPO, link it to the domain and edit it from there. Click “Edit” option in this menu to open the window of “Group Policy Management Editor”.</li>
 <li>Go to “Computer Configuration” ➔ “Policies” ➔ “Windows Settings” ➔ “Security Settings” ➔ “Advanced Audit Policy Configuration” ➔ “Audit Policies”.</li>
 <li>Click “Audit Policies” and all of the policies are displayed in right panel.
-<figure><img alt="GP management editor" decoding="async" height="473" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure1-1.jpg" width="670"/>
+<figure><img alt="GP management editor" decoding="async" height="473" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure1-1-ucf4fea.jpg" width="670"/>
 <figcaption>Figure 1: “Group Policy Management Editor”</figcaption></figure>
 </li>
 <li>Double-click “DS Access” to define the required settings.</li>
 <li>Right-click “Audit Directory Service Changes” policy and click “Properties” option to access policy properties.
-<figure><img alt="AD Service Changes" decoding="async" height="549" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure2-1.jpg" width="448"/>
+<figure><img alt="AD Service Changes" decoding="async" height="549" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure2-1-u9d5c49.jpg" width="448"/>
 <figcaption>Figure 2: Enable policy for both “Success” and “Failure”</figcaption></figure>
 </li>
 <li>Click “Define these policy settings” option to select it.</li>
@@ -129,22 +129,22 @@ Perform the following steps to apply policy:
 <li>Select “Connect to” in the context menu to access “Connection Settings” window.</li>
 <li>To establish a connection with a naming context, click “Select a well known naming context”.</li>
 <li>Click “Default naming context” in the drop-down menu.
-<figure><img alt="Connection Settings" decoding="async" height="393" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure3-1.jpg" width="394"/>
+<figure><img alt="Connection Settings" decoding="async" height="393" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure3-1-uc62de9.jpg" width="394"/>
 <figcaption>Figure 3: “Connection Settings” window</figcaption></figure>
 </li>
 <li>Right-click “DC=www,DC=domain,DC=com” under “Default naming context” in the left panel.</li>
 <li>Click “Properties” in the context menu to access the properties of above node.</li>
 <li>In its window, switch to “Security” tab.
-<figure><img alt="security tab properties" decoding="async" height="462" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure4-1.jpg" width="414"/>
+<figure><img alt="security tab properties" decoding="async" height="462" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure4-1-u94b52f.jpg" width="414"/>
 <figcaption>Figure 4: “Security” tab in Properties</figcaption></figure>
 </li>
 <li>Click “Advanced” to open “Advanced Security Settings” window.</li>
 <li>Switch to “Auditing” tab.
-<figure><img alt="Advanced Security Settings" decoding="async" height="492" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure5-1.jpg" width="713"/>
+<figure><img alt="Advanced Security Settings" decoding="async" height="492" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure5-1-u66ee29.jpg" width="713"/>
 <figcaption>Figure 5: “Advanced Security Settings” window</figcaption></figure>
 </li>
 <li>To add an auditing entry, click “Add”.
-<figure><img alt="Auditing Entry window" decoding="async" height="509" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure6.jpg" width="684"/>
+<figure><img alt="Auditing Entry window" decoding="async" height="509" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure6-ue6bfd8.jpg" width="684"/>
 <figcaption>Figure 6: “Auditing Entry” window</figcaption></figure>
 </li>
 <li>In “Auditing Entry” window, click “Select a principal” and add “Everyone” (any specific user, computer, group or service account can be added).</li>
@@ -163,17 +163,17 @@ Perform below-mentioned steps:
 <li>In “Event Viewer” window, go to “Windows Logs” ➔ “Security” logs.</li>
 <li>Click on “Filter current log” under “Action” in the right panel.</li>
 <li>Search for Event ID 5136 that identifies permission changes in Active Directory.You can double-click on the searched event to view “Event Properties”.
-<figure><img alt="Event Properties – Permission changes in AD" decoding="async" height="445" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure7.jpg" width="640"/>
+<figure><img alt="Event Properties – Permission changes in AD" decoding="async" height="445" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure7-u5100c9.jpg" width="640"/>
 <figcaption>Figure 7: Event Properties – Permission changes in Active Directory</figcaption></figure>
 </li>
 </ol>
 You can also execute the below command in “Active Directory Module for Windows PowerShell”. It gives a list of security events with all details:
 <div class="dx-code"><pre><code>Get-EventLog Security –Newest 10 | Where-Object {$_.EventID –eq 5136} | Format-List</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="Active Directory Module for Windows PowerShell" decoding="async" height="480" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure8.jpg" width="638"/>
+<figure><img alt="Active Directory Module for Windows PowerShell" decoding="async" height="480" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure8-u3aa3ed.jpg" width="638"/>
 <figcaption>Figure 8: Event details captured using “Active Directory Module for Windows PowerShell.”</figcaption></figure>
 <h2 id="audit-permission-changes-with-lepide-active-directory-au">Audit Permission Changes with Lepide Active Directory Auditor</h2>
 With <a href="active-directory-auditing.html">Lepide Active Directory Auditor</a> (part of Lepide Data Security Platform) installed in your network, you are just one click away from instant insight into changes being made that may affect the security of your infrastructure. Securing your Windows network using the native approach seems tedious and overly complex when compared to our scalable, user-friendly solution – and I will show you why. The following report shows all <a href="active-directory-auditing.html">permission changes in Active Directory</a> objects. You can also easily reverse the unwanted permission changes to an ideal state.
-<figure><img alt="Permissions Modification Report" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/permissions-changes.webp" width="731"/>
+<figure><img alt="Permissions Modification Report" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/permissions-changes.webp" width="731"/>
 <figcaption>Figure 9: Permissions Modification Report </figcaption></figure>
         <aside class="dx-cta" aria-label="See Lepide in action">
           <h2>See how Lepide can help.</h2>

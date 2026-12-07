@@ -254,19 +254,19 @@
 </table></div>
 <p>After executing the command, PowerShell will ask for the password.</p>
 <p>Enter the password and the user will be created.</p>
-<figure><img alt="enter password" decoding="async" height="330" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2022/07/enter-password.jpg" width="607"/>
+<figure><img alt="enter password" decoding="async" height="330" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2022/07/enter-password.jpg" width="607"/>
 </figure>
 <h2 id="creating-bulk-users-in-active-directory">Creating Bulk Users in Active Directory</h2>
 <p>Before creating the bulk users through PowerShell using the Import-CSV CMDlet, you will need to create a CSV file. The following is an example of the CSV file required:</p>
-<figure><img alt="CSV with users's details" decoding="async" height="161" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2022/07/user-csv.jpg" width="630"/></figure>
+<figure><img alt="CSV with users's details" decoding="async" height="161" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2022/07/user-csv.jpg" width="630"/></figure>
 <p>Now, execute the following command to create bulk users in AD.</p>
 <div class="dx-code"><pre><code>Import-CSV d:\Share\testing.csv | New-ADUser</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>The Import-CSV provides pipeline input to the New-ADUser CMDlet. It processes the values of the CSV file to create the new users. Executing this command will load the Active Directory module first.</p>
-<figure><img alt="loading AD module first" decoding="async" height="371" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2022/07/loading-ad-module.jpg" width="603"/></figure>
+<figure><img alt="loading AD module first" decoding="async" height="371" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2022/07/loading-ad-module.jpg" width="603"/></figure>
 <p>After completing the action, you’ll return to the same prompt.</p>
-<figure><img alt="return" decoding="async" height="371" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2022/07/return.jpg" width="573"/></figure>
+<figure><img alt="return" decoding="async" height="371" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2022/07/return.jpg" width="573"/></figure>
 <p>Check Active Directory for the newly created users.</p>
-<figure><img alt="check AD for new users" decoding="async" height="537" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2022/07/new-ad-users.jpg" width="628"/>
+<figure><img alt="check AD for new users" decoding="async" height="537" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2022/07/new-ad-users.jpg" width="628"/>
 </figure>
 <h2 id="examples-where-users-would-be-created-with-powershell">Examples where Users would be Created with PowerShell</h2>
 <p>Here are some examples of where you may want to use PowerShell to add user accounts:</p>
@@ -300,7 +300,7 @@
 <p>The <strong>Read-Host</strong> parameter will ask you to input a new password. Note that the password should meet the length, complexity and history requirements of your domain security policy.</p>
 <p>Let’s now see the results by running the following cmdlet:</p>
 <div class="dx-code"><pre><code>Get-ADUser A.Williams -Properties CanonicalName, Enabled, GivenName, Surname, Name, UserPrincipalName, samAccountName, whenCreated, PasswordLastSet</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="check AD users" decoding="async" height="526" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2022/07/check-ad-users.jpg" width="622"/></figure>
+<figure><img alt="check AD users" decoding="async" height="526" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2022/07/check-ad-users.jpg" width="622"/></figure>
 <p>To create a user account with even more attributes, use the following command:</p>
 <div class="dx-code"><pre><code>New-ADUser -Name "Justin Hammer" -GivenName " Justin " -Surname " Hammer " -SamAccountName " Justin - Hammer " -AccountPassword (ConvertTo-SecureString -AsPlainText “webdir123R” -Force) -ChangePasswordAtLogon $True -Company "ABC Limited" -Title "CEO" -State "California" -City "San Francisco" -Description "Test Account Creation" -EmployeeNumber "45" -Department "Engineering" -DisplayName "Justin Hammer" -Country "US" -PostalCode "94001" -Enabled $True</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>To see a few of the new user’s attributes, use the following:</p>
@@ -308,7 +308,7 @@
 <h2 id="modify-users-in-active-directory">Modify Users in Active Directory</h2>
 <p>Use the <strong>Set-ADUser</strong> CMDlet to modify the user in AD.</p>
 <div class="dx-code"><pre><code>Set-ADUser –Identity “CN=TestUser7,CN=Users,DC=www,DC=DOC,DC=com” –SamAccountName “TestUser7” –LogonWorkStations “Test”</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="Modify User in AD" decoding="async" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2022/07/bg28.jpg"/></figure>
+<figure><img alt="Modify User in AD" decoding="async" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2022/07/bg28.jpg"/></figure>
 <p>Some of the available parameters for this CMDlet are listed below.</p>
 <div class="dx-tw"><table>
 <tr>
@@ -339,7 +339,7 @@
 <h2 id="reset-password-for-ad-users">Reset Password for AD Users</h2>
 <p>You can reset the password of a user with <strong>Set-ADAccountPassword</strong> CMDlet.</p>
 <div class="dx-code"><pre><code>Set-ADAccountPassword –Identity “CN=TestUser7,CN=Users,DC=www,DC=DOC,DC=com” –SamAccountName “TestUser7” –LogonWorkStations “Test”</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="Reset Password" decoding="async" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2022/07/bg29.jpg"/></figure>
+<figure><img alt="Reset Password" decoding="async" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2022/07/bg29.jpg"/></figure>
 <p>Some of the acceptable parameters for this CMDlet are listed below.</p>
 <div class="dx-tw"><table>
 <tr>
@@ -364,13 +364,13 @@
 <div class="dx-code"><pre><code>–NewPassword (ReadHost –AsSecureString “Message”)</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <div class="dx-code"><pre><code>–OldPassword (ReadHost –AsSecureString “Message”)</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>After executing the command, PowerShell will ask for the new password. Enter the new password and hit Enter key to apply the change.</p>
-<figure><img alt="Change Password" decoding="async" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2022/07/bg210.jpg"/></figure>
+<figure><img alt="Change Password" decoding="async" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2022/07/bg210.jpg"/></figure>
 <h2 id="removing-a-active-directory-user-account">Removing a Active Directory User Account</h2>
 <p>You can remove a user account using the <strong>Remove-ADUser</strong> CMDlet.</p>
 <div class="dx-code"><pre><code>Remove-ADUser –Identity “CN=Username,CN=Users,DC=doc,DC=com”</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="Remove User" decoding="async" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2022/07/bg211.jpg"/></figure>
+<figure><img alt="Remove User" decoding="async" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2022/07/bg211.jpg"/></figure>
 <p>Pressing the Enter key will ask for confirmation to delete the user.</p>
-<figure><img alt="Remove Confirmation" decoding="async" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2022/07/bg212.jpg"/></figure>
+<figure><img alt="Remove Confirmation" decoding="async" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2022/07/bg212.jpg"/></figure>
 <p>Press Y to confirm the action.</p>
 <h2 id="create-an-inetorgperson-user">Create an inetOrgPerson User</h2>
 <p>Most user objects in Active Directory have the class of user. But you can also create user objects with the class inetOrgPerson, which has user as a parent class. The inetOrgPerson class facilitates integration with certain applications and simplifies the migration of certain user objects into Active Directory.</p>

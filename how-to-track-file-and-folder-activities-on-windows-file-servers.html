@@ -129,13 +129,13 @@
 <p>Note: It is recommended to create a new GPO, link it to the domain and edit it.</p>
 </li>
 <li>In “Group Policy Management Editor” window, navigate to “Computer Configuration” ➔ “Windows Settings” ➔ “Security Settings” ➔ “Local Policies” ➔ “Audit Policy”.
-<figure><img alt="properties of Audit Object Access policy" decoding="async" height="518" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure1.png" width="696"/>
+<figure><img alt="properties of Audit Object Access policy" decoding="async" height="518" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure1-u9eabf5.png" width="696"/>
 <figcaption>Figure 1: Properties of “Audit Object Access” policy</figcaption>
 </figure>
 </li>
 <li>Double-click “Audit Object Access” to view its properties.</li>
 <li>Click “Define these policy settings” checkbox. Click “Success” and “Failure” check boxes.
-<figure><img alt="Audit Object Access policy" decoding="async" height="514" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure2.png" width="431"/>
+<figure><img alt="Audit Object Access policy" decoding="async" height="514" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure2-ue923c4.png" width="431"/>
 <figcaption>Figure 2: “Audit object access” policy</figcaption>
 </figure>
 </li>
@@ -148,23 +148,23 @@
 <p><strong>Note:</strong> If you want to track multiple folders, you will have to configure audit for every folder individually.</p>
 </li>
 <li>Navigate to “Security” tab.
-<figure><img alt="Work files properties" decoding="async" height="488" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure3.png" width="377"/>
+<figure><img alt="Work files properties" decoding="async" height="488" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure3-u9ef6b2.png" width="377"/>
 <figcaption>Figure 3: Security tab of “Work files” folder’s properties</figcaption>
 </figure>
 </li>
 <li>Click “Advanced” to access “Advanced Security Settings”. In “Advanced Security Settings” window, navigate to “Auditing” tab.
-<figure><img alt="Advanced security settings window" decoding="async" height="457" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure4.png" width="715"/>
+<figure><img alt="Advanced security settings window" decoding="async" height="457" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure4-u3968a3.png" width="715"/>
 <figcaption>Figure 4: Auditing tab of “Advanced security settings” window</figcaption>
 </figure>
 </li>
 <li>To create a new auditing entry, click “Add”. “Auditing Entry” window appears on the screen.
-<figure><img alt="Auditing entry window of the folder" decoding="async" height="540" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure5.png" width="659"/>
+<figure><img alt="Auditing entry window of the folder" decoding="async" height="540" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure5-ucac721.png" width="659"/>
 <figcaption>Figure 5: “Auditing entry” window of the folder</figcaption>
 </figure>
 </li>
 <li>Click “Select a Principal” to choose users whose activities you want to track.</li>
 <li>“Select User, Computer, Service Account, or Group” dialog box appears on the screen. If you want to audit all users’ activities, enter “Everyone” in the “Enter the object name to select” dialog box, and click “Checknames”. In our case, we enter “Everyone”.
-<figure><img alt="Select users… dialog box" decoding="async" height="258" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure6.png" width="471"/>
+<figure><img alt="Select users… dialog box" decoding="async" height="258" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure6-u7c36dc.png" width="471"/>
 <figcaption>Figure 6: “Select users…” dialog box</figcaption>
 </figure>
 </li>
@@ -210,7 +210,7 @@
 </tbody>
 </table></div>
 <p>For example, if anyone creates a new file, event ID 4656 and Event ID 4663 will both be logged. To illustrate this, in our case, a file has been created in the “Work files” folder. In the following image, you can see the details of the event ID 4656:</p>
-<figure><img alt="The object create event for the file" decoding="async" height="445" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure7.png" width="640"/>
+<figure><img alt="The object create event for the file" decoding="async" height="445" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure7-u8699f5.png" width="640"/>
 <figcaption>Figure 7: The object create event for the file</figcaption>
 </figure>
 <p>You can see the new file’s name (C:\Work files\New Text Document) which is visible after you scroll down the side bar.</p>
@@ -227,7 +227,7 @@
 <h2 id="track-file-and-folder-activities-easily-with-lepide-file">Track File and Folder Activities Easily with Lepide File Server Auditor</h2>
 <p><a href="file-server-auditing.html">Lepide File Server Auditor</a> can be used to track all file and the folder activities of users. Unlike Native Auditing, you do not have to manually enable the auditing for different files and folders. You just have to install the solution and configure the audit settings once and you are good to go.</p>
 <p>The following image shows the files and folder creation report. You can filter the records by any column; including file name, creation time, user name, and any other available column. All the necessary information related to the create event is shown in a single line record.</p>
-<figure><img alt="file and folder creation report from Lepide" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/file-and-folder-created.webp" width="731"/><figcaption>Figure 8: File and Folder creation report</figcaption>
+<figure><img alt="file and folder creation report from Lepide" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/file-and-folder-created.webp" width="731"/><figcaption>Figure 8: File and Folder creation report</figcaption>
 <p>In the above image, we have highlighted the record which contains the information about where a file was created. Answers to all relevant audit questions, such as “who, what, when, and where” are available in a single line record.</p>
 <h3>Native Windows Auditing vs. Lepide File Server Auditor</h3>
 <div class="dx-tw"><table>

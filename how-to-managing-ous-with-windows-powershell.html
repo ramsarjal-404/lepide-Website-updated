@@ -113,7 +113,7 @@
 <p>Organizations commonly manage servers and end-user devices with Group Policy. You can link Group Policy Objects (GPOs) to OUs using the New-GPLink cmdlet. The command below links a GPO, called ‘Sensitive PCs’, to the Accounts OU. The -LinkEnabled and -Enforced parameters control whether the GPO will be processed on objects in the OU and whether it can be blocked by GPOs linked to a lower container or OU.</p>
 <div class="dx-code"><pre><code>New-GPLink -Name ‘Sensitive PCs’ -Target 'OU=Accounts,OU=Sensitive,DC=ad,DC=contoso,DC=com' -LinkEnabled Yes -Enforced Yes</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>Optionally, the -Order parameter lets you specify a number between one and the number of GPO links on the target OU, site, or domain. The higher the number, the higher priority the GPO gets during processing. The code below lists any GPOs linked to the Accounts OU, starting with the GPO that has the lowest priority.</p>
-<figure><img alt="The code lists any GPOs linked to the Accounts OU" decoding="async" height="201" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure1-9.png" width="1137"/>
+<figure><img alt="The code lists any GPOs linked to the Accounts OU" decoding="async" height="201" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure1-9-u6a3c98.png" width="1137"/>
 <figcaption>Figure 1</figcaption>
 </figure>
 <div class="dx-code"><pre><code>Get-ADOrganizationalUnit –Identity 'OU=Accounts,OU=Sensitive,DC=ad,DC=contoso,DC=com' -Properties name,distinguishedName,gpLink,gPOptions | Select-Object -Property *,@{label='FriendlyGPODisplayName' 

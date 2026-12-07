@@ -121,19 +121,19 @@
 <h2 id="how-to-list-current-fsmo-role">How to List Current FSMO Role</h2>
 <h3>1. List Current FSMO Role Holders using netdom</h3>
 <div class="dx-code"><pre><code>netdom query fsmo</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="List Current FSMO Role Holders using netdom" decoding="async" height="369" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/06/using-netdom.jpg" width="576"/></figure>
+<figure><img alt="List Current FSMO Role Holders using netdom" decoding="async" height="369" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/06/using-netdom.jpg" width="576"/></figure>
 <h3>2. List Current FSMO Role Holders using PowerShell</h3>
 <p>You can list which domain controllers hold FSMO roles with these two PowerShell commands:</p>
 <p>To get domain level FSMO roles:</p>
 <div class="dx-code"><pre><code>get-addomain | select InfrastructureMaster, PDCEmulator, RIDMaster</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>To get forest level FSMO roles:</p>
 <div class="dx-code"><pre><code>Get-ADForest | select DomainNamingMaster, SchemaMaster</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="List Current FSMO Role Holders using PowerShell" decoding="async" height="512" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/06/using-ps-script.jpg" width="723"/></figure>
+<figure><img alt="List Current FSMO Role Holders using PowerShell" decoding="async" height="512" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/06/using-ps-script.jpg" width="723"/></figure>
 <h2 id="how-to-check-fsmo-roles-changes">How to Check FSMO Roles Changes?</h2>
 <h3>1. Enbale Auditing using GPMC</h3>
 <p>The following actions need to be carried out on the domain controller (DC):</p>
 <ul>
-<li>Open the Group Policy Management Console<img alt="Open GPMC" decoding="async" height="530" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/06/open-gpmc.jpg" width="754"/></li>
+<li>Open the Group Policy Management Console<img alt="Open GPMC" decoding="async" height="530" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/06/open-gpmc.jpg" width="754"/></li>
 <li>In the Group Policy Management Console, browse to the OU, right click and select <strong>Create a GPO in this domain</strong>, and <strong>Link it here</strong>. Name the GPO and then link it to an OU</li>
 <li>Right-click on the GPO, and choose <strong>Edit</strong></li>
 <li>From the left pane of the Group Policy Management Editor, navigate to <strong>Computer Configuration</strong>, <strong>Policies</strong>, <strong>Windows Settings</strong>, <strong>Security Settings</strong>, <strong>Local Policies</strong>, <strong>Audit Policy</strong>, <strong>DS Access</strong></li>
@@ -168,7 +168,7 @@
 <p>Though native auditing allows you to look for changes in the FSMO roles, it can be a complex and time-consuming task and can be difficult to manually analyze and investigate changes on a large scale. An alternative, more straightforward solution is to use the Lepide Data Security Platform to monitor Domain Controller activity.</p>
 <h2 id="how-lepide-helps">How Lepide Helps</h2>
 <p>Among the many pre-defined reports which are including within the <a href="active-directory-auditing.html">Lepide Auditor for Active Directory</a>, there are several Domain Controller Reports. These reports are easily generated and require no knowledge of PowerShell scripting. An example of the Domain Controller Logon/Logoffs Report is shown below:</p>
-<figure><img alt="Lepide AD Report" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/04/domain-controller-modifications.webp" width="731"/></figure>
+<figure><img alt="Lepide AD Report" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/04/domain-controller-modifications.webp" width="731"/></figure>
 <p>To run this report:</p>
 <ul>
 <li>Select Lepide Auditor, Reports</li>

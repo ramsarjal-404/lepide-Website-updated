@@ -108,15 +108,15 @@
 <li>Right-click default domain policy or customized policy under “Domain Controllers” node<strong>Note:</strong> We recommend you to create a new Group Policy Object (GPO), link it to the domain and then edit.</li>
 <li>To access “Group Policy Management Editor”, click “Edit” in the context menu.</li>
 <li>Go to “Computer Configuration” ➔ “Policies” ➔ “Windows Settings” ➔ “Security Settings” ➔ “Local policies” ➔ “Audit policy” ➔ “Audit object access” policy<br/>
-<figure><img alt="Group Policy Management Editor" decoding="async" height="562" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/figure-1.jpg" width="721"/><figcaption>Figure 1: “Group Policy Management Editor”</figcaption></figure>
+<figure><img alt="Group Policy Management Editor" decoding="async" height="562" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/figure-1.jpg" width="721"/><figcaption>Figure 1: “Group Policy Management Editor”</figcaption></figure>
 </li>
 <li>Double-click “Audit object access” policy to open “Properties” window.<br/>
-<figure><img alt="Enable audit policy" decoding="async" height="514" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/figure-2.jpg" width="431"/><figcaption>Figure 2: Enable audit policy for “Success” and “Failure”</figcaption></figure>
+<figure><img alt="Enable audit policy" decoding="async" height="514" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/figure-2.jpg" width="431"/><figcaption>Figure 2: Enable audit policy for “Success” and “Failure”</figcaption></figure>
 </li>
 <li>Click “Define these policy settings”.</li>
 <li>Select “Success” and “Failure” checkboxes. Click “Apply” and “Ok”.</li>
 <li>Navigate to “Advanced Audit Policy Configuration” ➔ “Audit Policies” ➔ “Object access”.<br/>
-<figure><img alt="Advanced security policies" decoding="async" height="605" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/figure-3.jpg" width="701"/><figcaption>Figure 3: Advanced security policies</figcaption></figure>
+<figure><img alt="Advanced security policies" decoding="async" height="605" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/figure-3.jpg" width="701"/><figcaption>Figure 3: Advanced security policies</figcaption></figure>
 </li>
 <li>Configure “Audit File System” policy and “Audit Handle Manipulation” policy.</li>
 <li>Open their respective “Properties” window and define the settings for both “Success” and “Failure” events.</li>
@@ -131,13 +131,13 @@ gpupdate /force</li>
 <li>Right-click the file and click “Properties” in the context menu.</li>
 <li>Switch to “Security” tab and click “Advanced” button to open “Advanced Security Settings”</li>
 <li>Switch to “Auditing” tab which displays already existing auditing entries.<br/>
-<figure><img alt="Auditing tab in Advanced Security settings" decoding="async" height="437" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/figure-4.jpg" width="717"/><figcaption>Figure 4: “Auditing” tab in “Advanced Security settings” window</figcaption></figure>
+<figure><img alt="Auditing tab in Advanced Security settings" decoding="async" height="437" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/figure-4.jpg" width="717"/><figcaption>Figure 4: “Auditing” tab in “Advanced Security settings” window</figcaption></figure>
 </li>
 <li>Click “Add” to create a new auditing entry. The “Auditing Entry” window opens up on the screen.</li>
 <li>Now click “Select a Principal” to choose the users whose activities you want to track. For tracking the activities of all the users, enter “Everyone” in “Enter the object name” box.</li>
 <li>Click “Ok” after finalizing your selection.</li>
 <li>Select “All” option from “Type” drop-down menu.<br/>
-<figure><img alt="Configuring auditing entry" decoding="async" height="510" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/figure-5.jpg" width="721"/><figcaption>Figure 5: Configuring auditing entry</figcaption></figure>
+<figure><img alt="Configuring auditing entry" decoding="async" height="510" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/figure-5.jpg" width="721"/><figcaption>Figure 5: Configuring auditing entry</figcaption></figure>
 </li>
 <li>In the Permissions section, click “Show advanced permission” and select the following:
 <ul>
@@ -148,7 +148,7 @@ gpupdate /force</li>
 </ul>
 </li>
 <li>Click “Ok” to close the “Auditing entry” window. It takes you back to “Auditing” tab of “Advanced Security settings” window.<br/>
-<figure><img alt="Auditing entry Advanced Security settings window" decoding="async" height="437" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/figure-6.jpg" width="722"/><figcaption>Figure 6: Auditing entry “Advanced Security settings” window</figcaption></figure>
+<figure><img alt="Auditing entry Advanced Security settings window" decoding="async" height="437" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/figure-6.jpg" width="722"/><figcaption>Figure 6: Auditing entry “Advanced Security settings” window</figcaption></figure>
 </li>
 <li>Click “Apply” and “Ok” and close file “Properties”.</li>
 </ol>
@@ -162,24 +162,24 @@ gpupdate /force</li>
 </ul>
 </li>
 <li>Event ID 4656 is generated whenever an application attempts to access an object (as per the set audit policy) but does not necessarily mean that any permissions were exercised.<br/>
-<figure><img alt="Event ID 4656 with event details" decoding="async" height="445" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/figure-7.jpg" width="640"/><figcaption>Figure 7: Event ID 4656 with event details</figcaption></figure>
+<figure><img alt="Event ID 4656 with event details" decoding="async" height="445" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/figure-7.jpg" width="640"/><figcaption>Figure 7: Event ID 4656 with event details</figcaption></figure>
 </li>
 <li>Event ID 4658 determines the duration for which an object was open.<br/>
-<figure><img alt="Event ID 4658 with event details" decoding="async" height="445" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/figure-8.jpg" width="640"/><figcaption>Figure 8: Event ID 4658 with event details</figcaption></figure>
+<figure><img alt="Event ID 4658 with event details" decoding="async" height="445" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/figure-8.jpg" width="640"/><figcaption>Figure 8: Event ID 4658 with event details</figcaption></figure>
 </li>
 <li>Event ID 4663 indicates if permissions like read, write, delete or rename have been exercised.<br/>
-<figure><img alt="Event details of accessed permissions" decoding="async" height="445" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/figure-9.jpg" width="640"/><figcaption>Figure 9: Event details of accessed permissions</figcaption></figure>
-<figure><img alt="Access Request Information" decoding="async" height="445" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/figure-10.jpg" width="640"/><figcaption>Figure 10: “Access Request Information” details of the event</figcaption></figure>
+<figure><img alt="Event details of accessed permissions" decoding="async" height="445" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/figure-9.jpg" width="640"/><figcaption>Figure 9: Event details of accessed permissions</figcaption></figure>
+<figure><img alt="Access Request Information" decoding="async" height="445" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/figure-10.jpg" width="640"/><figcaption>Figure 10: “Access Request Information” details of the event</figcaption></figure>
 </li>
 <li>The type of permission accessed is indicated by “Accesses” in the event details.<br/>
-<figure><img alt="permission accessed is indicated" decoding="async" height="125" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/figure-11.jpg" width="619"/><figcaption>Table 1: List of Permissions matching to their values in Event Details</figcaption></figure>
+<figure><img alt="permission accessed is indicated" decoding="async" height="125" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/figure-11.jpg" width="619"/><figcaption>Table 1: List of Permissions matching to their values in Event Details</figcaption></figure>
 </li>
 </ol>
 <h2 id="how-lepide-file-server-auditor-audits-shared-folder-acce">How Lepide File Server Auditor Audits Shared Folder Access and Changes</h2>
 <p><a href="file-server-auditing.html">Lepide File Server Auditor</a> empowers you with the ability to detect critical changes in your business enterprise without having to put in any manual effort. Granular reporting and real time alerts are just a few of the features that help you automate otherwise time-consuming tasks.</p>
 <p>Lepide File Server Auditor has the ability to report on all user behavior related to File Server, including whether shared folders are being accessed, or whether changes are being made to shared folders. Lepide presents this data in clear, easy-to-read reports that condense noisy event logs into a single pane of glass. Lepide can also report on user behavior related to individual files and folders in the same way, including who is copying, moving, modifying and deleting data.</p>
 <p>Below is an example of one report from Lepide in which we are looking at all modifications in shared files and folders. You can see the critical who, what, where and when information is displayed front and center.</p>
-<figure><img alt="All Modifications in Shared Files and Folders - screenshot" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/all-shared-file-and-folder-changes.webp" width="731"/></figure>
+<figure><img alt="All Modifications in Shared Files and Folders - screenshot" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/all-shared-file-and-folder-changes.webp" width="731"/></figure>
 <figure><figcaption>Figure 11: All Modifications in Shared File and Folder report</figcaption></figure>
         <aside class="dx-cta" aria-label="See Lepide in action">
           <h2>See how Lepide can help.</h2>

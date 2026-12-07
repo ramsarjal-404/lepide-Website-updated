@@ -116,7 +116,7 @@
 <li>Under the <strong>Manage</strong> tab, open the <strong>Group Policy Management</strong> console.</li>
 <li>Go to <strong>Forest, Domain, Your Domain, Domain Controllers</strong>.</li>
 <li>You can either edit an existing group policy object or create a new one.</li>
-<li>In the Group Policy Editor, navigate to <strong>Computer Configuration, Policies, Windows Settings, Security Settings, Local Policies, Audit Policy</strong>.<br/><img alt="Enable Audit Policy" decoding="async" height="541" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2022/11/enable-audit-policy-native.jpg" width="682"/></li>
+<li>In the Group Policy Editor, navigate to <strong>Computer Configuration, Policies, Windows Settings, Security Settings, Local Policies, Audit Policy</strong>.<br/><img alt="Enable Audit Policy" decoding="async" height="541" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2022/11/enable-audit-policy-native.jpg" width="682"/></li>
 <li>In Audit Policy, select <strong>Audit logon events</strong> and enable <strong>Success and Failure auditing</strong>.</li>
 </ul>
 </li>
@@ -130,7 +130,7 @@
 <ol>
 <li><strong>Enable Logon/Logoff Auditing in Advanced Audit Policy</strong>
 <ul>
-<li>Go back to Computer Configuration. Navigate to <strong>Windows Settings, Security Settings, Advanced Audit Policy Configuration, Audit Policy, Logon/Logoff</strong><br/><img alt="Enable Logon Logoff Auditing" decoding="async" height="653" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2022/11/enable-logon-logoff-native.jpg" width="682"/></li>
+<li>Go back to Computer Configuration. Navigate to <strong>Windows Settings, Security Settings, Advanced Audit Policy Configuration, Audit Policy, Logon/Logoff</strong><br/><img alt="Enable Logon Logoff Auditing" decoding="async" height="653" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2022/11/enable-logon-logoff-native.jpg" width="682"/></li>
 <li>Next, enable Success and Failure auditing for <strong>Audit Logon, Audit Logoff,</strong> and <strong>Audit Special Logon</strong>.</li>
 <li>Open the Group Policy Management console and select the GPO that you have edited or created.<br/>Under Security Filtering, add the users whose logons need to be tracked. You can also choose to audit every domain user’s logon by selecting All users. To audit, a group of domain users, the specific group(s) can be added.</li>
 </ul>
@@ -180,13 +180,13 @@ auditpol /set /subcategory:"Special Logon" /success:enable /failure:enable</code
 </tr>
 </tbody>
 </table></div>
-<figure><img alt="Native Event Logs" decoding="async" height="579" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2022/11/event-logs-native.jpg" width="587"/></figure>
+<figure><img alt="Native Event Logs" decoding="async" height="579" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2022/11/event-logs-native.jpg" width="587"/></figure>
 </li>
 </ul>
 </li>
 <li><strong>Filter Logs by Event ID or Time Range</strong>
 <ul>
-<li>Click Filter Current Log on the right side to filter the logs based on event IDs or the time range for which the information is required.<br/><img alt="Filter Event Logs" decoding="async" height="551" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2022/11/filter-current-log-native.jpg" width="543"/></li>
+<li>Click Filter Current Log on the right side to filter the logs based on event IDs or the time range for which the information is required.<br/><img alt="Filter Event Logs" decoding="async" height="551" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2022/11/filter-current-log-native.jpg" width="543"/></li>
 <li>System admins have to go through the list of logon times and identify suspicious patterns if any. This is a tedious and error-prone process as there is a high chance that some logs may be overlooked.</li>
 </ul>
 </li>
@@ -228,14 +228,14 @@ auditpol /set /subcategory:"Special Logon" /success:enable /failure:enable</code
 <h2 id="monitor-user-activity-in-windows-computers-using-the-lep">Monitor User Activity in Windows Computers Using the Lepide Auditor</h2>
 <p><a href="active-directory-auditing.html">Lepide Auditor for Active Directory</a> overcomes the complexity of the native method by providing a straightforward way to identify suspicious insider activity using Active Directory by using Logon/Logoff Reporting and the Permissions Modification Report.</p>
 <p>Lepide Auditor for Active Directory includes several Logon/Logoff reports to track logon activity. Two of these reports are <strong>Failed User Logon</strong> and <strong>Successful User Logon/Logoff</strong> Reports.</p>
-<figure><img alt="Event Logs for Failed Logons" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2022/11/ad-failed-logons.webp" width="731"/></figure>
+<figure><img alt="Event Logs for Failed Logons" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2022/11/ad-failed-logons.webp" width="731"/></figure>
 <p><strong>How to run the Failed Logon Report:</strong></p>
 <ul>
 <li>Click the <strong>User &amp; Entity Behavior Analytics</strong> icon and select <strong>Active Directory Reports, Logon/Logoff Reports, Failed Logon</strong></li>
 <li>Select a <strong>Date Range</strong> and click <strong>Generate Report</strong></li>
 <li>The report is generated and can be sorted, filtered, grouped, saved, and exported.</li>
 </ul>
-<figure><img alt="Successful Logon Logoff" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/all-successfull-authentication.webp" width="731"/></figure>
+<figure><img alt="Successful Logon Logoff" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/all-successfull-authentication.webp" width="731"/></figure>
 <p><strong>How to run the Successful User Logon/Logoff Report:</strong></p>
 <ul>
 <li>Click the <strong>User &amp; Entity Behavior Analytics</strong> icon and select <strong>Active Directory Reports, Logon/Logoff Reports, Successful User Logon/Logoff </strong></li>

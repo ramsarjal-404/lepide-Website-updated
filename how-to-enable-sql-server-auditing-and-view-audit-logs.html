@@ -163,7 +163,7 @@
 <li>Connect to the database engine for which you want to enable C2 auditing. In the Connect to Server dialog box, make sure that Server Type is set to Database Engine and then click <strong>Connect</strong>.</li>
 <li>In the Object Explorer panel, right-click your SQL Server instance and select <strong>Properties</strong>.</li>
 <li>In the Server Properties window, click <strong>Security</strong> under Select a Page.</li>
-<figure><img alt="Enable SQL Server Auditing" decoding="async" height="555" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2023/06/server-properties-native.jpg" width="510"/></figure>
+<figure><img alt="Enable SQL Server Auditing" decoding="async" height="555" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2023/06/server-properties-native.jpg" width="510"/></figure>
 <li>On the Security page, you can configure login monitoring. By default, only failed logins are recorded but you can choose to audit <strong>Successful logins only</strong>, or <strong>Both failed and successful logins.</strong></li>
 <li>Check <strong>Enable C2 audit tracing</strong> under Options.</li>
 <li>If you want to enable C2 Common Criteria Compliance auditing, check the <strong>Enable Common Criteria compliance</strong> option.</li>
@@ -184,7 +184,7 @@
 <li>Right-click <strong>Audits</strong> and select <strong>New Audit</strong>. This will create a new SQL Server Audit object for server-level auditing.</li>
 <li>In the Create Audit window, give the audit settings a name in the <strong>Audit name</strong></li>
 <li>Specify what should happen if SQL Server auditing fails using the On Audit Log Failure. You can choose Continue or choose to shut down the server. If you select Fail operation, database operations that are not audited will continue to work.</li>
-<figure><img alt="Create a Server Audit Object" decoding="async" height="722" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2023/06/create-audit-native.jpg" width="554"/></figure>
+<figure><img alt="Create a Server Audit Object" decoding="async" height="722" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2023/06/create-audit-native.jpg" width="554"/></figure>
 <li>In the Audit destination dropdown menu, you can choose to write the SQL audit trail to a file or to audit events in the Windows Security log or Application event log. If you choose a file, you must specify a path for the file.</li>
 <li>Click <strong>OK</strong>.</li>
 <li>You will now find the new audit configuration in Object Explorer below Audits. Right-click the new audit configuration and select <strong>Enable Audit</strong> from the menu.</li>
@@ -198,7 +198,7 @@
 <ol>
 <li>Expand <strong>Databases</strong> in Object Explorer and expand the database on which you want to configure auditing.</li>
 <li>Expand the <strong>Security</strong> folder, right click <strong>Database Audit Specifications</strong> and select <strong>New Database Audit Specification</strong> from the menu.</li>
-<figure><img alt="Create a Server Audit Object" decoding="async" height="722" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2023/06/create-audit-native.jpg" width="554"/></figure>
+<figure><img alt="Create a Server Audit Object" decoding="async" height="722" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2023/06/create-audit-native.jpg" width="554"/></figure>
 <li>Under the Actions section of the dialog box, use the dropdown menus to configure one or more audit action types, selecting the statements you want to audit (for example DELETE or INSERT), the object class on which the action is performed, and so on.</li>
 <li>When finished, click <strong>OK</strong> and then enable the audit object by right-clicking it and selecting <strong>Enable Database Audit Specification</strong>.</li>
 </ol>
@@ -223,12 +223,12 @@
 </li>
 </ul>
 <p>SQL Server auditing will now be enabled</p>
-<figure><img alt="Enable SQL auditing in Lepide" decoding="async" height="364" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2023/06/start-audit-ldsp.jpg" width="564"/></figure>
+<figure><img alt="Enable SQL auditing in Lepide" decoding="async" height="364" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2023/06/start-audit-ldsp.jpg" width="564"/></figure>
 <p>With the Lepide Solution implemented into your organization, all aspects of SQL server can be audited with ease. All changes made to the configuration of SQL users, permissions, logins, triggers, databases, and other SQL elements are audited. The raw logs are aggregated into meaningful audit data, saved long-term in a SQL Server database, and displayed in predefined audit reports. You can customize these reports to create a long audit-trail to understand how a change was made and to track a specific critical change.</p>
 <h3>Lepide SQL Server Reports</h3>
 <p>Here are two examples of SQL Server Reports from the Lepide SQL Server Auditor. This first is the All Database Object Modification Report and the second is the All Server Object Modification Report.</p>
-<figure><img alt="All Database Object Changes Report" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/06/all-database-object-changes.webp" width="731"/></figure>
-<figure><img alt="All Server Object Changes Report" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/06/all-server-object-changes.webp" width="731"/></figure>
+<figure><img alt="All Database Object Changes Report" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/06/all-database-object-changes.webp" width="731"/></figure>
+<figure><img alt="All Server Object Changes Report" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/06/all-server-object-changes.webp" width="731"/></figure>
 <p>The information these reports show includes Who made a change, When it was made, the specific Operation carried out and Where from.</p>
 <p>The reports can be filtered, grouped, saved and exported.</p>
 <h2 id="key-takeaways">Key Takeaways</h2>

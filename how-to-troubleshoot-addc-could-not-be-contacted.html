@@ -102,15 +102,15 @@
 <p>The error can be displayed when you attempt to join a workstation or server to a domain. Here are the steps that lead up to the error:</p>
 <ul>
 <li>Right-click on the <strong>Start</strong> button and select <strong>System</strong>:<br/>
-<img alt="System" decoding="async" height="580" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/startmenu.jpg" width="270"/>
+<img alt="System" decoding="async" height="580" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/startmenu.jpg" width="270"/>
 </li>
 <li>On the next screen, choose <strong>System Info</strong> and then click <strong>Change settings</strong>:<br/>
-<img alt="System Info" decoding="async" height="582" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/system.jpg" width="630"/>
+<img alt="System Info" decoding="async" height="582" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/system.jpg" width="630"/>
 </li>
 <li>In the System Properties window, click the <strong>Change</strong> button</li>
 <li>Enter the name of the new computer and specify which domain you want to join it to, being sure to enter the FQDN (fully qualified domain name) of the domain. </li>
 <li>Click <strong>OK</strong>. This is when the error might be displayed:<br/>
-<img alt="Change settings" decoding="async" height="501" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/computer-name-domain-changes.jpg" width="1254"/>
+<img alt="Change settings" decoding="async" height="501" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/computer-name-domain-changes.jpg" width="1254"/>
 </li>
 </ul>
 <h2 id="initial-troubleshooting-steps">Initial Troubleshooting Steps</h2>
@@ -123,30 +123,30 @@
 <h3>Verify that the IP Settings are Correct</h3>
 <p>Make sure that the network interface of your computer has the right IP address. The IP address can be explicitly defined in the network adapter settings or can be obtained from a DHCP server. To get the computer’s current network settings, use the command:</p>
 <div class="dx-code"><pre><code>ipconfig /all</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="ipconfig" decoding="async" height="377" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/ipconfig-all.jpg" width="574"/></figure>
+<figure><img alt="ipconfig" decoding="async" height="377" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/ipconfig-all.jpg" width="574"/></figure>
 <h3>Make sure the DNS Client Service is Running</h3>
 <p>Next, check whether the DNS client service is up and running using the command:</p>
 <div class="dx-code"><pre><code>Get-Service dnscache</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="dnscache" decoding="async" height="88" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/get-service.jpg" width="354"/> </figure>
+<figure><img alt="dnscache" decoding="async" height="88" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/get-service.jpg" width="354"/> </figure>
 <h3>Check the Host File for Domain Entries</h3>
 <ul>
 <li>Make sure that there are no entries for your domain or domain controller names in the hosts file located at C:\Windows\System32\Drivers\etc\hosts on the PC. Open the file with Notepad or any other text editor. If there are any entries for your domain or DC names, delete them.</li>
 <li>To view the contents of the hosts file on the PC, use this command:
 <div class="dx-code"><pre><code>get-content C:\Windows\System32\Drivers\etc\hosts</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="get-content" decoding="async" height="325" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/get-content.jpg" width="529"/>
+<figure><img alt="get-content" decoding="async" height="325" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/get-content.jpg" width="529"/>
 </figure></li>
 </ul>
 <h3>Restart the DNS Cache Service</h3>
 <ul>
 <li>Open an elevated command prompt and clear the DNS cache using this command:
 <div class="dx-code"><pre><code>ipconfig /flushdns</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="ipconfig" decoding="async" height="82" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/ipconfig-flush-dns.jpg" width="375"/>
+<figure><img alt="ipconfig" decoding="async" height="82" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/ipconfig-flush-dns.jpg" width="375"/>
 </figure></li>
 <li>Then stop and restart the dnscache service using this command:
 <div class="dx-code"><pre><code>net stop dnscache &amp;&amp; net start dnscache</code></pre><button class="dx-copy" type="button">Copy</button></div>
 </li>
 <li>Alternatively, you can use the Service.msc console. Right-click on <strong>DNS Client</strong> to open its properties dialog:<br/>
-<img alt="properties dialog" decoding="async" height="463" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/dns-client-properties-1.jpg" width="630"/>
+<img alt="properties dialog" decoding="async" height="463" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/dns-client-properties-1.jpg" width="630"/>
 </li>
 <li>Click use the Stop and Start buttons to <strong>stop</strong> and <strong>restart</strong> the service</li>
 </ul>
@@ -154,11 +154,11 @@
 <ul>
 <li>To determine whether the domain controller is reachable from the client, first run the following commands from a command prompt:
 <div class="dx-code"><pre><code>ping your_domain_name.com</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="ping your domain name" decoding="async" height="180" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/ping.jpg" width="431"/>
+<figure><img alt="ping your domain name" decoding="async" height="180" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/ping.jpg" width="431"/>
 </figure></li>
 <li>Then run this command:
 <div class="dx-code"><pre><code>tracert your_domain_name.com</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="tracert your domain name" decoding="async" height="164" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/tracert.jpg" width="426"/>
+<figure><img alt="tracert your domain name" decoding="async" height="164" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/tracert.jpg" width="426"/>
 </figure></li>
 <li>You should also check the availability of the DC from another workstation on the same network. If your client cannot access the DC but other clients can, there could be a problem with your client’s cable or hardware, or with a device in the middle. To narrow down the problem, try a different network jack or go wireless.</li>
 </ul>
@@ -167,37 +167,37 @@
 <ul>
 <li>To display the IP address:
 <div class="dx-code"><pre><code>Get-NetIPConfiguration –All</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="Get-NetIPConfiguration" decoding="async" height="189" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/netipconfig.jpg" width="422"/>
+<figure><img alt="Get-NetIPConfiguration" decoding="async" height="189" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/netipconfig.jpg" width="422"/>
 </figure></li>
 <li>To ping the DC:
 <div class="dx-code"><pre><code>Test-NetConnection domainname</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="Test-NetConnection" decoding="async" height="139" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/test-netconnection.jpg" width="417"/>
+<figure><img alt="Test-NetConnection" decoding="async" height="139" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/test-netconnection.jpg" width="417"/>
 </figure></li>
 <li>To trace the routes to the DC:
 <div class="dx-code"><pre><code>Test-NetConnection –TraceRoute domainname</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="TraceRoute domainname" decoding="async" height="158" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/test-netconnection-traceroute.jpg" width="477"/>
+<figure><img alt="TraceRoute domainname" decoding="async" height="158" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/test-netconnection-traceroute.jpg" width="477"/>
 </figure></li>
 </ul>
 <h3>Add the DNS server to the TCP/IP settings of your Network Adapter</h3>
 <p>If the domain controller can be reached, try adding the IP address of your DNS server to your network adapter’s Advanced TCP/IP settings.</p>
 <ul>
 <li>Open Control Panel, click Network and Sharing Center, and then click Change adapter settings:<br/>
-<img alt="Control Panel" decoding="async" height="432" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/contron-panel.jpg" width="544"/>
+<img alt="Control Panel" decoding="async" height="432" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/contron-panel.jpg" width="544"/>
 </li>
 <li>Right-click on the network adapter and select <strong>Properties</strong>.<br/>
-<img alt="Properties" decoding="async" height="468" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/ethernet-properties.jpg" width="363"/>
+<img alt="Properties" decoding="async" height="468" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/ethernet-properties.jpg" width="363"/>
 </li>
 <li>Right-click on Internet Protocol Version 4 (TCP/IPv4) and choose Properties.<br/>
-<img alt="Protocol Version" decoding="async" height="455" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/internet-protocol-V4-properties.jpg" width="399"/>
+<img alt="Protocol Version" decoding="async" height="455" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/internet-protocol-V4-properties-u9aaa99.jpg" width="399"/>
 </li>
 <li>Click the <strong>Advanced</strong> button and go to the DNS tab.</li>
 <li>On the <strong>DNS</strong> tab, click the <strong>Add</strong> button, provide the IP address of your DNS server and click <strong>OK</strong>. (Note that the DNS server might be a DC, especially if it’s a small organization.)</li>
 <li>If multiple IP addresses are listed, use the arrow buttons to move your preferred one to the top of the list. Then click <strong>OK</strong>.<br/>
-<img alt="IP addresses" decoding="async" height="484" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/advanced-tcp-ip-settings.jpg" width="396"/>
+<img alt="IP addresses" decoding="async" height="484" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/advanced-tcp-ip-settings.jpg" width="396"/>
 </li>
 <li>Click <strong>OK</strong> again to save your changes.</li>
 <li>Restart the workstation or server so the changes will take effect, and try again to join the workstation or server to the Active Directory domain.<br/>
-<img alt="Active Directory domain" decoding="async" height="332" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/ad-users-and-computers.jpg" width="557"/>
+<img alt="Active Directory domain" decoding="async" height="332" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/ad-users-and-computers.jpg" width="557"/>
 </li>
 </ul>
 <h3>Check whether you’re using the Right DNS Servers</h3>
@@ -211,14 +211,14 @@
 <p>To check that your DNS server is one of these, use the PowerShell cmdlet shown below in a PowerShell session on a domain-joined PC.  </p>
 <p>Note: if you don’t have another domain client to use, you will need to contact your network staff</p>
 <div class="dx-code"><pre><code>Get-DnsClientServerAddress</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="Get-DnsClientServerAddress" decoding="async" height="153" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/get-dns-client-server-address.jpg" width="611"/></figure>
+<figure><img alt="Get-DnsClientServerAddress" decoding="async" height="153" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/get-dns-client-server-address.jpg" width="611"/></figure>
 <p>The DNS servers used by the computer running the cmdlet are listed in the ServerAddesses column.</p>
 <h4><strong>Option 1: Update the Computer’s DNS Client Settings</strong> </h4>
 <p>If you need to update the computer’s DNS client settings, you can use the following cmdlet:</p>
 <div class="dx-code"><pre><code>Set-DnsClientServerAddress</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>Alternatively, you can use the IPv4 Properties dialog box for the computer’s network card: </p>
 <p>Go <strong>to Control Panel, Network, Internet, Network Connections</strong>. Then right-click on the network card, select <strong>Properties</strong> and then <strong>Internet Protocol Version 4 (TCP/IPv4)</strong>, and then <strong>Properties</strong>. Review the settings:</p>
-<figure><img alt="Review the settings" decoding="async" height="455" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/internet-protocol-V4-properties-2.jpg" width="399"/></figure>
+<figure><img alt="Review the settings" decoding="async" height="455" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/internet-protocol-V4-properties-2-u4df2b1.jpg" width="399"/></figure>
 <p>If the network supports Dynamic Host Configuration Protocol (DHCP), ensure that both the Obtain an IP address automatically and Obtain DNS server address automatically boxes are checked.</p>
 <p>If your network does not use DHCP, change the values for Preferred DNS server and Alternative DNS server to the ones you found previously (when you ran the Set-DnsClientServerAddress cmdlet).</p>
 <h4><strong>Option 2: Connect to the Domain through Windows Settings</strong></h4>
@@ -239,14 +239,14 @@
 <div class="dx-code"><pre><code>test-netconnection 172.168.5.160 -port 53</code></pre><button class="dx-copy" type="button">Copy</button></div>
 </li>
 <li>Check the value of “TcpTestSucceeded”. A value of “True” as shown below indicates that the DNS service on the DC is operational.<br/>
-<img alt="image 1" decoding="async" height="160" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/test-netconnection-ipaddress.jpg" width="446"/>
+<img alt="image 1" decoding="async" height="160" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/test-netconnection-ipaddress.jpg" width="446"/>
 </li>
 </ul>
 <h3>Check whether your Computer can resolve the Domain Name of the DC</h3>
 <ul>
 <li>Next, check whether the workstation can accurately resolve the domain name to the DC’s IP address. Use the fully qualified domain name of the domain to which you are trying to join your workstation with the Resolve-DNSName cmdlet, as shown here:
 <div class="dx-code"><pre><code>Resolve-DNSName fabrikam.local</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="image 2" decoding="async" height="144" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/resolve-dns-name.jpg" width="630"/>
+<figure><img alt="image 2" decoding="async" height="144" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/resolve-dns-name.jpg" width="630"/>
 </figure></li>
 </ul>
 <p>This command should return one or more DNS server records.</p>
@@ -258,7 +258,7 @@
 <li>You can find a domain and connect to the DC from your computer.</li>
 <li>To get the domain and DC information, along with the IP address, use the following cmdlet:
 <div class="dx-code"><pre><code>nltest /dsgetdc:fabrikam.local</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="image 3" decoding="async" height="200" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/05/nltest.jpg" width="590"/>
+<figure><img alt="image 3" decoding="async" height="200" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/05/nltest.jpg" width="590"/>
 </figure></li>
 </ul>
 <p>If the command completes successfully, it will return information similar to the following:</p>

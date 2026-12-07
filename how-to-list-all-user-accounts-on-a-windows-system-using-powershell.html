@@ -106,10 +106,10 @@
 <p>The Get-LocalUser PowerShell cmdlet lists all the local users on a device. Remember that Active Directory domain controllers don’t have local user accounts.</p>
 <p><strong>Listing All Local User</strong>s</p>
 <div class="dx-code"><pre><code>Get-LocalUser</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<p><strong>Example output:<img alt="Output Get-LocalUser" decoding="async" height="186" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/image1.jpg" width="604"/></strong></p>
+<p><strong>Example output:<img alt="Output Get-LocalUser" decoding="async" height="186" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/image1.jpg" width="604"/></strong></p>
 <p>If you want to see all the parameters available, pipe the results to the Select cmdlet:</p>
 <div class="dx-code"><pre><code>Get-LocalUser | Select *</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<p><strong>Example output:<img alt="example output" decoding="async" height="281" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/image2.jpg" width="644"/></strong></p>
+<p><strong>Example output:<img alt="example output" decoding="async" height="281" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/image2.jpg" width="644"/></strong></p>
 <p><strong>Key Get-LocalUser </strong><strong>Parameters</strong></p>
 <ul>
 <li><strong>-Name</strong> – Returns information about a specific user account by username (e.g., Get-LocalUser -Name “Administrator”)</li>
@@ -117,13 +117,13 @@
 </ul>
 <p><strong>Filtering by SID</strong>s</p>
 <p>Running the cmdlet without any parameters returns all accounts but you can also add the -Name or -SID parameters to return information about a specific account. The command below returns the user account with security identifier (SID) S-1-5-2.</p>
-<figure><img alt="Get-LocalUser PowerShell cmdlet" decoding="async" height="654" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure1-7.png" width="708"/><figcaption>Figure 1</figcaption></figure>
+<figure><img alt="Get-LocalUser PowerShell cmdlet" decoding="async" height="654" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure1-7-u4e6b08.png" width="708"/><figcaption>Figure 1</figcaption></figure>
 <div class="dx-code"><pre><code>Get-LocalUser -SID S-1-5-2</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<p><strong>Example output:<img alt="SID output" decoding="async" height="122" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/image3.jpg" width="649"/></strong></p>
+<p><strong>Example output:<img alt="SID output" decoding="async" height="122" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/image3.jpg" width="649"/></strong></p>
 <h3>Retrieving Users from Remote Machines</h3>
 <p>Get-LocalUser is limited to listing accounts on the system where the command is run. But Get-WmiObject queries local users on remote systems using Windows Management Instrumentation (WMI).</p>
 <div class="dx-code"><pre><code>Get-WmiObject -ComputerName workstation1 -Class Win32_UserAccount -Filter "LocalAccount=True"</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<p><strong>Example output:<img alt="remote machine output" decoding="async" height="177" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/image4.jpg" width="648"/></strong></p>
+<p><strong>Example output:<img alt="remote machine output" decoding="async" height="177" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/image4.jpg" width="648"/></strong></p>
 <p>The output can be piped to Select to display just the information you need, and then piped to Out-GridView to display it in separate window with the ability to sort and filter the information.</p>
 <div class="dx-code"><pre><code>Get-WmiObject -ComputerName workstation1 -Class Win32_UserAccount -Filter "LocalAccount=True" | Select PSComputername, Name, Status, Disabled, AccountType, Lockout, PasswordRequired, PasswordChangeable | Out-GridView</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <h3>Using ADSI for Local User Enumeration</h3>
@@ -177,7 +177,7 @@ $Users</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>The native PowerShell method for listing all user accounts requires knowledge of PowerShell scripting and is a time-consuming process.</p>
 <p>An alternative is to use <a href="active-directory-auditing.html">Lepide Auditor for Active Directory</a>. The Lepide Solution provides an All Users Report which allows you to list all users quickly and easily without the need for any PowerShell scripting expertise.</p>
 <p>Here is an example of the report:</p>
-<figure><img alt="all users report" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/all-users-report.webp" width="731"/></figure>
+<figure><img alt="all users report" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/all-users-report.webp" width="731"/></figure>
 <p>The All Users Report is straightforward to run using the following steps:</p>
 <ul>
 <li>From the States and Behavior screen, expand <strong>Active Directory Reports</strong>, <strong>User Reports</strong> and then choose the <strong>All User</strong>s</li>

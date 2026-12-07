@@ -100,24 +100,24 @@
 <h2 id="steps-to-audit-shared-mailbox-access-using-eac">Steps to Audit Shared Mailbox Access using EAC</h2>
 <p>Please follow below steps</p>
 <h3>Step 1. Enabling Auditing for Shared Mailbox</h3>
-<figure><img alt="enable shared mailbox auditing" decoding="async" height="187" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure-1.png" width="988"/></figure>
+<figure><img alt="enable shared mailbox auditing" decoding="async" height="187" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure-1-u08dfbc.png" width="988"/></figure>
 <p>In order to enable shared mailbox auditing, run the following cmdlets in the Exchange Management Shell:</p>
 <div class="dx-code"><pre><code>Set-Mailbox –Identity “TestUser1” -AuditEnabled $true</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>In the above cmdlet, “TestUser1” is the mailbox id of the shared mailbox</p>
 <h3>Step 2. Checking the Audit Status of Mailbox</h3>
-<figure><img alt="Audit Status of Mailbox" decoding="async" height="186" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure-2.png" width="988"/></figure>
+<figure><img alt="Audit Status of Mailbox" decoding="async" height="186" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure-2-u7773dc.png" width="988"/></figure>
 <p>After you have enabled the auditing, you can confirm it by running the below cmdlets:</p>
 <div class="dx-code"><pre><code>Get-Mailbox TestUser1 |FL</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>As you can see in the above image, the “AuditEnabled” parameter is showing “True”.</p>
 <h3>Step 3. Generate a Non-Owner Mailbox Access Report</h3>
-<figure><img alt="Non-Owner Mailbox Access Report" decoding="async" height="462" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure-3.png" width="700"/></figure>
+<figure><img alt="Non-Owner Mailbox Access Report" decoding="async" height="462" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure-3-uf9bb62.png" width="700"/></figure>
 <p>Open the “Exchange admin center”, go to “compliance management”, click on “auditing” tab at the top, and click on “Run a non-owner mailbox access report”.</p>
 <h3>Step 4. Search for Audit Entries</h3>
-<figure><img alt="Search for Audit Entries" decoding="async" height="631" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure-4.png" width="720"/></figure>
+<figure><img alt="Search for Audit Entries" decoding="async" height="631" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure-4-u1638ba.png" width="720"/></figure>
 <p>When the search window opens up, enter the start date, and end date. Go to “Search for access by” section, select “All non-owners” from the drop down, and click on “Search”. After the search is over, a list showing audited mailboxes and the last accessed times will be displayed on the bottom-left section. If you click on a mailbox in the list, its audit details will be displayed in the bottom-right corner.</p>
 <h2 id="use-lepide-exchange-server-auditor-to-audit-shared-mailb">Use Lepide Exchange Server Auditor to Audit Shared Mailbox Access</h2>
 <p><a href="exchange-auditing.html">Lepide Exchange Server Auditor</a> is an automated solution that allows users to audit shared mailboxes in real time. Simply add the Exchange Server to the solution, and it will start auditing the chosen server. There are pre-defined audit reports available to for all manner of security, systems management and compliance questions you may want answered. The below report gives details of a shared mailbox accessed by a non-owner. As you can see the answers to the “who, what, when, and where” questions can be found in one record:</p>
-<figure><img alt="Mailbox Access" decoding="async" height="402" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure-5.png" width="614"/></figure>
+<figure><img alt="Mailbox Access" decoding="async" height="402" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure-5-u754814.png" width="614"/></figure>
 <h3>Conclusion</h3>
 <p>Shared mailboxes in Exchange can be accessed by many users who have the required permissions. To ensure that these shared inboxes are secure, it is imperative to regularly audit user activities. This can be done using the native Exchange tools, but the process can be time consuming and reactive. To ensure real-time auditing of Exchange Server shared mailboxes, you may wish to deploy a pro-active solution, like Lepide’s <a href="exchange-auditing.html">Exchange Server audit</a> solution. This solution automates auditing to help tighten security and enables organizations meet regulatory compliance challenges.</p>
         <aside class="dx-cta" aria-label="See Lepide in action">

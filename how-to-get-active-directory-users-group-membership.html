@@ -131,7 +131,7 @@ $UserName = “T.Simpson[SO1]“ | Get- groupcategory, groupscope | ADPrincipalG
 <li>Get the Group Memberships for the Domain Administrator</li>
 <p>To view the group membership of the built-in administrator of a domain, use the following cmdlet:<br/>
 <code>Get-ADPrincipalGroupMembership administrator</code><br/>
-<img alt="Get the Group Memberships for the Domain Administrator" decoding="async" height="507" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/02/Get-ADPrincipal-Administrator.jpg" width="550"/>
+<img alt="Get the Group Memberships for the Domain Administrator" decoding="async" height="507" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/02/Get-ADPrincipal-Administrator-ub5d7a2.jpg" width="550"/>
 </p>
 </ul>
 <p>By default, the built-in administrator is a member of commonly known security groups such as Administrators, Backup Operators, Schema Admins, Enterprise Admins and Domain Admins.</p>
@@ -143,21 +143,21 @@ $UserName = “T.Simpson[SO1]“ | Get- groupcategory, groupscope | ADPrincipalG
 <li>Filter Groups using Get-ADPrincipalGroupMembership</li>
 <p>To filter the groups that the user is a member of, run the following command:<br/>
 <code>Get-ADPrincipalGroupMembership -Identity Akash | Select Name | Sort Name</code><br/>
-<img alt="filter the groups that the user is a member of" decoding="async" height="172" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/02/Group-Membership-Names.jpg" width="665"/>
+<img alt="filter the groups that the user is a member of" decoding="async" height="172" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/02/Group-Membership-Names-ucaceca.jpg" width="665"/>
 </p>
 </ul>
 <h3>2.	Using the Whoami Cmdlet</h3>
 <p>An alternative option is for a logged-on user to use the following command to see their group memberships:<br/>
 <code>Whoami /groups</code><br/>
-<img alt="Using the Whoami Cmdlet" decoding="async" height="756" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/02/whoami.jpg" width="1410"/>
+<img alt="Using the Whoami Cmdlet" decoding="async" height="756" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/02/whoami.jpg" width="1410"/>
 </p>
 <h2 id="2-using-active-directory-users-and-computers-aduc">2. Using Active Directory Users and Computers (ADUC)</h2>
 <p>ADUC remains the most common way to investigate a user’s group memberships. Simply launch the console, open the user’s properties, and go to the MemberOf tab, as shown below:</p>
-<figure><img alt="ADUC Console" decoding="async" height="538" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/02/user-properties-aduc.jpg" width="411"/>
+<figure><img alt="ADUC Console" decoding="async" height="538" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/02/user-properties-aduc.jpg" width="411"/>
 </figure>
 <h2 id="how-lepide-helps">How Lepide Helps</h2>
 <p>An alternative, more straightforward, solution to this native method, which requires no knowledge of PowerShell, is to use the User’s Group Membership Report included as part of the <a href="active-directory-auditing.html">Lepide Active Directory Auditor</a>. This report lists all users alongside the groups to which they belong. This report can be exported to CSV, PDF or MHT format:</p>
-<figure><img alt="AD User's group membership" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/02/user-group-membership-web.jpg" width="632"/></figure>
+<figure><img alt="AD User's group membership" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/02/user-group-membership-web.jpg" width="632"/></figure>
 <p>Please follow below steps to run the report:</p>
 <ul>
 <li>Click the ‘User &amp; Entity Behavior Analytics’ icon and select <strong>Active Directory Reports</strong>, <strong>Active Directory State Reports</strong>, <strong>User’s Group Membership</strong></li>

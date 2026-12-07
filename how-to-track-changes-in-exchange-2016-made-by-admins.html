@@ -98,27 +98,27 @@
 <h3> Step 1 – Enable the Administrator Audit Logging.</h3>
 <p>Find the shortcut to Exchange Management Shell and open it. In the shell, type the below command in order to enable the admin audit logging feature:</p>
 <div class="dx-code"><pre><code>Set-AdminAuditLogConfig -AdminAuditLogEnabled:$true</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="Enable the Administrator Audit Logging" decoding="async" height="68" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Step1.png" width="624"/></figure>
+<figure><img alt="Enable the Administrator Audit Logging" decoding="async" height="68" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Step1-u5fb062.png" width="624"/></figure>
 <h3>Step 2 – Viewing the default setting of admin audit log.</h3>
 <p>In the Exchange Management Shell, type the following command to access the default settings of Admin audit log on the screen:</p>
 <div class="dx-code"><pre><code>Get-AdminAuditLogConfig</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>Make sure that before running this command, you have enabled the Admin Audit Log using the above procedure. If the cmdlet: “TestCmdletLoggingEnabled” is set to false, it means Test-* will not be stored in the logs.</p>
-<figure><img alt="Get-AdminAuditLogConfig command" decoding="async" height="192" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Step2.png" width="624"/></figure>
+<figure><img alt="Get-AdminAuditLogConfig command" decoding="async" height="192" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Step2-u778eb0.png" width="624"/></figure>
 <p>In case you desire to log Test-* cmdlets, then you should set the “TestCmdletLoggingEnabled” field to true as shown in the above screenshot. Note that the field: “AdminAuditLogCmdlets” is set to *, which means except Get-* and Search-* all cmdlets will be stored in the Admin Audit Log.</p>
 <p>Also, the field: AdminAuditLogParameters is also set to * and the field AdminAuditLogExcludedCmdlets is set to none. While the former states that all parameters of cmdlets will also be logged, the latter corresponds to the fact that one can add those cmdlets here which they don’t want to see in the logs.</p>
 <p>The field AdminAuditLogAgeLimit defines the time duration up to which the logs will be stored. By default, this value is set to 90 days.</p>
 <h3>Step 3 – Carrying out Search operation in the administrator logs.</h3>
 <p>To search something in Administrator Audit Log, type the following command:</p>
 <div class="dx-code"><pre><code>Search-AdminAuditLog</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="Search-AdminAuditLog command" decoding="async" height="128" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Step3.png" width="624"/></figure>
+<figure><img alt="Search-AdminAuditLog command" decoding="async" height="128" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Step3-u5d0dd0.png" width="624"/></figure>
 <h3>Step 4 – Displaying Administrator logs</h3>
 <p>Once the above commands are run, the screen will automatically display the administrator logs that will track every single change made by administrator in Exchange 2016.</p>
-<figure><img alt="Administrator logs" decoding="async" height="245" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Step4.png" width="623"/></figure>
+<figure><img alt="Administrator logs" decoding="async" height="245" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Step4-u061553.png" width="623"/></figure>
 <p>With the help of Administrator audit logging feature, users easily get notified about who is doing what modifications in their Exchange servers. However, for many users, it may be difficult to understand these PowerShell commands. If this is the case for you, it is recommended to deploy a third-party Exchange auditing solutions that can help track every change in the Exchange Server.</p>
 <p>One such solution, Lepide Exchange Server Auditor, tracks and audits changes made to the Exchange Server whilst also generating alert notifications and reports.</p>
 <h3>How Lepide Exchange Auditor Helps in Auditing Changes</h3>
 <p><a href="exchange-auditing.html">Lepide Auditor for Exchange </a> can easily detect changes made by administrators. Below is a screenshot that illustrates the changes made by administrators.</p>
-<figure><img alt="Changes made by admin" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/exchange-permissions.webp" width="612"/></figure>
+<figure><img alt="Changes made by admin" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/exchange-permissions.webp" width="612"/></figure>
 <p>There are numerous other pre-defined Exchange audit reports available in the software, which can be shared with other users through email or by saving on a shared location at scheduled intervals. You can also delegate which users can view these reports through a Web Console.</p>
 <p>Our <a href="exchange-auditing.html">Exchange auditing</a> solution also lets you configure alerts to be delivered via email, updates to the Radar and as push notifications to the Mobile App whenever any critical change is detected.</p>
         <aside class="dx-cta" aria-label="See Lepide in action">

@@ -101,14 +101,14 @@
 <p>Go to ‘Start’ menu and open the ‘Exchange Management Shell.’ In the Shell, type the below command to get the ‘Exchange Server.’ In the shell, type the following command to verify whether auditing is enabled on a mailbox.</p>
 <div class="dx-code"><pre><code>Get-Mailbox –Identity TestUser1 | Format-List *audit*</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>If Audit is enabled, you will get a true value. Under AuditAdmin and Audit Delegate, you will get all the functions the mailbox can perform.</p>
-<figure><img alt="Check Mailbox Auditing for TestUser1" decoding="async" height="343" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step1.jpg" width="997"/>
+<figure><img alt="Check Mailbox Auditing for TestUser1" decoding="async" height="343" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step1.jpg" width="997"/>
 <figcaption>Figure 1: Check Mailbox Auditing for TestUser1</figcaption>
 </figure>
 <h3>Step 2. Enable-Mailbox Audit Logging</h3>
 <p>To enable mailbox audit logging, type the below command in Exchange Management Shell:</p>
 <div class="dx-code"><pre><code>Set-Mailbox -Identity “TestUser1” -AuditEnabled $True</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>This command enables audit for TestUser1</p>
-<figure><img alt="EnableMailbox Audit Logging for TestUser1" decoding="async" height="115" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step2.jpg" width="997"/>
+<figure><img alt="EnableMailbox Audit Logging for TestUser1" decoding="async" height="115" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step2.jpg" width="997"/>
 <figcaption>Figure 2: EnableMailbox Audit Logging for TestUser1</figcaption>
 </figure>
 <h3>Step 3. Enable-Mailbox audit logging for users and operations</h3>
@@ -116,14 +116,14 @@
 <div class="dx-code"><pre><code>Set-Mailbox -Identity “TestUser1” -AuditAdminHardDelete, SoftDelete -AuditEnabled $True</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <div class="dx-code"><pre><code>Set-Mailbox -Identity “TestUser1” -AuditDelegateSendAsSendOnBehalf -AuditEnabled $True</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <div class="dx-code"><pre><code>Set-Mailbox -Identity” TestUser1” -AuditOwnerMoveToDeletedItems –AuditEnabled $True</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="EnableMailbox audit logging for TestUser1 by operations" decoding="async" height="130" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step3.jpg" width="993"/>
+<figure><img alt="EnableMailbox audit logging for TestUser1 by operations" decoding="async" height="130" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step3.jpg" width="993"/>
 <figcaption>Figure 3: EnableMailbox audit logging for TestUser1 by operations</figcaption>
 </figure>
 <h3>Step 4. Get-Mailbox audit log data for one or more mailboxes</h3>
 <p>To get the audit log data by email (for TestUser1 mailbox), run:</p>
 <div class="dx-code"><pre><code>New-MailboxAuditLogSearch –Mailboxes “TestUser1” –LogonTypes admin, Delegate –StartDate 07/12/2017 –EndDate 11/12/2017 –StatusMailRecipientsadministrator@www.domain.com –ShowDetails</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>Here, you will get information on logon details, start and end audit date, and recipients mail address on which you will receive mail.</p>
-<figure><img alt="Get audit log data for accesses made to TestUser1 by email" decoding="async" height="306" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step4.jpg" width="990"/>
+<figure><img alt="Get audit log data for accesses made to TestUser1 by email" decoding="async" height="306" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step4.jpg" width="990"/>
 <figcaption>Figure 4: Get audit log data for accesses made to TestUser1 by email</figcaption>
 </figure>
 <p>An Administrator can also view the audit log for mailbox access in the Exchange Administrative Center.</p>
@@ -132,7 +132,7 @@
 <h2 id="audit-mailbox-access-with-lepide-exchange-server-auditor">Audit Mailbox Access with Lepide Exchange Server Auditor
 <p>Auditing non-owner mailbox access is a vital aspect of ensuring your mailboxes remain safe and secure. In order to truly ensure that you know what is happening within your Exchange Server, it may be wise to deploy a proactive solution like <a href="exchange-auditing.html">Lepide Exchange Server Auditor</a> <strong>(part of Lepide Data Security Platform)</strong>.</p>
 <p>Following report shows all non-owner accesses made to a user mailbox.</p>
-<figure><img alt="Modifications in Exchange Server Report - screenshot" decoding="async" height="402" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/step5.jpg" width="614"/>
+<figure><img alt="Modifications in Exchange Server Report - screenshot" decoding="async" height="402" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/step5.jpg" width="614"/>
 <figcaption>Figure 5: All Modifications in Exchange Server Report</figcaption>
 </figure>
 <p>The above report gives details of who accessed a mailbox (user or a group), when and from where. You get all these details in one single record.</p>

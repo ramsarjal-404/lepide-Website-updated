@@ -101,7 +101,7 @@
 <h3>Step 1: Enable Administrator Audit Logging</h3>
 <p>Open the Exchange Management Shell. Check if “Administrator Audit Logging” is enabled by running the following command:</p>
 <div class="dx-code"><pre><code>Get-AdminAuditLogConfig | FL AdminAuditLogEnabled</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="Check whether Administrator audit logging is enabled" decoding="async" height="239" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure1-3.png" width="900"/>
+<figure><img alt="Check whether Administrator audit logging is enabled" decoding="async" height="239" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure1-3-u2f88c8.png" width="900"/>
 <figcaption>Figure 1 Check whether Administrator audit logging is enabled</figcaption>
 </figure>
 <p>As shown in the above image, in our lab, it is already enabled.</p>
@@ -116,13 +116,13 @@
 </ol>
 <p>In the result, you can find all the logs with this cmdlet. To get more information about the event, double-click on it.</p>
 <p>For example, the following “Event Properties” image taken in our lab shows a permission addition event. The cmdlet shows that “Administrator” has been given full access right over the “TestUser1’s” mailbox. To find out when the permission was granted, check the “Logged” field. To get other details, click on the “Details” tab.</p>
-<figure><img alt="mailbox permission change log in Event Viewer" decoding="async" height="436" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure2-3.png" width="632"/>
+<figure><img alt="mailbox permission change log in Event Viewer" decoding="async" height="436" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure2-3-uf42bbb.png" width="632"/>
 <figcaption>Figure 2: Viewing “mailbox permission change log” in Event Viewer</figcaption>
 </figure>
 <h2 id="using-lepide-exchange-server-auditor-to-track-permission">Using Lepide Exchange Server Auditor to Track Permission Changes</h2>
 <p>Now, we will show you how to track the same changes using <a href="exchange-auditing.html">Lepide Exchange Server Auditor</a> – hopefully demonstrating how much easier and more powerful this method is than native auditing.</p>
 <p>As shown in the following image, the same change has been captured by Lepide’s <a href="exchange-auditing.html">Exchange Server auditing</a> solution. All the relevant information (including who granted the permission, to whom it was granted, when and over which mailbox) is available in a single line record:</p>
-<figure><img alt="Mailbox permission change report" decoding="async" height="402" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Figure3-3.png" width="648"/>
+<figure><img alt="Mailbox permission change report" decoding="async" height="402" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Figure3-3-ub6b499.png" width="648"/>
 <figcaption>Figure 3: Mailbox permission change report</figcaption>
 </figure>
 <h3>Conclusion</h3>

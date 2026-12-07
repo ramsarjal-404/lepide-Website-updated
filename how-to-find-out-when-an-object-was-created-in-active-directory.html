@@ -101,48 +101,48 @@
 <ol start="1">
 <li>Group Policy Audit Settings – Configuration</li>
 </ol>
-<figure><img alt="command – gpmc.msc" decoding="async" height="219" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step1-1.png" width="421"/></figure>
+<figure><img alt="command – gpmc.msc" decoding="async" height="219" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step1-1.png" width="421"/></figure>
 <p>In the Run window, type the command – gpmc.msc to open the Group Policy Management Console.</p>
 <ol start="2">
 <li>Editing the Default Domain Policy of the Domain</li>
 </ol>
-<figure><img alt="Editing the Default Domain Policy" decoding="async" height="356" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step2-1.png" width="359"/></figure>
+<figure><img alt="Editing the Default Domain Policy" decoding="async" height="356" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step2-1.png" width="359"/></figure>
 <p>To edit the Group policy of a particular domain, simply select your domain, navigate to the “Default Domain Policy” and right click on it to select the “Edit” option.</p>
 <ol start="3">
 <li>Define the Settings for Audit Account Management Policy</li>
 </ol>
-<figure><img alt="Settings for Audit Account Management Policy" decoding="async" height="492" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step3-1.png" width="570"/></figure>
+<figure><img alt="Settings for Audit Account Management Policy" decoding="async" height="492" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step3-1.png" width="570"/></figure>
 <p>In the left panel, navigate to Computer Configuration → Windows Settings → Security Settings → Local Policies → Audit Policy and double-click ‘Audit account management’</p>
 <ol start="4">
 <li>Selecting the Security Policy Setting Tab</li>
 </ol>
-<figure><img alt="Security Policy Setting" decoding="async" height="497" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step4.png" width="421"/></figure>
+<figure><img alt="Security Policy Setting" decoding="async" height="497" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step4.png" width="421"/></figure>
 <p>Next, click the Security Policy Setting tab and select ‘Success’ under the “Audit these attempts” checkbox.</p>
 <ol start="5">
 <li>Configuration of ADSI</li>
 </ol>
-<figure><img alt="ADSI edit" decoding="async" height="261" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step5-1.png" width="274"/></figure>
+<figure><img alt="ADSI edit" decoding="async" height="261" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step5-1.png" width="274"/></figure>
 <p>Expand ADSI Edit and the default naming context. Next, right click on the particular domain name and select Properties.</p>
 <ol start="6">
 <li>Navigate to Auditing Entry Window for Your Domain</li>
 </ol>
-<figure><img alt="Auditing Entry Window" decoding="async" height="591" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step6-1.png" width="723"/></figure>
+<figure><img alt="Auditing Entry Window" decoding="async" height="591" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step6-1.png" width="723"/></figure>
 <p>In the DC properties window, navigate to the security tab and click Advanced. In the Advanced Security Settings, navigate to the Auditing tab and click Add. In the field – Enter the object name, write ‘Everyone’ and in the Auditing Entry, select “Create all child objects” and finally click OK.</p>
 <ol start="7">
 <li>Filtering the Security Event Log by Event ID 5137</li>
 </ol>
-<figure><img alt="filer current custom view" decoding="async" height="544" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step7-1.png" width="548"/></figure>
+<figure><img alt="filer current custom view" decoding="async" height="544" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step7-1.png" width="548"/></figure>
 <p>Open Event Viewer, expand Windows Logs and select Security. In the “Filter Security Event Log” window, select the duration, event level and fill up the other necessary details along with Event ID – 5137 to get details on when an object was created.</p>
 <ol start="8">
 <li>Generating Details of the Event</li>
 </ol>
-<figure><img alt="Generate Details" decoding="async" height="438" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step8-1.png" width="631"/></figure>
+<figure><img alt="Generate Details" decoding="async" height="438" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step8-1.png" width="631"/></figure>
 <p>To get more information on the event, Double-click on it to open the Event Properties Window.</p>
 <h2 id="how-lepide-active-directory-auditor-tracks-when-an-objec">How Lepide Active Directory Auditor Tracks When an Object is Created in Active Directory</h2>
 <p>IT administrators must regularly audit events in user accounts and keep a constant track on the activities of users in order to stay informed about what’s happening in their AD environment. However, native auditing techniques make this quite an arduous and technically difficult process. Therefore, we recommend deploying auditing solutions, like Lepide Active Directory Auditor, that can enhance security by automatically tracking every single object in Active Directory.</p>
 <p>Whenever a user creates an object, <a href="active-directory-auditing.html">Lepide Active Directory Auditor</a> solution provides all details about that particular object and sends through real-time alerts. These alerts are delivered as emails, as updates to LiveFeed widget and as push notifications to the Lepide Mobile App (for Android and Apple devices).</p>
 <p>Below is a screenshot that displays the Object Created Reports under the “Active Directory Modifications Report” tab of Lepide Active Directory Auditor.</p>
-<figure><img alt="AD Modifications Report" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/object-created.webp" width="731"/></figure>
+<figure><img alt="AD Modifications Report" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/object-created.webp" width="731"/></figure>
 <h3>Final Notes</h3>
 <p>Users can simply click on a particular row and see the details of that object in the “Details” panel located on the right side. It shows each and every minute information pertaining to the object such as Object Path, Object Class along with other details; such as who created the object, when and where from.</p>
         <aside class="dx-cta" aria-label="See Lepide in action">

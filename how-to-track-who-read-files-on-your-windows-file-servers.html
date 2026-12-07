@@ -136,7 +136,7 @@
 <li>Navigate to: Computer Configuration → Policies → Windows Settings → Security Settings → Advanced Audit Policy Configuration → Audit Policies → Object Access.</li>
 <li>Double-click <strong>Audit File System</strong> and select <strong>Configure the following audit events</strong>.</li>
 <li>Select <strong>Success</strong> to record successful file access operations. Optionally, select <strong>Failure</strong> to record unsuccessful access attempts. Click <strong>Apply</strong> and <strong>OK</strong>.<br/>
-<figure><img alt="Enable successful file access auditing in Windows Server Group Policy" decoding="async" height="592" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/enable-audit-file-system-policy-1-updated.webp" width="620"/></figure>
+<figure><img alt="Enable successful file access auditing in Windows Server Group Policy" decoding="async" height="592" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/enable-audit-file-system-policy-1-updated.webp" width="620"/></figure>
 </li>
 <li>To ensure advanced audit policy settings take precedence over legacy audit settings, navigate to:
 <p>Computer Configuration → Policies → Windows Settings → Security Settings → Local Policies → Security Options.</p>
@@ -162,7 +162,7 @@
 <li>Under <strong>Type</strong>, select <strong>Success</strong> to track successful file reads. Select <strong>Failure</strong> if you also want to track denied access attempts.</li>
 <li>If auditing a folder, set <strong>Applies to</strong> to <strong>This folder, subfolders and files</strong> to include files within the folder. For a specific file, the auditing entry applies to that file.</li>
 <li>Under <strong>Basic permissions</strong>, click <strong>Show advanced permissions</strong> and select <strong>Read data</strong> for file-read auditing. If auditing a folder, the corresponding permission may appear as <strong>List folder / read data</strong>.<br/>
-<figure><img alt="Configure Read data auditing permissions for files on Windows Server" decoding="async" height="1032" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/configure-file-read-auditing-2.webp" width="1524"/></figure>
+<figure><img alt="Configure Read data auditing permissions for files on Windows Server" decoding="async" height="1032" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/configure-file-read-auditing-2.webp" width="1524"/></figure>
 </li>
 <li>Click <strong>OK</strong> to save the auditing entry.</li>
 <li>In the Advanced Security Settings window, verify that the new auditing entry appears with the correct principal, access type, permissions, and scope.</li>
@@ -191,7 +191,7 @@
 <p><strong>Note:</strong> Event ID 4663 with ReadData indicates a file-read operation, but it does not necessarily mean that a person opened and viewed the document. Background applications, antivirus software, and automated processes can also generate file-read events.</p>
 <p>For example, the following screenshot shows Event ID 4663 recording a file-read operation. The <strong>Account Name</strong> field identifies the user (<code>jdoe</code>), while the <strong>Logged</strong> field shows when the event was recorded.</p>
 <p>The <strong>Object Name</strong> field displays the file path (<code>C:\Shared\Finance\Q4_Report.xlsx</code>), and the <strong>Accesses</strong> field shows <code>ReadData</code>, indicating that the file-read access right was used.</p>
-<figure><img alt="Event ID 4663 showing user account, file path and ReadData access" decoding="async" height="531" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/event-id-4663-file-read-details.webp" width="714"/></figure>
+<figure><img alt="Event ID 4663 showing user account, file path and ReadData access" decoding="async" height="531" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/event-id-4663-file-read-details.webp" width="714"/></figure>
 <h2 id="limitations-of-native-auditing">Limitations of Native Auditing</h2>
 <p>While Windows native auditing can track file-read activity, it has several limitations:</p>
 <ul>
@@ -212,7 +212,7 @@
 <li><strong>Identify Suspicious Activity:</strong> Use alerts and behavioral analytics to help identify unusual file access patterns and potential security risks.</li>
 </ul>
 <p>The following screenshot shows Lepide File Server Auditor’s Read Successful report, which provides details of successful file-read operations.</p>
-<figure><img alt="Successful reads" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/successful-reads-.webp" width="731"/></figure>
+<figure><img alt="Successful reads" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/successful-reads-.webp" width="731"/></figure>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
 <div class="dx-faq"><details><summary>1. What Event ID shows who read a file on Windows Server?</summary><div class="a"><p>Event ID 4663 records audited file access operations. To identify file reads, check the <strong>Accesses</strong> field for <code>ReadData</code>. The <strong>Account Name</strong> field identifies the user account associated with the activity, while <strong>Object Name</strong> shows the file path. Event ID 4656 provides additional information about requested access.</p></div></details><details><summary>2. How long does it take for audit policy changes to apply?</summary><div class="a"><p>Group Policy changes generally take effect after the target file server receives and processes the updated policy. You can run <code>gpupdate /force</code> to trigger a policy refresh and verify the effective configuration using <code>auditpol /get /subcategory:"File System"</code>. Domain replication delays may affect when updated GPO settings become available.</p></div></details><details><summary>3. Why are my audit events not appearing in Event Viewer?</summary><div class="a"><p>Common causes include the <strong>Audit File System</strong> policy not being enabled, missing file or folder auditing entries (SACLs), or Security log retention settings. Verify the effective policy using <code>auditpol /get /subcategory:"File System"</code> and ensure the relevant files or folders have auditing entries configured for the required access operations.</p></div></details><details><summary>4. Can I audit file access on multiple servers simultaneously?</summary><div class="a"><p>Yes. You can use Group Policy to enable <strong>Audit File System</strong> across multiple file servers by targeting the appropriate Organizational Units (OUs). However, you must also configure auditing entries on the relevant files or folders on each server. For centralized monitoring, Windows Event Forwarding or an auditing solution can collect events from multiple servers.</p></div></details></div>
         <aside class="dx-cta" aria-label="See Lepide in action">

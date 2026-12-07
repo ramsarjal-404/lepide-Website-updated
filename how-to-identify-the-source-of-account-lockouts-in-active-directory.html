@@ -157,23 +157,23 @@
 <p>On the identified domain controller, open Event Viewer and navigate to <strong>Windows Logs → Security</strong>.</p>
 <h3>Step 3: Search for Event ID 4740</h3>
 <p>In Event Viewer, select <strong>Filter Current Log</strong>, enter <strong>4740</strong> in the Event IDs field, and click <strong>OK</strong>.</p>
-<figure><img alt="Filter Event Viewer for AD account lockout Event ID 4740" decoding="async" height="1032" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/filter-ad-account-lockout-event-4740.webp" width="1524"/></figure>
+<figure><img alt="Filter Event Viewer for AD account lockout Event ID 4740" decoding="async" height="1032" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/filter-ad-account-lockout-event-4740.webp" width="1524"/></figure>
 <p>You can also specify a time range, such as the last hour, to narrow the results.</p>
 <h3>Step 4: Find Out the Locked Account Whose Information is Required</h3>
 <p>Use the <strong>Find</strong> option in Event Viewer to search for the account name associated with the lockout.</p>
 <h3>Step 5: Identify the Account Lockout Source</h3>
 <p>Open the relevant <strong>Event ID 4740</strong> and review the <strong>Account That Was Locked Out</strong> section to identify the affected user.</p>
-<figure><img alt="Event ID 4740 showing locked account and caller computer name" decoding="async" height="1081" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/ad-account-lockout-event-4740-details.webp" width="1455"/></figure>
+<figure><img alt="Event ID 4740 showing locked account and caller computer name" decoding="async" height="1081" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/ad-account-lockout-event-4740-details.webp" width="1455"/></figure>
 <p>The <strong>Caller Computer Name</strong> field identifies the computer reported in the lockout event. This may indicate the source of the failed authentication attempts, but further investigation may be required to identify the actual device, service, or application responsible.</p>
 <h2 id="how-to-find-out-the-cause-of-account-lockout">How to Find Out the Cause of Account Lockout?</h2>
 <p>To investigate the cause of an account lockout, examine related failed authentication events on the relevant domain controllers and, where necessary, the source computer.</p>
 <ol>
 <li>In Event Viewer, check for <strong>Event ID 4625</strong> (failed logon). Also review <strong>Event ID 4771</strong> (Kerberos pre-authentication failure) and <strong>Event ID 4776</strong> (NTLM credential validation) on the relevant domain controllers, depending on the authentication method. </li>
-<figure><img alt="Filter Event Viewer for authentication Events 4625, 4771, and 4776" decoding="async" height="1031" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/filter-ad-authentication-failure-events.webp" width="1525"/></figure>
+<figure><img alt="Filter Event Viewer for authentication Events 4625, 4771, and 4776" decoding="async" height="1031" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/filter-ad-authentication-failure-events.webp" width="1525"/></figure>
 <li>In the Actions pane, click <strong>Find</strong>, enter the locked-out account name, and click <strong>Find Next</strong> to locate related authentication events.</li>
 <li>Look for failed authentication events recorded immediately before and around the account lockout time. Open the relevant events to examine their details.</li>
 <li>Review the <strong>Logon Type, Failure Reason, Status, Sub Status, Workstation Name, and Source Network Address</strong> fields in Event ID 4625, where available. The <strong>Caller Process Name</strong> field may help identify the process involved on the computer that recorded the event. Correlate these details with Event IDs 4771 or 4776 and investigate the identified device, service, or application to determine the underlying cause. </li>
-<figure><img alt="Event ID 4625 showing failed logon details and source IP address" decoding="async" height="739" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/ad-failed-logon-event-4625-details.webp" width="600"/>
+<figure><img alt="Event ID 4625 showing failed logon details and source IP address" decoding="async" height="739" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/ad-failed-logon-event-4625-details.webp" width="600"/>
 </figure></ol>
 <h2 id="troubleshooting-tips">Troubleshooting Tips</h2>
 <ul>
@@ -183,7 +183,7 @@
 </ul>
 <h2 id="how-lepide-account-lockout-examiner-free-tool-helps">How Lepide Account Lockout Examiner (Free Tool) Helps</h2>
 <p><a href="freeware-account-lockout-examiner.html">Lepide Account Lockout Examiner Free Tool</a> generates Account Lockout Reports where complete information about the event is displayed in a single row. When you right-click on any event, the context menu will give you the following options; “Unlock”, “Reset Password” and “Investigate”.</p>
-<figure><img alt="Lepide Account Lockout Report" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2023/02/account-lockout.jpg" width="612"/></figure>
+<figure><img alt="Lepide Account Lockout Report" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2023/02/account-lockout.jpg" width="612"/></figure>
 <p>To run the Account Lockout Report:</p>
 <ul>
 <li>From the States &amp; Behavior screen, expand the Active Directory component and click on <strong>Account Lockout Report</strong></li>
@@ -192,13 +192,13 @@
 </ul>
 <h3>Unlock Account</h3>
 <p>Click on this option to unlock the chosen user account. Once done, it shows the following message.</p>
-<figure><img alt="message" decoding="async" height="156" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/LASStep2.png" width="273"/></figure>
+<figure><img alt="message" decoding="async" height="156" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/LASStep2-ud8588a.png" width="273"/></figure>
 <h3>Reset Password</h3>
 <p>If you want to reset the users’ password, click on the “Reset Password” option. Enter the new password and then confirm it. Select the “User must change password at the next logon” option to force the user to change the password on the next logon.</p>
-<figure><img alt="Reset Password" decoding="async" height="240" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/LASStep3.png" width="443"/></figure>
+<figure><img alt="Reset Password" decoding="async" height="240" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/LASStep3-u673fc1.png" width="443"/></figure>
 <h3>Investigate</h3>
 <p>In order to investigate how the user account was locked out click on the “Investigate” option in the context menu. After clicking on the “Investigate” button, “Lockout Investigator” window opens up. In this window, you can click on the “Generate Report” button to generate the report to view the reason behind the account lockout.</p>
-<figure><img alt="Investigate" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/LASStep4.png" width="531"/></figure>
+<figure><img alt="Investigate" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/LASStep4-u78c62e.png" width="531"/></figure>
 <h3>The Security Implications of Account Lockouts</h3>
 <p>Account lockouts are generally a harmless and completely common occurrence. Users forget their passwords frequently. A lot is often made of the operational effects of account lockouts, including downtime, disruption, and consumption of IT resources. However, account lockouts can be a symptom of something more sinister.</p>
 <p>Often, if there are a large number of account lockouts over a very small period of time it can be an indication of a brute force attack, where attackers might be using password-spreading techniques to gain access to resources.</p>

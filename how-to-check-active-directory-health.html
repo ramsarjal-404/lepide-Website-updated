@@ -110,7 +110,7 @@
 <h3>1. Ensure that the domain controllers are in sync and that replication is ongoing</h3>
 <p>The command Repadmin /replsummary summarizes the replication status of all the domain controllers in all domains in the forest. You will also get to know the last time a Domain Controller was replicated, and why it stopped replicating.</p>
 <p>Here is an example output using the repadmin /replsummary command:</p>
-<figure><img alt="repadmin / replsummary command" decoding="async" height="365" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2023/05/repadmin.jpg" width="539"/></figure>
+<figure><img alt="repadmin / replsummary command" decoding="async" height="365" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2023/05/repadmin.jpg" width="539"/></figure>
 <h3>2. Make sure that all the dependency services are running properly</h3>
 <p>Four system components that are essential for the efficient running of Active Directory Domain Services are:</p>
 <ol>
@@ -120,17 +120,17 @@
 <li>Kerberos Key Distribution Center</li>
 </ol>
 <p>These are shown in the screenshot below:</p>
-<figure><img alt="AD Domain Services" decoding="async" height="568" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2023/05/AD-Domain-Services.jpg" width="711"/></figure>
+<figure><img alt="AD Domain Services" decoding="async" height="568" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2023/05/AD-Domain-Services-ua63f14.jpg" width="711"/></figure>
 <p>Make sure that these components are running properly by executing the following command:</p>
 <div class="dx-code"><pre><code>$Services='DNS','DFS Replication','Intersite Messaging','Kerberos Key Distribution Center','NetLogon',’Active Directory Domain Services’</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <div class="dx-code"><pre><code>ForEach ($Service in $Services) {Get-Service $Service | Select-Object Name, Status}</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>An example output after executing this command is shown below. Please note that here we’re also checking the health of the NetLogon service, and Active Directory Domain Services (NTDS) as a whole. The example status here shows that all services are running.</p>
-<figure><img alt="Services (NTDS)" decoding="async" height="372" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2023/05/Services.jpg" width="584"/></figure>
+<figure><img alt="Services (NTDS)" decoding="async" height="372" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2023/05/Services-ubabfdb.jpg" width="584"/></figure>
 <h3>3. Use the Domain Controller Diagnostic tool (DCDiag) to check various aspects of a domain controller.</h3>
 <p>The DCDiag tool can be used by IT administrators to test several aspects of a domain controller including DNS. One of the most common reasons for the non-performance of Active Directory is DNS. DNS failure can in turn lead to replication failure. Executing DCDiag for DNS will enable IT administrators to check the health of DNS forwarders, DNS delegation, and DNS record registration.</p>
 <p>The command to run this:</p>
 <p>DCDiag /Test:DNS /e /v</p>
-<figure><img alt="remote desktop connection window" decoding="async" height="964" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2023/05/DCDiag.jpg" width="769"/></figure>
+<figure><img alt="remote desktop connection window" decoding="async" height="964" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2023/05/DCDiag-u274d9b.jpg" width="769"/></figure>
 <p>In this sample output, there are no unsecure binds</p>
 <h3>4. Detect unsecured LDAP binds.</h3>
 <p>The first step towards reducing the vulnerability of unsecured LDAP binds is to identify whether you are affected, which you can do by looking through Event ID 2887. Event 2887 is logged by default in the Domain Controller once every 24 hours, and it shows the number of unsigned and cleartext binds to the Domain Controller. Any number greater than zero indicates your Domain Controller is allowing unsecured LDAP binds.</p>
@@ -141,7 +141,7 @@
                     ID = 2889
                 }</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>Example output:</p>
-<figure><img alt="Get Windows events" decoding="async" height="928" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2023/05/Get-Winevent.jpg" width="701"/></figure>
+<figure><img alt="Get Windows events" decoding="async" height="928" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2023/05/Get-Winevent-u41a269.jpg" width="701"/></figure>
 <h2 id="checking-the-health-of-active-directory-with-the-lepide-">Checking the Health of Active Directory with the Lepide Data Security Platform</h2>
 <p>An alternative, more straightforward method of checking Active Directory health is to use the Health Monitoring dashboard within the <a href="lepide-platform.html">Lepide Data Security Platform</a>.</p>
 <p>The <a href="health-monitoring.html">Active Directory Health Check</a> is an integrated feature of the Lepide Solution. It provides a simple and powerful means of keeping track of important elements of your Active Directory to ensure the continuity and health of the AD environment. It provides continuous monitoring and real-time alerts for NT Directory services, DNS Servers, Disk space, CPU, and memory along with service and replication activity.</p>
@@ -162,7 +162,7 @@
 <li><strong>DNS Performance Counters</strong> – Monitors DNS query performance</li>
 </ol>
 <p>The example below shows four out of the twelve elements of the Health Monitoring dashboard:</p>
-<figure><img alt="Health Monitoring Dashboard" decoding="async" height="662" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2023/05/Health-Monitoring-LDSP.jpg" width="884"/></figure>
+<figure><img alt="Health Monitoring Dashboard" decoding="async" height="662" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2023/05/Health-Monitoring-LDSP-u245831.jpg" width="884"/></figure>
 <h2 id="native-methods-vs-lepide-platform-comparison">Native Methods vs. Lepide Platform Comparison</h2>
 <div class="dx-tw"><table>
 <tbody>

@@ -101,7 +101,7 @@
 <p>Run the following command in the Exchange Management shell to see if all the services are running:</p>
 <div class="dx-code"><pre><code>Test-Servicehealth</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>The result will look as the screenshot given below:</p>
-<figure><img alt="Checking Status of Exchange Services at Management Shell" decoding="async" height="547" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Step1.jpg" width="988"/>
+<figure><img alt="Checking Status of Exchange Services at Management Shell" decoding="async" height="547" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Step1-u510a25.jpg" width="988"/>
 <figcaption>Figure : Checking Status of Exchange Services at Management Shell</figcaption>
 </figure>
 <p>You will have to extract the required details from this window to conclude the status of various services. Not exactly a user friendly way to do it, but it gets the job done.</p>
@@ -117,14 +117,14 @@
 </ul>
 <p>With hundreds of counters to choose from, admins must have an understanding of what each counter analyzes and measures. Moreover, deriving valid information from this graph is quite complicated as so much data is displayed at the same time with extraneous visual information.</p>
 <p>Following is a screenshot of the data generated using this tool:</p>
-<figure><img alt="Performance Monitor" decoding="async" height="714" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Step2.jpg" width="714"/>
+<figure><img alt="Performance Monitor" decoding="async" height="714" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Step2-u5aa2a4.jpg" width="714"/>
 <figcaption>Figure : Performance Monitor</figcaption>
 </figure>
 <h3>Step 3. Track the Message Queue</h3>
 <p>Run the following PowerShell cmdlet in the Exchange Management Shell on your Exchange 2016/2013/2010 to get:</p>
 <div class="dx-code"><pre><code>Get-Queue -Identity Submission | Select Identity,Status,MessageCount</code></pre><button class="dx-copy" type="button">Copy</button></div>
 <p>In the screenshot that follows, the submission queue shows 14 messages waiting to be processed</p>
-<figure><img alt="Message queue status displayed in Exchange Management Shell" decoding="async" height="188" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Step3.jpg" width="984"/>
+<figure><img alt="Message queue status displayed in Exchange Management Shell" decoding="async" height="188" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Step3-ufa42d4.jpg" width="984"/>
 <figcaption>Figure : Message queue status displayed in Exchange Management Shell</figcaption>
 </figure>
 <p>You can also use the Queue Viewer which is a part of the Exchange Toolbox to derive details on queues and messages in queues. Take a look at the steps to be followed to use Queue Viewer:</p>
@@ -132,7 +132,7 @@
 <li>Go to “Start” ➔ “All Programs” ➔ “Exchange Server 2013” ➔ “Exchange Toolbox”.</li>
 <li>To open the tool, double-click “Queue Viewer” In the “Mail flow tools” section.</li>
 <li>Select “Messages” tab to view those messages that are queued for delivery. You get details like from address, status values of the messages, size, Queue ID and much more.
-<figure><img alt="Queue Viewer to view status of message queues" decoding="async" height="514" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Step4.jpg" width="703"/>
+<figure><img alt="Queue Viewer to view status of message queues" decoding="async" height="514" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Step4-u039e2c.jpg" width="703"/>
 <figcaption>Figure : Queue Viewer to view status of message queues</figcaption>
 </figure>
 </li>
@@ -143,7 +143,7 @@
 <h2 id="monitor-exchange-server-health-with-lepide-server-health">Monitor Exchange Server Health with Lepide Server Health Check</h2>
 <p><a href="health-monitoring.html">Exchange Server Health Check</a> is an integrated feature of <a href="lepide-platform.html">Lepide Data Security Platform</a> designed to help you spot the incongruities in the performance of the server components at a glance. The visually appealing graphical reports offered by our cutting-edge auditing solution simplifies the entire process of performance monitoring.</p>
 <p>The solution sends alerts based on these health monitoring reports to keep you informed about the server availability, status of critical services and resource usage, as seen below:</p>
-<figure><img alt="Health monitoring of Exchange Server - screenshot" decoding="async" height="524" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2019/01/Step5.jpg" width="729"/>
+<figure><img alt="Health monitoring of Exchange Server - screenshot" decoding="async" height="524" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2019/01/Step5-u916dc2.jpg" width="729"/>
 <figcaption>Figure : Health monitoring of Exchange Server</figcaption>
 </figure>
 <p><a href="exchange-auditing.html">Lepide Exchange Server Auditor</a> help you gain unmatched levels of granular auditing details of configuration changes made to mailbox databases, Exchange policies, storage groups, permissions and much more.</p>

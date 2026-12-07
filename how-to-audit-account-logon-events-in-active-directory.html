@@ -104,20 +104,20 @@
 <li>
 <ol>
 <li>Open the Group Policy Management Console or run the command gpmc.msc<br/>
-<img alt="run GPMC" decoding="async" height="207" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/08/run-gpmc.jpg" width="399"/></li>
+<img alt="run GPMC" decoding="async" height="207" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/08/run-gpmc.jpg" width="399"/></li>
 </ol>
 </li>
 </ol>
 <p>To audit all the accounts in the domain, right click on the <strong>domain name</strong> and click on <strong>Create a GPO in this domain, and Link it here</strong></p>
-<figure><img alt="create a GPO" decoding="async" height="530" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/08/create-a-gpo-in-this-domain.jpg" width="604"/></figure>
+<figure><img alt="create a GPO" decoding="async" height="530" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/08/create-a-gpo-in-this-domain.jpg" width="604"/></figure>
 <ol>
 <li>To audit accounts in a specific Organizational Unit (OU), right click on that <strong>Organizational Unit</strong> and click on <strong>Create a GPO in this domain, and Link it here</strong></li>
 <li>Name the <strong>Group Policy Object (GPO)</strong></li>
 <li>Right click on the newly created GPO and choose <strong>Edit</strong></li>
 <li>In the Group Policy Management Editor, on the left pane, navigate to <strong>Computer Configuration</strong>, <strong>Policies</strong>, <strong>Windows Settings</strong>, <strong>Security Settings</strong>, <strong>Local Policies</strong>, <strong>Audit Policy</strong><br/>
-<img alt="navigate to Audit Policy" decoding="async" height="530" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/08/group-policy-editor-2.jpg" width="634"/></li>
+<img alt="navigate to Audit Policy" decoding="async" height="530" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/08/group-policy-editor-2.jpg" width="634"/></li>
 <li>In the right pane, you will see a list of policies for Audit Policy. Double-click <strong>Audit account logon events</strong> and check the boxes labeled <strong>Define these policy settings, Success</strong>, and <strong>Failure</strong><br/>
-<img alt="Define policy settings" decoding="async" height="507" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/08/audit-object-access-properties.jpg" width="417"/></li>
+<img alt="Define policy settings" decoding="async" height="507" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/08/audit-object-access-properties.jpg" width="417"/></li>
 <li>Click on <strong>Apply</strong> and then on <strong>OK</strong></li>
 <li>Go back to the <strong>Group Policy Management Console</strong>, and on the left pane, right click on the OU or domain in which the GPO was linked and click on <strong>Group Policy Update</strong>. This step makes sure the new Group Policy settings are applied instantly instead of waiting for the next scheduled refresh</li>
 <li>Once this policy is enabled, events are logged on to the Domain Controller (DC) security log whenever a logon is validated by the Domain Controller</li>
@@ -129,10 +129,10 @@
 <ul>
 <li>Open <strong>Event Viewer</strong></li>
 <li>On the left pane of the Event Viewer, navigate to Windows log, Security<br/>
-<img alt="Navigate to security" decoding="async" height="310" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/08/event-viewer-2.jpg" width="264"/></li>
+<img alt="Navigate to security" decoding="async" height="310" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/08/event-viewer-2.jpg" width="264"/></li>
 <li>Here, you will find a list of all the security events that are logged</li>
 <li>On the right pane, under security, click on <strong>Filter current log</strong><br/>
-<img alt="Filter current log" decoding="async" height="551" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/08/filter-current-log-1.jpg" width="543"/></li>
+<img alt="Filter current log" decoding="async" height="551" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/08/filter-current-log-1.jpg" width="543"/></li>
 <li>In the pop-up window, enter the required Event ID</li>
 </ul>
 </li>
@@ -166,12 +166,12 @@
 <li>By default, only successful logon attempts are audited. Failed attempts can be audited by enabling it in Advanced Audit Policy Configuration as described above</li>
 <li>Click on <strong>OK</strong></li>
 <li>Double-click on the Event ID to view its properties<br/>
-<img alt="Event ID 4678" decoding="async" height="777" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2024/08/event-id-4768.jpg" width="632"/></li>
+<img alt="Event ID 4678" decoding="async" height="777" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2024/08/event-id-4768.jpg" width="632"/></li>
 </ul>
 <h2 id="how-lepide-can-help">How Lepide can Help</h2>
 <p>As you can see, getting an overview of all logon events on your network is a tedious task using native auditing. An administrator would have to search for the Event ID and view each event’s properties which is highly impractical.</p>
 <p>A more straightforward solution to using the Event Viewer to track logon events is to use the <a href="active-directory-auditing.html">Lepide Auditor for Active Directory</a>. The Lepide Solution includes many pre-defined reports to monitor Active Directory activity and one example of these is the Successful Authentication Report which is shown below:</p>
-<figure><img alt="Lepide Logon/Logoff Report" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/all-successfull-authentication.webp" width="731"/></figure>
+<figure><img alt="Lepide Logon/Logoff Report" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/all-successfull-authentication.webp" width="731"/></figure>
 <p>To run this Report:</p>
 <ul>
 <li>Select Lepide Auditor, Reports. From this screen, expand Active Directory and select Successful Authentication Report</li>

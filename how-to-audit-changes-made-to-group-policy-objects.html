@@ -157,7 +157,7 @@
 <li>Launch <strong>ADSIEdit.msc</strong>.</li>
 <li>In the left pane, right-click <strong>ADSI Edit</strong> and select <strong>Connect to</strong>.</li>
 <li>Connect to the <strong>Default naming context</strong>.<br/>
-<figure><img alt="Connection Settings" decoding="async" height="528" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step1-5.png" width="721"/><figcaption>Figure: Connection Settings</figcaption></figure>
+<figure><img alt="Connection Settings" decoding="async" height="528" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step1-5.png" width="721"/><figcaption>Figure: Connection Settings</figcaption></figure>
 </li>
 <li>Click<strong> OK</strong>.</li>
 <li>Expand the Default Naming Context and navigate to: <strong>DC=&lt;domain&gt;</strong>,<strong>DC=&lt;com&gt;</strong> → <strong>CN=System</strong> → <strong>CN=Policies</strong><br/>
@@ -165,7 +165,7 @@ The exact distinguished name depends on your Active Directory domain.</li>
 <li>Right-click <strong>CN=Policies</strong> and select <strong>Properties</strong>.</li>
 <li>Open the <strong>Security</strong> tab and click <strong>Advanced</strong>.</li>
 <li>Navigate to the <strong>Auditing</strong> tab.<br/>
-<figure><img alt="Navigate to auditing tab" decoding="async" height="469" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step2-6.png" width="626"/><figcaption>Figure: Navigate to auditing tab</figcaption></figure>
+<figure><img alt="Navigate to auditing tab" decoding="async" height="469" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step2-6.png" width="626"/><figcaption>Figure: Navigate to auditing tab</figcaption></figure>
 </li>
 <li>Click <strong>Add</strong> to create an auditing entry.</li>
 <li>Select the security principal whose changes should be audited.<br/>
@@ -253,7 +253,7 @@ The exact distinguished name depends on your Active Directory domain.</li>
 <p>These event IDs are not exclusive to Group Policy. They can be generated for other audited Active Directory objects as well.<br/>
 When reviewing an event, inspect the <strong>Object DN</strong>, object GUID, attributes, account information, and other available fields to determine whether the affected object belongs to a GPO under the CN=Policies,CN=System,… hierarchy.</p>
 <p>For example, Event ID 5136 indicates that an Active Directory object was modified. Depending on the change, related 5136 events can contain information about the previous and new attribute values. The following image for the event ID 5136 shows the GPO modification event with all the necessary information.</p>
-<p><img alt="event properties" decoding="async" height="698" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/event-5136.jpg" width="666"/>
+<p><img alt="event properties" decoding="async" height="698" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/event-5136.jpg" width="666"/>
 <p>When the event identifies a GPO using its GUID, correlate that GUID with the GPO’s display name using Group Policy Management, PowerShell, or the corresponding Active Directory object.</p>
 <h3>Review SYSVOL/GPT Changes</h3>
 <p>Changes to the Group Policy Template stored in SYSVOL are audited through File System/Object Access auditing, rather than the Directory Service Changes events listed above.</p>
@@ -283,7 +283,7 @@ When reviewing an event, inspect the <strong>Object DN</strong>, object GUID, at
 <h2 id="how-lepide-change-reporter-free-tool-helps">How Lepide Change Reporter (Free Tool) Helps</h2>
 <p>Native Windows auditing can provide detailed information about GPO-related activity, but administrators may need to configure multiple audit policies and SACLs and then correlate events from Active Directory and SYSVOL to understand what changed.</p>
 <p><a href="freeware-lepide-change-reporter.html">Lepide Change Reporter</a> simplifies this process by providing consolidated reporting on Active Directory and Group Policy changes. It can help administrators identify which Group Policy was changed, when and where the change occurred, and which account performed it.</p>
-<figure><img alt="lepide Group Policy Auditing - screenshot" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/gp-object-changes.webp" width="731"/></figure>
+<figure><img alt="lepide Group Policy Auditing - screenshot" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/gp-object-changes.webp" width="731"/></figure>
 <p>It can also present before and after values for supported changes in a more accessible format, reducing the manual effort required to investigate and correlate native Windows Security events.</p>
         <aside class="dx-cta" aria-label="See Lepide in action">
           <h2>See how Lepide can help.</h2>

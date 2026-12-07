@@ -129,15 +129,15 @@
 <li>In this window, you have to set “Audit User Account Management” policy. To do that, navigate to “Computer Configuration” ➔ “Windows Settings” ➔ “Security Settings” ➔ “Advanced Audit Policy Configuration” ➔ “Audit Policies”.</li>
 <li>Select “Account Management” policy to list all of its sub-policies. Double-click “Audit User Account Management”’ policy to open its “Properties” window<br/>
 <strong>Note:</strong> Instead of configuring “Local Policy, it is recommended to configure above policy in “Advanced Audit Policy Configuration”. This is because you have to enable all account management policies in “Local Policy” that will generate huge amount of event logs. To minimize the noise, “Advanced Audit Policy Configuration” should be preferred.
-<figure><img alt="Audit User Account Management" decoding="async" height="501" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure1-6.png" width="657"/><figcaption>Figure 1: The “Audit User Account Management” policy</figcaption></figure>
+<figure><img alt="Audit User Account Management" decoding="async" height="501" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure1-6-u349831.png" width="657"/><figcaption>Figure 1: The “Audit User Account Management” policy</figcaption></figure>
 </li>
 <li>In policy properties, click to select “Define these policy settings” checkbox. Then, select the “Success” and the “Failure” attempts check boxes. You can choose any one or both the options as per your need. In our case, we have selected both of the options as we want to audit both the successful and the failed attempts.<br/>
-<figure><img alt="Audit User Account Management Properties" decoding="async" height="312" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure2-3.png" width="450"/><figcaption>Figure 2: Properties of “Audit User Account Management” policy</figcaption></figure>
+<figure><img alt="Audit User Account Management Properties" decoding="async" height="312" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure2-3-u492c12.png" width="450"/><figcaption>Figure 2: Properties of “Audit User Account Management” policy</figcaption></figure>
 </li>
 <li>Click “Apply”, and “OK” to close the properties window.</li>
 <li>It is recommended to update the Group Policy instantly so that new changes can be applied on the entire domain. Run the following command in the “Command Prompt”:<strong>Gpupdate /force</strong><br/>
 In the following image, you can see the “Gpupdate” command run.
-<figure><img alt="Gpupdate command run" decoding="async" height="342" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure3-5.png" width="677"/><figcaption>Figure 3: Updating the Group Policy</figcaption></figure>
+<figure><img alt="Gpupdate command run" decoding="async" height="342" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure3-5-uad2fef.png" width="677"/><figcaption>Figure 3: Updating the Group Policy</figcaption></figure>
 </li>
 </ol>
 <h3>Step 2: Search Relevant Event IDs to Track User Account Changes</h3>
@@ -180,9 +180,9 @@ In the following image, you can see the “Gpupdate” command run.
 </tbody>
 </table></div>
 <p>In our lab environment, we have enabled a disabled user account. The following image shows the event’s properties window’s screenshot (event Id 4722). The user’s name who enabled the account is shown under “Subject ➔ Account Name” field, and the account-enable time is displayed under “Logged” field.</p>
-<figure><img alt="A user who enabled the account - Subject" decoding="async" height="445" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure4-1.png" width="640"/><figcaption>Figure 4: A user who enabled the account (Subject)</figcaption></figure>
+<figure><img alt="A user who enabled the account - Subject" decoding="async" height="445" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure4-1-u16de31.png" width="640"/><figcaption>Figure 4: A user who enabled the account (Subject)</figcaption></figure>
 <p>To see the user’s name whose account was enabled, you will have to scroll down the event’s property window’s side bar. In the following image, you can see the user’s name under “Target Account ➔ Account Name” field.</p>
-<figure><img alt="event properties" decoding="async" height="445" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure5-1.png" width="640"/><figcaption>Figure 5: The user’s name whose account was enabled (Target)</figcaption></figure>
+<figure><img alt="event properties" decoding="async" height="445" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure5-1-u09f330.png" width="640"/><figcaption>Figure 5: The user’s name whose account was enabled (Target)</figcaption></figure>
 <h3>Quick Reference: Native Auditing Steps</h3>
 <ul>
 <li>Open Group Policy Management Console on the Domain Controller</li>
@@ -197,10 +197,10 @@ In the following image, you can see the “Gpupdate” command run.
 <p>Often cited as being both quicker and easier than native auditing methods, <a href="active-directory-auditing.html">Lepide Active Directory Auditor</a> enables you to track user account changes in your Active Directory in a much better way.</p>
 <p>Lepide presents critical information about user account changes in Active Directory, including when a user account was created, deleted, locked out, disabled, deleted, changed, or when the name of an account was changed. All of this information is presented in easy-to-read, filterable, searchable and sortable reports.</p>
 <p>The following example shows the “User Status Modifications” report. All audit information about a when the status of a user account has changed is shown in a single line record:</p>
-<figure><img alt="User Enabled and Disabled report" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/user-status-changes-report.webp" width="731"/><figcaption>Figure 6: “User Enabled and Disabled” report</figcaption></figure>
+<figure><img alt="User Enabled and Disabled report" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/user-status-changes-report.webp" width="731"/><figcaption>Figure 6: “User Enabled and Disabled” report</figcaption></figure>
 <p>In the above image, you can see that the status of one particular user has changed multiple times. We can see all the important audit information, including the user name, who made the change, when it happened, the current status, and more.</p>
 <p>The below image shows user created, deleted and more changes report</p>
-<figure><img alt="Object Modifications" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/all-object-changes-report.webp" width="731"/></figure>
+<figure><img alt="Object Modifications" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/all-object-changes-report.webp" width="731"/></figure>
 <p>Figure 7: “User Created and Deleted” report</p>
 <h2 id="native-auditing-vs-third-party-tools">Native Auditing vs. Third-Party Tools</h2>
 <h3>Native auditing limitations</h3>

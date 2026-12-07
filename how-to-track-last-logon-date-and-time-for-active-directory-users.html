@@ -159,12 +159,12 @@
 <p>The <strong>LastLogon</strong> time can be found using the Attribute Editor and the steps to do this are as follows:</p>
 <ul>
 <li>From Active Directory Users and Computers, make sure <strong>Advanced Features</strong> is turned on.<br/>
-<img alt="advanced features turned on" decoding="async" height="425" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/ad-advanced-features-native.jpg" width="663"/></li>
+<img alt="advanced features turned on" decoding="async" height="425" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/ad-advanced-features-native.jpg" width="663"/></li>
 <li>Browse and open the user account to show <strong>Properties</strong><br/>
-<img alt="user account properties" decoding="async" height="496" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/user-properties-native.jpg" width="411"/></li>
+<img alt="user account properties" decoding="async" height="496" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/user-properties-native.jpg" width="411"/></li>
 <li>Click on the <strong>Attribute Editor</strong> tab</li>
 <li>Scroll down to view the <strong>last Logon</strong> time:<br/>
-<img alt="attribute editor tab" decoding="async" height="506" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/attribute-properties-native.jpg" width="411"/></li>
+<img alt="attribute editor tab" decoding="async" height="506" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/attribute-properties-native.jpg" width="411"/></li>
 <li>If you have multiple domain controllers, you will need to check this value on each one to find the most recent time as the LastLogon attribute is not replicated across domain controllers.</li>
 </ul>
 <h2 id="track-ad-user-last-logon-time-using-powershell">Track AD User Last Logon Time using PowerShell</h2>
@@ -196,14 +196,14 @@ $time = 0
 }
 }
 Get-LastLogonEvents</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<figure><img alt="script to detect Last Logon Date and Time of AD Users" decoding="async" height="367" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step1-2.jpg" width="668"/><figcaption>Figure : Script to detect Last Logon Date and Time of Active Directory Users</figcaption></figure>
+<figure><img alt="script to detect Last Logon Date and Time of AD Users" decoding="async" height="367" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step1-2.jpg" width="668"/><figcaption>Figure : Script to detect Last Logon Date and Time of Active Directory Users</figcaption></figure>
 <p>Press the “Enter” key once at the end of the script to execute it.</p>
 <p>It shows the following output on the screen:</p>
-<figure><img alt="Output of the script" decoding="async" height="559" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/step2-2.jpg" width="668"/><figcaption>Figure : Output of the script</figcaption></figure>
+<figure><img alt="Output of the script" decoding="async" height="559" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/step2-2.jpg" width="668"/><figcaption>Figure : Output of the script</figcaption></figure>
 <p>You can modify the provided script to export the output being displayed on the screen to a CSV or text file.</p>
 <h2 id="track-last-logon-date-and-time-lepide-active-directory-a">Track Last Logon Date and Time Lepide Active Directory Auditor</h2>
 <p><a href="active-directory-auditing.html">Lepide Active Directory Auditor</a> gives you detailed information about all Active Directory activities. Our <a href="active-directory-auditing.html">Active Directory auditing</a> solution has predefined report that helps you track the last logon date and time of users easily. Below is the screenshot of AD Users’ last logon data and time report.</p>
-<figure><img alt="Last Logon Date &amp; Time" decoding="async" height="390" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/last-logon-ad.webp" width="641"/><figcaption>Figure : Lepide Last Logon Date and Time Report</figcaption></figure>
+<figure><img alt="Last Logon Date &amp; Time" decoding="async" height="390" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/last-logon-ad.webp" width="641"/><figcaption>Figure : Lepide Last Logon Date and Time Report</figcaption></figure>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
 <summary><h3>Why is LastLogon different on each domain controller?</h3></summary>The LastLogon attribute is not replicated between domain controllers. Each DC only records the logon time when it directly authenticates the user, so you must query each DC to find the most recent value.<summary><h3>Which attribute should I use for accurate last logon data?</h3></summary>For the most accurate real-time data, query the LastLogon attribute across all domain controllers. For a quick approximation that doesn't require querying multiple DCs, use LastLogonTimeStamp or LastLogonDate, but be aware of the 14-day replication delay.<summary><h3>Can I export last logon data to a CSV file?</h3></summary>Yes. Modify the PowerShell script to use Export-Csv instead of Write-Host, or use a third-party auditing tool with built-in export functionality.
         <aside class="dx-cta" aria-label="See Lepide in action">

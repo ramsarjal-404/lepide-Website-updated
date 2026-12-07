@@ -102,17 +102,17 @@
 <li>Open “Group Policy Management Console”.</li>
 <li>Create a new group policy object at the domain controller level and provide a name to it.</li>
 <li>Right-click on the policy and click “Edit”.<strong>NOTE:</strong> You can also modify an existing Group Policy Object.<br/>
-<figure><img alt="Group Policy Management Console" decoding="async" height="545" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Step1-1.png" width="707"/></figure>
+<figure><img alt="Group Policy Management Console" decoding="async" height="545" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Step1-1-u66fbcd.png" width="707"/></figure>
 </li>
 </ul>
 <h3>Step 2: Enable Account Management Policy</h3>
 <ul>
 <li>In Group Policy Management Console Editor, go to “Computer Configuration” → “Policies” → “Windows Settings” → “Security Settings” → “Local Policies”.</li>
 <li>Click “Audit Policy”. All of its audit policies are displayed in the right pane.<br/>
-<figure><img alt="Audit Policy" decoding="async" height="494" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Step2-2.png" width="651"/></figure>
+<figure><img alt="Audit Policy" decoding="async" height="494" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Step2-2-ucb882c.png" width="651"/></figure>
 </li>
 <li>Double-click “Audit Account Management” to access its properties.<br/>
-<figure><img alt="Audit Account Management" decoding="async" height="290" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Figure-3-Account-Management-Properties-Window.png" width="421"/></figure>
+<figure><img alt="Audit Account Management" decoding="async" height="290" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Figure-3-Account-Management-Properties-Window-uce86be.png" width="421"/></figure>
 </li>
 <li>Select “Define these policy settings” checkbox.</li>
 <li>Now, click both “Success” and “Failure” checkboxes.</li>
@@ -131,13 +131,13 @@
 <li>In the “Event Viewer” window, go to Windows → Security.</li>
 <li>Click “Filter Current Log” to open its window, and search for the relevant event ID that is “4720” or “624” depending on the Windows version.</li>
 <li>Double – click on the event to open “Properties” window.<br/>
-<figure><img alt="event properties window" decoding="async" height="440" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/Step4-2.png" width="632"/></figure>
+<figure><img alt="event properties window" decoding="async" height="440" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/Step4-2-ucc4e66.png" width="632"/></figure>
 </li>
 </ul>
 <p>It has two tabs: “General” and “Details”. The “General” tab show you the name of the person ‘who’ created the account in the “Account Name” field, and when this account was created in the “Logged” field, some other details are also there. On the “Details” tab, you get more information about the event.</p>
 <h2 id="how-lepide-active-directory-auditor-tracks-user-creation">How Lepide Active Directory Auditor Tracks User Creation in AD</h2>
 <p>In the following image, you can see “User Creation” report of <a href="active-directory-auditing.html">Lepide Active Directory Auditor</a> which gives information about all user additions done in Active Directory in a given time-period. The report has “Grid View” and “Graph View” to present the same information in two different ways. The records can be sorted, filtered and exported to hard disk.</p>
-<figure><img alt="User Creation report" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/user-created.webp" width="731"/></figure>
+<figure><img alt="User Creation report" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/user-created.webp" width="731"/></figure>
 <h3>Conclusion</h3>
 <p>In this article, you have gone through two ways of tracking user additions in Active Directory. While the native auditing is also useful, at times it can get complex and time-consuming because of noise. The second option is Lepide Active Directory Auditor, a trusted <a href="active-directory-auditing.html">AD auditing</a> solution.</p>
         <aside class="dx-cta" aria-label="See Lepide in action">

@@ -151,7 +151,7 @@
 </ol>
 <h3>To find the status of all users</h3>
 <div class="dx-code"><pre><code>Get-ADUser -Filter * -Properties Enabled | Select-Object Name, Enabled</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<p><strong>Example Output<img alt="All users' status" decoding="async" height="486" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2026/04/ps-user-status.webp" width="730"/></strong></p>
+<p><strong>Example Output<img alt="All users' status" decoding="async" height="486" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2026/04/ps-user-status.webp" width="730"/></strong></p>
 <h3>To export the account status to a CSV file, execute the following script</h3>
 <div class="dx-code"><pre><code>
 Get-ADUser -Filter * -Properties Enabled | Select-Object Name, Enabled
@@ -165,7 +165,7 @@ Export-Csv -Path "C:\Reports\AD_User_Account_Status.csv" -NoTypeInformation
 <div class="dx-code"><pre><code>
 Get-ADUser -Identity 'Bob' -Properties Enabled, LockedOut, AccountExpirationDate | Select-Object name, Enabled, LockedOut, AccountExpirationDate
 </code></pre><button class="dx-copy" type="button">Copy</button></div>
-<p><strong>Example Output<img alt="specific user status" decoding="async" height="316" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2026/04/ps-specific-user-status.webp" width="733"/></strong></p>
+<p><strong>Example Output<img alt="specific user status" decoding="async" height="316" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2026/04/ps-specific-user-status.webp" width="733"/></strong></p>
 <p>Enabled this indicates whether the user account is enabled (True) or disabled (False).</p>
 <h3>To find all enabled AD users</h3>
 <p>You can find all active user accounts by setting the Enabled filter to $true</p>
@@ -176,7 +176,7 @@ Get-ADUser -Identity 'Bob' -Properties Enabled, LockedOut, AccountExpirationDate
 <h3>To Find all locked-out user accounts</h3>
 <p>The Search-ADAccount cmdlet is the most efficient way to find all accounts that are currently locked out due to incorrect password attempts</p>
 <div class="dx-code"><pre><code>Search-ADAccount -LockedOut -UsersOnly | Select-Object Name, SamAccountName, LastLogonDate</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<p><strong>Example Output<img alt="all locked out users" decoding="async" height="413" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2026/04/ps-locked-users.webp" width="805"/></strong></p>
+<p><strong>Example Output<img alt="all locked out users" decoding="async" height="413" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2026/04/ps-locked-users.webp" width="805"/></strong></p>
 <h3>To find all expired user accounts</h3>
 <p>This command will retrieve all user accounts where the AccountExpirationDate has passed, which is useful for cleaning up temporary or contract accounts.</p>
 <div class="dx-code"><pre><code>Search-ADAccount -AccountExpired -UsersOnly | Select-Object Name, SamAccountName, AccountExpirationDate</code></pre><button class="dx-copy" type="button">Copy</button></div>
@@ -184,8 +184,8 @@ Get-ADUser -Identity 'Bob' -Properties Enabled, LockedOut, AccountExpirationDate
 <p>An alternative solution which requires no PowerShell expertise is to use the <a href="freeware-ad-user-account-status.html">Free Active Directory User Status tool from Lepide</a>. This free tool provides a visual interface for viewing AD user account status, requires no scripting knowledge, and offers one-click export to PDF or CSV. It will provide you with a snapshot of your Active Directory environment and highlight the risks so that you can reduce your chances of a security breach.</p>
 <h3>To use the Lepide Active Directory User Status Tool</h3>
 <ul>
-<li>Download the free tool and enter your AD details<img alt="enter login details" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2026/04/ad-user-status-enter-details.webp" width="410"/></li>
-<li>Click View Report to see the analysis<img alt="AD User Status Report" decoding="async" height="642" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2026/04/ad-user-status-report-lepide.webp" width="725"/></li>
+<li>Download the free tool and enter your AD details<img alt="enter login details" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2026/04/ad-user-status-enter-details.webp" width="410"/></li>
+<li>Click View Report to see the analysis<img alt="AD User Status Report" decoding="async" height="642" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2026/04/ad-user-status-report-lepide.webp" width="725"/></li>
 <li>The report can be <strong>saved</strong> to <strong>PDF or CSV</strong> format</li>
 </ul>
         <aside class="dx-cta" aria-label="See Lepide in action">

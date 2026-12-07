@@ -130,8 +130,8 @@
 <li>Right-click the GPO and select <strong>Edit</strong>.</li>
 <li>Navigate to:<br/>
 Computer Configuration → Policies → Windows Settings → Security Settings → Advanced Audit Policy Configuration → Audit Policies → Logon/Logoff</li>
-<li>Open <strong>Audit Logon</strong> and enable <strong>Success</strong> and <strong>Failure</strong>. <img alt="Advanced Audit Logon policy with Success and Failure enabled" decoding="async" height="1208" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/enable-audit-logon-events-1.webp" width="1302"/></li>
-<li>Open <strong>Audit Logoff</strong> and enable <strong>Success</strong>. <img alt="Windows Audit Logoff policy with Success auditing enabled" decoding="async" height="1208" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/enable-audit-logoff-events-2.webp" width="1302"/></li>
+<li>Open <strong>Audit Logon</strong> and enable <strong>Success</strong> and <strong>Failure</strong>. <img alt="Advanced Audit Logon policy with Success and Failure enabled" decoding="async" height="1208" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/enable-audit-logon-events-1.webp" width="1302"/></li>
+<li>Open <strong>Audit Logoff</strong> and enable <strong>Success</strong>. <img alt="Windows Audit Logoff policy with Success auditing enabled" decoding="async" height="1208" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/enable-audit-logoff-events-2.webp" width="1302"/></li>
 <li>Navigate to:<br/>
 Security Settings → Local Policies → Security Options and enable Audit: Force audit policy subcategory settings (Windows Vista or later) to override audit policy category settings.</li>
 <li>Close the Group Policy Management Editor.</li>
@@ -140,7 +140,7 @@ Security Settings → Local Policies → Security Options and enable Audit: Forc
 </li>
 <li>Verify the effective configuration:
 <div class="dx-code"><pre><code>auditpol /get /category:*</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<p><img alt="Command Prompt showing effective Audit Logon and Audit Logoff settings" decoding="async" height="907" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/verify-windows-logon-audit-policy-3.webp" width="1734"/><br/>
+<p><img alt="Command Prompt showing effective Audit Logon and Audit Logoff settings" decoding="async" height="907" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/verify-windows-logon-audit-policy-3.webp" width="1734"/><br/>
 Confirm that <strong>Audit Logon</strong> and <strong>Audit Logoff</strong> display the intended settings.</p></li>
 </ol>
 <p><strong>Important:</strong> If the article also needs to explain domain authentication monitoring, add a short note recommending a dedicated domain controller GPO for Kerberos Authentication Service and <strong>Credential Validation</strong> auditing.</p>
@@ -151,7 +151,7 @@ Confirm that <strong>Audit Logon</strong> and <strong>Audit Logoff</strong> disp
 <li>Press <strong>Windows + R</strong>, type <code>eventvwr.msc</code>, and press <strong>Enter</strong> to open Event Viewer on the target computer.</li>
 <li>In the left navigation pane, expand <strong>Windows Logs</strong> and select <strong>Security</strong>.</li>
 <li>In the right-hand <strong>Actions</strong> pane, click <strong>Filter Current Log</strong>.</li>
-<li>In the <strong>Event IDs</strong> field, enter <code>4624,4625,4634,4647,4648</code> and click <strong>OK</strong>. <img alt="Event Viewer filtering Windows Security logs for user logon events" decoding="async" height="1091" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/filter-user-logon-events-event-viewer-4.webp" width="1442"/></li>
+<li>In the <strong>Event IDs</strong> field, enter <code>4624,4625,4634,4647,4648</code> and click <strong>OK</strong>. <img alt="Event Viewer filtering Windows Security logs for user logon events" decoding="async" height="1091" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/filter-user-logon-events-event-viewer-4.webp" width="1442"/></li>
 <li>Review the filtered events to identify successful logons, failed attempts, and logoff activity.</li>
 <li>Double-click an event to view its details, including the <strong>account name</strong>, <strong>event timestamp</strong>, <strong>Logon Type</strong>, and <strong>source network address</strong> where available.</li>
 </ol>
@@ -222,12 +222,12 @@ Confirm that <strong>Audit Logon</strong> and <strong>Audit Logoff</strong> disp
 </tr>
 </tbody>
 </table></div>
-<p><img alt="Windows Security Event ID 4624 showing successful user logon details and Logon Type" decoding="async" height="1208" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/event-id-4624-successful-user-logon-5.webp" width="1302"/><br/>
+<p><img alt="Windows Security Event ID 4624 showing successful user logon details and Logon Type" decoding="async" height="1208" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/event-id-4624-successful-user-logon-5.webp" width="1302"/><br/>
 For identifying when users signed in locally or through Remote Desktop, focus primarily on <strong>Logon Types 2, 10, and 11</strong>. Logon Type 7 can help identify when an existing session was unlocked.</p>
 <h3>How to Interpret Logon and Logoff Events</h3>
 <p>Event ID 4624 indicates that a successful logon session was created. The event’s <strong>Logged</strong> timestamp shows when Windows recorded the event.</p>
 <p>To investigate when a session ended, look for <strong>Event ID 4634 or 4647</strong>. Where available, use the <strong>Logon ID</strong> to correlate events on the same computer. However, a session ending, a user initiating logoff, and a Remote Desktop session disconnecting are not necessarily the same activity.</p>
-<p>Event ID 4648 provides additional information about attempts to use explicit credentials, such as when an account is used to run a process under different credentials. <img alt="Windows Security Event ID 4648 showing a logon attempt using explicit credentials" decoding="async" height="1208" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2025/12/event-id-4648-explicit-credentials-6.webp" width="1302"/></p>
+<p>Event ID 4648 provides additional information about attempts to use explicit credentials, such as when an account is used to run a process under different credentials. <img alt="Windows Security Event ID 4648 showing a logon attempt using explicit credentials" decoding="async" height="1208" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2025/12/event-id-4648-explicit-credentials-6.webp" width="1302"/></p>
 <p><strong>Note:</strong> Review these events on the target workstation or server. Domain controller Security logs provide separate domain authentication information and do not necessarily contain a complete record of interactive logon sessions on every domain-joined computer.</p>
 <h2 id="limitations-of-native-windows-logon-auditing">Limitations of Native Windows Logon Auditing</h2>
 <p>Native Windows auditing provides valuable information about successful and failed logon attempts, but administrators should understand several limitations:</p>
@@ -240,7 +240,7 @@ For identifying when users signed in locally or through Remote Desktop, focus pr
 </ul>
 <h2 id="check-user-login-history-with-lepide-s-free-tool-for-ad-">Check User Login History with Lepide’s Free Tool for AD Auditing</h2>
 <p>Using <a href="freeware-change-reporter-for-active-directory.html">Lepide Change Reporter for AD</a>, you can easily monitor AD users’ login history by tracking their logon and logoff activities in real-time. The solution collects log on information from all added domain controllers automatically. Its report contains details on logon or logoff events, including when users logged in, from which computer, and when. You get accurate and instant reports on the login details of users in the network. The following screenshot shows a successful user logon report event captured by Lepide’s free tool::</p>
-<figure><img alt="Lepide Logon Logoff AD Report" decoding="async" height="390" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/last-logon-ad.webp" width="641"/><br/>
+<figure><img alt="Lepide Logon Logoff AD Report" decoding="async" height="390" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/last-logon-ad.webp" width="641"/><br/>
 Lepide Change Reporter provides following reports related to logon/logoff:
 <div class="dx-tw"><table>
 <tbody>

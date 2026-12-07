@@ -118,7 +118,7 @@ Unauthorized changes to privileged AD groups could give an attacker higher acces
 <li>Go to Computer Configuration → Policies → Windows Settings → Security Settings → Advanced Audit Policy Configuration → Audit Policies → Account Management</li>
 <li>Double-click <strong>Audit Security Group Management</strong>.</li>
 <li>Select <strong>Configure the following audit events</strong>.</li>
-<li>Check <strong>Success</strong>, then click <strong>Apply</strong> → <strong>OK</strong>. <img alt="Audit Security Group Management Properties in Group Policy showing Success auditing enabled" decoding="async" height="1216" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2026/10/enable-audit-security-group-management.webp" width="1293"/></li>
+<li>Check <strong>Success</strong>, then click <strong>Apply</strong> → <strong>OK</strong>. <img alt="Audit Security Group Management Properties in Group Policy showing Success auditing enabled" decoding="async" height="1216" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2026/10/enable-audit-security-group-management.webp" width="1293"/></li>
 </ol>
 <h3>Step 2: Apply and Verify the Audit Policy</h3>
 <ol>
@@ -130,7 +130,7 @@ Unauthorized changes to privileged AD groups could give an attacker higher acces
 <div class="dx-code"><pre><code>auditpol /get /subcategory:"Security Group Management"</code></pre><button class="dx-copy" type="button">Copy</button></div>
 </li>
 <li>Confirm that Security Group Management shows <strong>Success</strong>.</li>
-<li>Repeat on every relevant domain controller. <img alt="Command Prompt showing Security Group Management audit policy set to Success using auditpol" decoding="async" height="887" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2026/10/verify-security-group-management-auditing.webp" width="1774"/></li>
+<li>Repeat on every relevant domain controller. <img alt="Command Prompt showing Security Group Management audit policy set to Success using auditpol" decoding="async" height="887" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2026/10/verify-security-group-management-auditing.webp" width="1774"/></li>
 </ol>
 <h3>Step 3: Identify the Event IDs for Privileged Group Changes</h3>
 <p>Windows uses a different event ID depending on the group’s scope and whether a member was added or removed.</p>
@@ -173,7 +173,7 @@ Unauthorized changes to privileged AD groups could give an attacker higher acces
 <li>Press Windows + R, type <strong>eventvwr.msc</strong>, and press Enter.</li>
 <li>Go to Windows Logs → Security.</li>
 <li>Click <strong>Filter Current Log</strong>.</li>
-<li>Enter these event IDs: <strong>4728, 4729, 4732, 4733, 4756, 4757</strong>. <img alt="Windows Event Viewer Filter Current Log dialog showing event IDs for Active Directory group membership changes" decoding="async" height="1041" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2026/10/filter-privileged-group-change-events.webp" width="1511"/></li>
+<li>Enter these event IDs: <strong>4728, 4729, 4732, 4733, 4756, 4757</strong>. <img alt="Windows Event Viewer Filter Current Log dialog showing event IDs for Active Directory group membership changes" decoding="async" height="1041" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2026/10/filter-privileged-group-change-events.webp" width="1511"/></li>
 <li>Click <strong>OK</strong>.</li>
 <li>Open the matching events and check the affected group.</li>
 <li>Confirm that the <strong>Group Name</strong> or <strong>Group SID</strong> belongs to a privileged group.</li>
@@ -213,7 +213,7 @@ Unauthorized changes to privileged AD groups could give an attacker higher acces
 </tr>
 </tbody>
 </table></div>
-<figure><img alt="Event ID 4728 in Windows Event Viewer showing administrator, added member, and Domain Admins group details" decoding="async" height="1216" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2026/10/event-id-4728-group-membership-change.webp" width="1293"/></figure>
+<figure><img alt="Event ID 4728 in Windows Event Viewer showing administrator, added member, and Domain Admins group details" decoding="async" height="1216" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2026/10/event-id-4728-group-membership-change.webp" width="1293"/></figure>
 <h2 id="method-2-track-privileged-group-changes-with-powershell">Method 2 – Track Privileged Group Changes with PowerShell</h2>
 <p>Another way to get group membership change events in PowerShell without browsing all of the events in Event Viewer is shown in these examples that query the Security log. Run these queries against the Security logs of all relevant domain controllers, because group membership changes are logged on the domain controller that processes the change. Alternatively, query a central event collection system where these events are forwarded.</p>
 <ol>
@@ -225,7 +225,7 @@ Get-WinEvent -FilterHashtable @{
     StartTime = $StartTime
 } |
 Select-Object TimeCreated, Id, MachineName, Message</code></pre><button class="dx-copy" type="button">Copy</button></div>
-<p>This command gathers matching events logged locally in the Security log during the last seven days. The output displays the date/time, event ID, computer name, and event message. You can review the message to find the group name and member name. <img alt="PowerShell output showing Active Directory security group membership additions and removals with event IDs and timestamps" decoding="async" height="876" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2026/10/powershell-ad-group-membership-events.webp" width="1795"/></p>
+<p>This command gathers matching events logged locally in the Security log during the last seven days. The output displays the date/time, event ID, computer name, and event message. You can review the message to find the group name and member name. <img alt="PowerShell output showing Active Directory security group membership additions and removals with event IDs and timestamps" decoding="async" height="876" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2026/10/powershell-ad-group-membership-events.webp" width="1795"/></p>
 <p><strong>If you need to search a specific time window, replace $StartTime with the required date and add an EndTime value to the filter.</strong></p></li>
 <li><strong>Filter Changes to the Domain Admins Group</strong>To narrow the results to Domain Admins, compare the event’s target group SID with the SID of the Domain Admins group. The following example assumes that the Active Directory PowerShell module is installed and that the account running the command can query Active Directory.
 <div class="dx-code"><pre><code>Import-Module ActiveDirectory
@@ -271,8 +271,8 @@ Select-Object TimeCreated, Id, MachineName, Message</code></pre><button class="d
 <p><a href="active-directory-auditing.html">Lepide Auditor collects Active Directory changes</a> from across your domain controllers into one place, so the same job takes minutes instead of requiring a seven-step setup.</p>
 <ol>
 <li><strong>Open the Active Directory Auditing Reports:</strong> Sign in to your Lepide Auditor console and access your Active Directory reports. Since group membership alterations are listed with other directory changes, you can operate from one console rather than multiple domain controllers.</li>
-<li><strong>Locate Privileged Group Membership Changes:</strong> Search the group membership report and filter on the groups you’re interested in (Domain Admins, Enterprise Admins, Schema Admins, Administrators, etc.). Additions and removals appear together, so you can see both at a glance. <img alt="Lepide Auditor - Security Group Changes Report" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2026/10/security-group-changes.webp" width="731"/></li>
-<li><strong>Identify Who Made the Change:</strong> Open any entry to see the administrator responsible, the affected account, the group, the action (added or removed), and the timestamp. All of the information appears on one line, rather than splitting out the Subject, Member, and Group fields across multiple events. <img alt="Lepide Auditor - Admin Group Changes Report" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2026/10/admin-group-changes.webp" width="731"/></li>
+<li><strong>Locate Privileged Group Membership Changes:</strong> Search the group membership report and filter on the groups you’re interested in (Domain Admins, Enterprise Admins, Schema Admins, Administrators, etc.). Additions and removals appear together, so you can see both at a glance. <img alt="Lepide Auditor - Security Group Changes Report" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2026/10/security-group-changes.webp" width="731"/></li>
+<li><strong>Identify Who Made the Change:</strong> Open any entry to see the administrator responsible, the affected account, the group, the action (added or removed), and the timestamp. All of the information appears on one line, rather than splitting out the Subject, Member, and Group fields across multiple events. <img alt="Lepide Auditor - Admin Group Changes Report" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2026/10/admin-group-changes.webp" width="731"/></li>
 <li><strong>Configure Alerts for Privileged Group Changes:</strong> Generate an alert that triggers when a member is added to or removed from the privileged groups you identified, and decide on your notification preferences. This alleviates the delay associated with native auditing.</li>
 <li><strong>Review Historical Privileged Group Changes:</strong> To query historical activity, run the same report over a previous date range and filter by group, administrator, or impacted account. Historical change reports help investigate membership modifications and compare them with an independently maintained baseline of approved privileged-group members. Historical activity alone cannot establish whether a change was authorized or malicious.</li>
 </ol>

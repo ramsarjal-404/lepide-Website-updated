@@ -103,11 +103,11 @@
 <li>Edit the default domain policy or customized domain wide policy. We recommend you create a new GPO, link it to the domain and edit it from there. You can link a new GPO from the domain by right clicking on it.</li>
 <li>Right-click the default or newly created GPO and click “Edit”. “Group Policy Management Editor” appears on the screen.</li>
 <li>Go to “Computer Configuration” ➔ “Policies” ➔ ”Windows Settings” ➔ “Security Settings” ➔ “Local Policies” ➔ “Audit Policy”.<br/>
-<figure><img alt="Group Policy Management Editor" decoding="async" height="455" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/figure-1-1.png" width="687"/><figcaption>Figure : “Group Policy Management Editor”</figcaption></figure>
+<figure><img alt="Group Policy Management Editor" decoding="async" height="455" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/figure-1-1.png" width="687"/><figcaption>Figure : “Group Policy Management Editor”</figcaption></figure>
 </li>
 <li>Double-click “Audit Account Management” Policy. Select the “Define these policy settings” option.</li>
 <li>Select both “Success” and “Failure”.<br/>
-<figure><img alt="Audit Account Management" decoding="async" height="514" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/figure-2.png" width="431"/><figcaption>Figure : Enable Audit Policy</figcaption></figure>
+<figure><img alt="Audit Account Management" decoding="async" height="514" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/figure-2.png" width="431"/><figcaption>Figure : Enable Audit Policy</figcaption></figure>
 </li>
 <li>Click “Apply” and “OK”.</li>
 </ul>
@@ -118,23 +118,23 @@
 <ul>
 <li>In the “Run” box, type “ADSIEdit.msc” and press “Enter” key to open its console.</li>
 <li>Right-click “ADSI Edit”, the top node in left panel.<br/>
-<figure><img alt="ADSI Edit" decoding="async" height="116" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/figure-3.png" width="220"/><figcaption>Figure : Right-click on root node</figcaption></figure>
+<figure><img alt="ADSI Edit" decoding="async" height="116" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/figure-3.png" width="220"/><figcaption>Figure : Right-click on root node</figcaption></figure>
 </li>
 <li>In the context menu, click “Conenct to” to open “Connection Settings” window. Here, click “Select a well-known Naming Context”.</li>
 <li>In the drop-down menu, click “Default Naming Context”<br/>
-<figure><img alt="Connection Settings window" decoding="async" height="393" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/figure-4.png" width="394"/><figcaption>Figure : “Connection Settings” window</figcaption></figure>
+<figure><img alt="Connection Settings window" decoding="async" height="393" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/figure-4.png" width="394"/><figcaption>Figure : “Connection Settings” window</figcaption></figure>
 </li>
 <li>Right-click the “Domain DNS object” and click “Properties”.</li>
 <li>Switch to the “Security” tab<br/>
-<figure><img alt="Security tab in Properties" decoding="async" height="462" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/figure-5.png" width="414"/><figcaption>Figure : Security tab in Properties</figcaption></figure>
+<figure><img alt="Security tab in Properties" decoding="async" height="462" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/figure-5.png" width="414"/><figcaption>Figure : Security tab in Properties</figcaption></figure>
 </li>
 <li>Click “Advanced” to access “Advanced Security Settings”.</li>
 <li>Switch to the “Auditing” tab.<br/>
-<figure><img alt="Advanced Security Settings window" decoding="async" height="468" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/figure-6.png" width="719"/><figcaption>Figure : Advanced Security Settings window</figcaption></figure>
+<figure><img alt="Advanced Security Settings window" decoding="async" height="468" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/figure-6.png" width="719"/><figcaption>Figure : Advanced Security Settings window</figcaption></figure>
 </li>
 <li>Click “Add” to add an auditing entry.</li>
 <li>Click “Select a Principal” and add “Everyone”. (You can also add any specific user, computer, group or service account.)<br/>
-<figure><img alt="Auditing Entries" decoding="async" height="519" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/figure-7.png" width="692"/><figcaption>Figure : Auditing Entries</figcaption></figure>
+<figure><img alt="Auditing Entries" decoding="async" height="519" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/figure-7.png" width="692"/><figcaption>Figure : Auditing Entries</figcaption></figure>
 </li>
 <li>Now, select “All” in “Types” drop-down menu.</li>
 <li>Select “This object and all descendent objects” in “Applies to” drop-down menu.</li>
@@ -147,7 +147,7 @@
 </ol>
 </li>
 <li>Click “OK”. The auditing entry of these permissions for “Everyone” are displayed in the “Auditing” Tab of “Advanced Security Settings”.<br/>
-<figure><img alt="Advanced Security Settings Window after adding Everyone" decoding="async" height="498" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/figure-8.png" width="719"/><figcaption>Figure : Advanced Security Settings Window after adding “Everyone”</figcaption></figure>
+<figure><img alt="Advanced Security Settings Window after adding Everyone" decoding="async" height="498" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/figure-8.png" width="719"/><figcaption>Figure : Advanced Security Settings Window after adding “Everyone”</figcaption></figure>
 </li>
 <li>Click “Apply” and “OK” to close the “Auditing Entry” window. It takes you back to the “Security” Tab for object properties.</li>
 <li>Click “Apply” and “OK” to close object properties.</li>
@@ -157,14 +157,14 @@
 <p>Perform the following steps to view the change event in Event Viewer:</p>
 <ul>
 <li>Start “Event Viewer” and search for the event ID 4722 in the Security Logs. This ID identifies a user account that was enabled.<br/>
-<figure><img alt="Event Properties" decoding="async" height="445" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/figure-9.png" width="640"/><figcaption>Figure: Event Properties</figcaption></figure>
+<figure><img alt="Event Properties" decoding="async" height="445" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/figure-9.png" width="640"/><figcaption>Figure: Event Properties</figcaption></figure>
 <p>The above image displays the user who enabled a user account. You can scroll down to view which user has been enabled.</p>
-<figure><img alt="Event Properties with target account details" decoding="async" height="442" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/figure-10.png" width="636"/><figcaption>Figure : Event Properties with target account details</figcaption></figure>
+<figure><img alt="Event Properties with target account details" decoding="async" height="442" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/figure-10.png" width="636"/><figcaption>Figure : Event Properties with target account details</figcaption></figure>
 </li>
 </ul>
 <h2 id="how-lepide-active-directory-auditor-tracks-changes-in-ad">How Lepide Active Directory Auditor Tracks Changes in AD</h2>
 <p>Want a quicker, simpler and (in all honesty) better way of detecting when changes are being made to user accounts? <a href="active-directory-auditing.html">Lepide Active Director Auditor</a> <strong>(part of Lepide Data Security Platform)</strong> can provide you with this level of in-depth visibility with real-time alerts that help you overcome the limitations of native auditing. The following image shows the level of detail this solution provides, including who, when and where details of the modified accounts which can be easily sorted and filtered.</p>
-<figure><img alt="User Status Modifications Report" decoding="async" height="430" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/user-status-changes.webp" width="731"/><figcaption>Figure: User Status Modifications Report</figcaption></figure>
+<figure><img alt="User Status Modifications Report" decoding="async" height="430" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/user-status-changes.webp" width="731"/><figcaption>Figure: User Status Modifications Report</figcaption></figure>
 <h3>Conclusion</h3>
 <p>This article should give you an idea about two very different ways by which you can track changes made to user accounts in Active Directory. Hopefully, you should be able to see that the native auditing method is fairly cumbersome and time-consuming. Lepide’s <a href="active-directory-auditing.html">Active Directory auditing</a> solution, however, is a simple and user-friendly auditing solution, marketed at an affordable price for businesses of all sizes, sectors and budgets.</p>
         <aside class="dx-cta" aria-label="See Lepide in action">

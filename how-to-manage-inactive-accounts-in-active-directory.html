@@ -127,7 +127,7 @@
 <li>Run the following command to get a list of inactive user accounts. The -inactive parameter specifies <strong>weeks</strong>, not days; 4 means approximately 28 days:<br/><br/>
 <div class="dx-code"><pre><code>dsquery user -inactive 4
 </code></pre><button class="dx-copy" type="button">Copy</button></div>
-<img alt="Command Prompt to get inactive user account" decoding="async" height="890" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/dsquery-four-weeks.webp" width="1768"/></li>
+<img alt="Command Prompt to get inactive user account" decoding="async" height="890" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/dsquery-four-weeks.webp" width="1768"/></li>
 <li>Run the following command to get a list of inactive computer accounts:<br/><br/>
 <div class="dx-code"><pre><code>dsquery computer -inactive 2</code></pre><button class="dx-copy" type="button">Copy</button></div></li>
 <h3>Method 2: Using PowerShell</h3>
@@ -153,13 +153,13 @@ Where-Object {
 Select-Object Name,SamAccountName,Enabled,LastLogonDate,whenCreated,DistinguishedName
 $InactiveUsers | Format-Table Name,SamAccountName,Enabled,LastLogonDate,whenCreated -AutoSize
 </code></pre><button class="dx-copy" type="button">Copy</button></div>
-<img alt="PowerShell showing the inactive user accounts" decoding="async" height="927" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/powershell-inactive-account-report.webp" width="1697"/>
+<img alt="PowerShell showing the inactive user accounts" decoding="async" height="927" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/powershell-inactive-account-report.webp" width="1697"/>
 </li>
 <li><strong>Export inactive user accounts to CSV-</strong> Run the following commands in the same PowerShell session to export the results:<br/><br/>
 <div class="dx-code"><pre><code>New-Item -Path 'C:\Temp' -ItemType Directory -Force | Out-Null
 $InactiveUsers | Export-Csv -Path 'C:\Temp\Inactive_Users.csv' -NoTypeInformation
 </code></pre><button class="dx-copy" type="button">Copy</button></div>
-<img alt="Exported CSV opened in Excel showing account names, usernames, enabled status, and last logon dates." decoding="async" height="852" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/powershell-to-csv-inactive-ad-users.webp" width="1846"/></li>
+<img alt="Exported CSV opened in Excel showing account names, usernames, enabled status, and last logon dates." decoding="async" height="852" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/powershell-to-csv-inactive-ad-users.webp" width="1846"/></li>
 <li><strong>Review the exported CSV file-</strong> Open C:\Temp\Inactive_Users.csv in Microsoft Excel to review the identified accounts.</li><br/>
 <strong>Important:</strong> LastLogonDate is derived from the replicated lastLogonTimestamp attribute, which may lag behind actual sign-in activity. Verify account activity, ownership, and dependencies before disabling or deleting accounts, particularly service and privileged accounts.
 </ol>
@@ -195,7 +195,7 @@ $InactiveComputers | Export-Csv -Path 'C:\Temp\StaleComputers.csv' -NoTypeInform
 <div class="dx-code"><pre><code>(&amp;(objectCategory=person)(objectClass=user)(lastLogonTimestamp&lt;=FILETIME_CUTOFF))
 </code></pre><button class="dx-copy" type="button">Copy</button></div></li>
 <li>Click <strong>Find Now</strong> to view matching user accounts. Review the results and verify account activity and ownership before taking any action. 
-<img alt="Finding inactive AD user accounts using ADUC" decoding="async" height="982" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/finding-inactive-users-in-active-directory.webp" width="1602"/><br/>To calculate the cutoff for 90 days ago, run this read-only PowerShell expression, then replace FILETIME_CUTOFF with the resulting integer in the LDAP filter:<br/><br/>
+<img alt="Finding inactive AD user accounts using ADUC" decoding="async" height="982" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/finding-inactive-users-in-active-directory.webp" width="1602"/><br/>To calculate the cutoff for 90 days ago, run this read-only PowerShell expression, then replace FILETIME_CUTOFF with the resulting integer in the LDAP filter:<br/><br/>
 <div class="dx-code"><pre><code>(Get-Date).AddDays(-90).ToFileTimeUtc()
 </code></pre><button class="dx-copy" type="button">Copy</button></div></li><br/>
 <strong>Important:</strong>This search uses the replicated lastLogonTimestamp attribute, which can lag behind actual sign-in activity. It excludes accounts with no lastLogonTimestamp value and does not establish that a returned account is safe to disable or delete. For more flexible searches and CSV export, use PowerShell below.
@@ -228,7 +228,7 @@ foreach ($group in $groups) {
         }
 }
 </code></pre><button class="dx-copy" type="button">Copy</button></div>
-<img alt="Stale Privileged Accounts" decoding="async" height="840" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/powershell-stale-privileged-account-audit.webp" width="1873"/></li>
+<img alt="Stale Privileged Accounts" decoding="async" height="840" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/powershell-stale-privileged-account-audit.webp" width="1873"/></li>
 <li>Review the results and verify each account’s actual activity, owner, and operational dependencies before making any changes. An account may appear more than once if it belongs to multiple listed groups. The <strong>Group</strong> column identifies the privileged group queried, including indirect membership through nested groups.</li><br/>
 <strong>Important:</strong> LastLogonDate is derived from the replicated lastLogonTimestamp attribute and may lag behind actual authentication activity. A missing date is not definitive proof that an account has never been used. This script examines membership in the specified groups, not every possible delegated administrative privilege. In multi-domain forests, group scope and domain context also affect which memberships are returned. Do not automatically disable or delete accounts based solely on this report.
 </ol>
@@ -290,10 +290,10 @@ Remove-ADComputer -Identity 'CN=PC01,OU=Workstations,DC=example,DC=com'
 <li>Specify the <strong>Inactivity Period (Days)</strong></li>
 <li>If required, check the box to <strong>Enable report to be sent via email</strong></li>
 <li>If this option is checked, you will need to click <strong>Configure</strong> to configure the email settings and then click <strong>Save</strong> once done
-<figure><img alt="set scan to detect inactive users" decoding="async" height="617" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/scan-settings.jpg" width="575"/></figure>
+<figure><img alt="set scan to detect inactive users" decoding="async" height="617" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/scan-settings.jpg" width="575"/></figure>
 </li>
 <li>Click <strong>Scan Now</strong> and the report will be generated
-<figure><img alt="Inactive users list" decoding="async" height="673" loading="lazy" src="https://www.lepide.com/how-to/wp-content/uploads/2018/12/inactive-users-list.jpg" width="604"/></figure>
+<figure><img alt="Inactive users list" decoding="async" height="673" loading="lazy" src="assets/lp/how-to/wp-content/uploads/2018/12/inactive-users-list.jpg" width="604"/></figure>
 </li>
 </ul>
 <h3>Native Methods vs. Lepide Tool Comparison</h3>
